@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "lang\\x64\\Debug\\vcruntime_string.obj",
+            "outputs": [
+                "lang\\x64\\Debug\\vcruntime_string.h.obj.dt.module.json",
+                "lang\\x64\\Debug\\vcruntime_string.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

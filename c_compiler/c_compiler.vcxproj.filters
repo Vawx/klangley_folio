@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="source\c_array.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="source\c_compiler_int.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="source\c_assert.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="source\c_file_buffer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="source\c_compiler.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="source\c_compiler_codegen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="source\c_compiler_preprocessor.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="source\c_compiler_parser.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="source\c_compiler.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_array.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_file_buffer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_codegen.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_native.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_preprocessor.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_arg.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_process.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_data_type.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_expressionable.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_fixup.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_lexer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_node.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_parser.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_resolver_default.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_resolver.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_scope.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_stack_frame.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_symbol_resolver.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_token.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="source\c_compiler_validator.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="c_compiler_test.c" />
+  </ItemGroup>
+</Project>

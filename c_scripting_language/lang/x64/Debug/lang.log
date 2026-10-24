@@ -1,0 +1,9 @@
+﻿  k_lang_file.c
+K:\code\lang\source\k_lang_file.c(60,43): warning C4244: '=': conversion from '__int64' to 'u8', possible loss of data
+K:\code\lang\source\k_lang_file.c(68,41): warning C4244: 'function': conversion from 'const u64' to 'const u32', possible loss of data
+K:\code\lang\source\k_lang_file.c(51,18): warning C4267: 'initializing': conversion from 'size_t' to 'const u8', possible loss of data
+K:\code\lang\source\k_lang_file.c(100,2): warning C4047: 'return': 'u64' differs in levels of indirection from 'void *'
+K:\code\lang\source\k_lang_file.c(130,11): warning C4090: 'function': different 'const' qualifiers
+K:\code\lang\source\k_lang_file.c(132,19): warning C4244: '=': conversion from '__int64' to 'u8', possible loss of data
+K:\code\lang\source\k_lang_file.c(131,8): warning C4090: 'initializing': different 'const' qualifiers
+  lang.vcxproj -> K:\code\lang\x64\Debug\lang.exe

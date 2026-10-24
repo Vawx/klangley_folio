@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": ".\\build\\debug\\intermediate\\c_preprocessor.obj",
+            "outputs": [
+                ".\\build\\debug\\intermediate\\c_preprocessor.h.obj.dt.module.json",
+                ".\\build\\debug\\intermediate\\c_preprocessor.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

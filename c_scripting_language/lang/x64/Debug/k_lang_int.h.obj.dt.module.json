@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "lang\\x64\\Debug\\k_lang_int.obj",
+            "outputs": [
+                "lang\\x64\\Debug\\k_lang_int.h.obj.dt.module.json",
+                "lang\\x64\\Debug\\k_lang_int.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

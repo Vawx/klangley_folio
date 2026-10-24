@@ -1,0 +1,19 @@
+64 bit alignment (16 bytes)
+
+standard calls:
+	malloc
+	free
+	calloc
+	realloc
+
+large backbuffer, sliced and returned
+
+buffer size, status (has mem or not), boundaries of heap chunks
+
+align(16)
+struct header {
+	int size;
+	void *ptr;
+	void *end;
+}
+

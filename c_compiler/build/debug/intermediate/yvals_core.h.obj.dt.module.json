@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": ".\\build\\debug\\intermediate\\yvals_core.obj",
+            "outputs": [
+                ".\\build\\debug\\intermediate\\yvals_core.h.obj.dt.module.json",
+                ".\\build\\debug\\intermediate\\yvals_core.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+﻿C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(536,5): warning MSB8004: Intermediate Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Intermediate Directory.
+C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(537,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
+  k_lang_lexical.c
+K:\code\lang\source\k_lang_lexical.c(342,109): warning C4047: '==': 'u8 *' differs in levels of indirection from 'int'
+K:\code\lang\source\k_lang_lexical.c(376,9): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\lang\source\k_lang_lexical.c(385,8): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\lang\source\k_lang_lexical.c(404,40): warning C4244: 'initializing': conversion from '__int64' to 'const u16', possible loss of data
+K:\code\lang\source\k_lang_lexical.c(420,9): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\lang\source\k_lang_lexical.c(453,72): warning C4244: 'function': conversion from '__int64' to 'u32', possible loss of data
+K:\code\lang\source\k_lang_lexical.c(459,52): warning C4047: 'function': 'k_lang_parser_t *' differs in levels of indirection from 'k_lang_parser_t **'
+K:\code\lang\source\k_lang_lexical.c(459,52): warning C4024: 'k_lang_lexical_internal_next_character': different types for formal and actual parameter 1
+K:\code\lang\source\k_lang_lexical.c(463,48): warning C4047: 'function': 'k_lang_parser_t *' differs in levels of indirection from 'k_lang_parser_t **'
+K:\code\lang\source\k_lang_lexical.c(463,48): warning C4024: 'k_lang_lexical_internal_next_character': different types for formal and actual parameter 1
+K:\code\lang\source\k_lang_lexical.c(470,9): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\lang\source\k_lang_lexical.c(498,40): warning C4244: 'initializing': conversion from '__int64' to 'const u32', possible loss of data
+K:\code\lang\source\k_lang_lexical.c(500,9): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\lang\source\k_lang_lexical.c(539,30): warning C4244: '=': conversion from '__int64' to 'u32', possible loss of data
+K:\code\lang\source\k_lang_lexical.c(522,34): warning C4244: 'initializing': conversion from '__int64' to 'u32', possible loss of data
+K:\code\lang\source\k_lang_lexical.c(571,16): warning C4090: '=': different 'const' qualifiers
+K:\code\lang\source\k_lang_lexical.c(575,29): warning C4244: 'initializing': conversion from 'u64' to 'const u32', possible loss of data
+  lang.vcxproj -> K:\code\lang\build\debug\lang.exe
