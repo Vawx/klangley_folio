@@ -30,52 +30,78 @@ user language op codes (language feature op codes) for lexing
 */
 typedef u8 K_LANG_USER_OP_CODE;
 enum {
-	K_LANG_USER_OP_CODE_NONE,			// uninitialized
-	K_LANG_USER_OP_CODE_ADD,			// +
-	K_LANG_USER_OP_CODE_SUB,			// -
-	K_LANG_USER_OP_CODE_MUL,			// *
-	K_LANG_USER_OP_CODE_DIV,			// /
-	K_LANG_USER_OP_CODE_INC,			// ++
-	K_LANG_USER_OP_CODE_DEC,			// --
-	K_LANG_USER_OP_CODE_MOD,			// %
-	K_LANG_USER_OP_CODE_EQ,				// =
-	K_LANG_USER_OP_CODE_EQ_EQ,			// ==
-	K_LANG_USER_OP_CODE_NOT_EQ,			// !=
-	K_LANG_USER_OP_CODE_AND,			// &&
-	K_LANG_USER_OP_CODE_OR,				// ||
-	K_LANG_USER_OP_CODE_GREATER,		// >
-	K_LANG_USER_OP_CODE_LESS,			// <
-	K_LANG_USER_OP_CODE_GREATER_EQ,		// >=
-	K_LANG_USER_OP_CODE_LESS_EQ,		// <=
-	K_LANG_USER_OP_CODE_NOT,			// !
-	K_LANG_USER_OP_CODE_ADD_EQ,			// +=
-	K_LANG_USER_OP_CODE_SUB_EQ,			// -=
-	K_LANG_USER_OP_CODE_MUL_EQ,			// *=
-	K_LANG_USER_OP_CODE_DIV_EQ,			// /=
-	K_LANG_USER_OP_CODE_LEFT_SHIFT,		// <<
-	K_LANG_USER_OP_CODE_RIGHT_SHIFT,	// >>
+	K_LANG_USER_OP_CODE_NONE,				// uninitialized
+	K_LANG_USER_OP_CODE_ADD,				// +
+	K_LANG_USER_OP_CODE_SUB,				// -
+	K_LANG_USER_OP_CODE_MUL,				// *
+	K_LANG_USER_OP_CODE_DIV,				// /
+	K_LANG_USER_OP_CODE_INC,				// ++
+	K_LANG_USER_OP_CODE_DEC,				// --
+	K_LANG_USER_OP_CODE_MOD,				// %
+	K_LANG_USER_OP_CODE_EQ,					// =
+	K_LANG_USER_OP_CODE_EQ_EQ,				// ==
+	K_LANG_USER_OP_CODE_NOT_EQ,				// !=
+	K_LANG_USER_OP_CODE_AND,				// &&
+	K_LANG_USER_OP_CODE_OR,					// ||
+	K_LANG_USER_OP_CODE_GREATER,			// >
+	K_LANG_USER_OP_CODE_LESS,				// <
+	K_LANG_USER_OP_CODE_GREATER_EQ,			// >=
+	K_LANG_USER_OP_CODE_LESS_EQ,			// <=
+	K_LANG_USER_OP_CODE_NOT,				// !
+	K_LANG_USER_OP_CODE_ADD_EQ,				// +=
+	K_LANG_USER_OP_CODE_SUB_EQ,				// -=
+	K_LANG_USER_OP_CODE_MUL_EQ,				// *=
+	K_LANG_USER_OP_CODE_DIV_EQ,				// /=
+	K_LANG_USER_OP_CODE_LEFT_SHIFT,			// <<
+	K_LANG_USER_OP_CODE_RIGHT_SHIFT,		// >>
 
 	K_LANG_USER_OP_CODE_COUNT,			// count
 };
 
 /*
 ==================================================================
-interpreter op codes, compiled from language and run in interpreter
+language specific op codes, compiled from language and run in vm/interpreter
 ==================================================================
 */
-typedef u64 K_LANG_OP_CODE;
-enum {
-	K_LANG_OP_CODE_NONE			= 1 << 0, // uninitialized
-	K_LANG_OP_CODE_LOAD_VAR		= 1 << 1, // load var, scoped
-	K_LANG_OP_CODE_LOAD_CONST	= 1 << 2, // load const, can be global 
-	K_LANG_OP_CODE_LOAD_GLOBAL	= 1 << 3, // load global, can be func or var
-	K_LANG_OP_CODE_CALL_FUNC	= 1 << 4, // call func, must be loaded
-	K_LANG_OP_CODE_CALL_RETURN	= 1 << 5, // return 
+typedef enum K_LANG_OP_CODE {
+	K_LANG_OP_UNKNOWN,
+	K_LANG_OP_CONSTANT,
+	K_LANG_OP_ADD,
+	K_LANG_OP_SUB,
+	K_LANG_OP_MUL,
+	K_LANG_OP_DIV,
+	K_LANG_OP_NEGATIVE,
+	K_LANG_OP_TRUE,
+	K_LANG_OP_FALSE,
+	K_LANG_OP_EQUAL,
+	K_LANG_OP_LESS,
+	K_LANG_OP_GREATER,
+	K_LANG_OP_PRINT,
+	K_LANG_OP_NOT,
+	K_LANG_OP_NULL,
+	K_LANG_OP_DEFINED_GLOBAL,
 
-	K_LANG_OP_CODE_CALL_ERR		= 1 << 29, // interpreter error
-	K_LANG_OP_CODE_CALL_WARNING	= 1 << 30, // interperter warning
-	K_LANG_OP_CODE_CALL_END		= 1 << 31, // end
-};
+	K_LANG_OP_CALL_0,
+	K_LANG_OP_CALL_1,
+	K_LANG_OP_CALL_2,
+	K_LANG_OP_CALL_3,
+	K_LANG_OP_CALL_4,
+	K_LANG_OP_CALL_5,
+	K_LANG_OP_CALL_6,
+	K_LANG_OP_CALL_7,
+	K_LANG_OP_CALL_8,
+
+	K_LANG_OP_GET_LOCAL,
+	K_LANG_OP_SET_LOCAL,
+
+	K_LANG_OP_GET_UPVALUE,
+	K_LANG_OP_SET_UPVALUE,
+
+	K_LANG_OP_GET_GLOBAL,
+	K_LANG_OP_SET_GLOBAL,
+
+	K_LANG_OP_RETURN,
+} K_LANG_OP_CODE;
 
 #endif
 

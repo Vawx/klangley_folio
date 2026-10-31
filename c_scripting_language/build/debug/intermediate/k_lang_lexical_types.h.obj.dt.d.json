@@ -129,7 +129,9 @@
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\winsvc.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\mcx.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\imm.h",
-            "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\ime_cmodes.h"
+            "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\ime_cmodes.h",
+            "k:\\code\\lang\\source\\k_lang_array.h",
+            "k:\\code\\lang\\source\\k_lang_platform_flags.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

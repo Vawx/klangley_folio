@@ -1,5 +1,8 @@
-K:\code\lang\source\k_lang.c;K:\code\lang\build\debug\intermediate\k_lang.obj
-K:\code\lang\source\k_lang_array.c;K:\code\lang\build\debug\intermediate\k_lang_array.obj
-K:\code\lang\source\k_lang_expression.c;K:\code\lang\build\debug\intermediate\k_lang_expression.obj
-K:\code\lang\source\k_lang_file.c;K:\code\lang\build\debug\intermediate\k_lang_file.obj
-K:\code\lang\source\k_lang_lexical.c;K:\code\lang\build\debug\intermediate\k_lang_lexical.obj
+K:\code\portfolio\c_scripting_language\source\k_lang.c;K:\code\portfolio\c_scripting_language\build\debug\intermediate\k_lang.obj
+K:\code\portfolio\c_scripting_language\source\k_lang_array.c;K:\code\portfolio\c_scripting_language\build\debug\intermediate\k_lang_array.obj
+K:\code\portfolio\c_scripting_language\source\k_lang_assert.c;K:\code\portfolio\c_scripting_language\build\debug\intermediate\k_lang_assert.obj
+K:\code\portfolio\c_scripting_language\source\k_lang_compile.c;K:\code\portfolio\c_scripting_language\build\debug\intermediate\k_lang_compile.obj
+K:\code\portfolio\c_scripting_language\source\k_lang_file.c;K:\code\portfolio\c_scripting_language\build\debug\intermediate\k_lang_file.obj
+K:\code\portfolio\c_scripting_language\source\k_lang_lexical.c;K:\code\portfolio\c_scripting_language\build\debug\intermediate\k_lang_lexical.obj
+K:\code\portfolio\c_scripting_language\source\k_lang_vm.c;K:\code\portfolio\c_scripting_language\build\debug\intermediate\k_lang_vm.obj
+K:\code\portfolio\c_scripting_language\source\k_lang_vm_object.c;K:\code\portfolio\c_scripting_language\build\debug\intermediate\k_lang_vm_object.obj

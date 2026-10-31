@@ -24,16 +24,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "k_lang_lexical_types.h"
 #include "k_lang_file.h"
 
-typedef void k_langley_parser_handle_t;
-
-/*
-==================================================================
-begin lexical process for file handle
-@src: src file handle. expected to be already loaded
-return : k_langley_parser_handle_t *
-==================================================================
-*/
-extern k_langley_parser_handle_t *k_lang_lexical_begin(const k_lang_file_handle_t *src);
+extern k_lang_parser_t *k_lang_lexical_begin(const k_lang_file_handle_t *src_file);
 
 
 #endif

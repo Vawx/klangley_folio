@@ -24,10 +24,19 @@
     <ClCompile Include="source\k_lang_array.c">
       <Filter>Source</Filter>
     </ClCompile>
-    <ClCompile Include="source\k_lang_expression.c">
+    <ClCompile Include="source\k_lang_file.c">
       <Filter>Source</Filter>
     </ClCompile>
-    <ClCompile Include="source\k_lang_file.c">
+    <ClCompile Include="source\k_lang_vm.c">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\k_lang_compile.c">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\k_lang_assert.c">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\k_lang_vm_object.c">
       <Filter>Source</Filter>
     </ClCompile>
   </ItemGroup>
@@ -51,6 +60,21 @@
       <Filter>Header</Filter>
     </ClInclude>
     <ClInclude Include="source\k_lang_file.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="source\k_lang_assert.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="source\k_lang_compiler_types.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="source\k_lang_compiler.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="source\k_lang_vm.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="source\k_lang_vm_object.h">
       <Filter>Header</Filter>
     </ClInclude>
   </ItemGroup>

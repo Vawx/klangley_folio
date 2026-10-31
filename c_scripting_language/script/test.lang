@@ -1,8 +1,1 @@
-#implement test_script
-
-int x = 4;
-float y = 12.44;
-
-func test_add(int x, int y) : int {
-	return x + y;
-}
+print !(5 - 4 > 3 * 2 == !null);

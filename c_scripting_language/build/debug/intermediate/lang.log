@@ -1,21 +1,46 @@
 ﻿C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(536,5): warning MSB8004: Intermediate Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Intermediate Directory.
 C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(537,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
+  k_lang.c
+  k_lang_array.c
+  k_lang_assert.c
+K:\code\portfolio\c_scripting_language\source\k_lang_array.c(127,55): warning C4133: '-': incompatible types - from 'void *' to 'u8 *'
+  k_lang_compile.c
+K:\code\portfolio\c_scripting_language\source\k_lang_compile.c(290,9): warning C4090: 'initializing': different 'const' qualifiers
+  k_lang_file.c
+K:\code\portfolio\c_scripting_language\source\k_lang_file.c(60,43): warning C4244: '=': conversion from '__int64' to 'u8', possible loss of data
+K:\code\portfolio\c_scripting_language\source\k_lang_file.c(68,41): warning C4244: 'function': conversion from 'const u64' to 'const u32', possible loss of data
+K:\code\portfolio\c_scripting_language\source\k_lang_file.c(51,18): warning C4267: 'initializing': conversion from 'size_t' to 'const u8', possible loss of data
+K:\code\portfolio\c_scripting_language\source\k_lang_file.c(100,2): warning C4047: 'return': 'u64' differs in levels of indirection from 'void *'
+K:\code\portfolio\c_scripting_language\source\k_lang_file.c(137,44): warning C4244: '=': conversion from '__int64' to 'u8', possible loss of data
+K:\code\portfolio\c_scripting_language\source\k_lang_file.c(129,10): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\portfolio\c_scripting_language\source\k_lang_file.c(152,51): warning C4244: 'function': conversion from 'const u64' to 'const u32', possible loss of data
+K:\code\portfolio\c_scripting_language\source\k_lang_file.c(158,8): warning C4090: 'initializing': different 'const' qualifiers
   k_lang_lexical.c
-K:\code\lang\source\k_lang_lexical.c(342,109): warning C4047: '==': 'u8 *' differs in levels of indirection from 'int'
-K:\code\lang\source\k_lang_lexical.c(376,9): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\lang\source\k_lang_lexical.c(385,8): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\lang\source\k_lang_lexical.c(404,40): warning C4244: 'initializing': conversion from '__int64' to 'const u16', possible loss of data
-K:\code\lang\source\k_lang_lexical.c(420,9): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\lang\source\k_lang_lexical.c(453,72): warning C4244: 'function': conversion from '__int64' to 'u32', possible loss of data
-K:\code\lang\source\k_lang_lexical.c(459,52): warning C4047: 'function': 'k_lang_parser_t *' differs in levels of indirection from 'k_lang_parser_t **'
-K:\code\lang\source\k_lang_lexical.c(459,52): warning C4024: 'k_lang_lexical_internal_next_character': different types for formal and actual parameter 1
-K:\code\lang\source\k_lang_lexical.c(463,48): warning C4047: 'function': 'k_lang_parser_t *' differs in levels of indirection from 'k_lang_parser_t **'
-K:\code\lang\source\k_lang_lexical.c(463,48): warning C4024: 'k_lang_lexical_internal_next_character': different types for formal and actual parameter 1
-K:\code\lang\source\k_lang_lexical.c(470,9): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\lang\source\k_lang_lexical.c(498,40): warning C4244: 'initializing': conversion from '__int64' to 'const u32', possible loss of data
-K:\code\lang\source\k_lang_lexical.c(500,9): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\lang\source\k_lang_lexical.c(539,30): warning C4244: '=': conversion from '__int64' to 'u32', possible loss of data
-K:\code\lang\source\k_lang_lexical.c(522,34): warning C4244: 'initializing': conversion from '__int64' to 'u32', possible loss of data
-K:\code\lang\source\k_lang_lexical.c(571,16): warning C4090: '=': different 'const' qualifiers
-K:\code\lang\source\k_lang_lexical.c(575,29): warning C4244: 'initializing': conversion from 'u64' to 'const u32', possible loss of data
-  lang.vcxproj -> K:\code\lang\build\debug\lang.exe
+K:\code\portfolio\c_scripting_language\source\k_lang_lexical.c(253,109): warning C4047: '==': 'u8 *' differs in levels of indirection from 'int'
+K:\code\portfolio\c_scripting_language\source\k_lang_lexical.c(287,9): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\portfolio\c_scripting_language\source\k_lang_lexical.c(296,8): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\portfolio\c_scripting_language\source\k_lang_lexical.c(347,40): warning C4244: 'initializing': conversion from '__int64' to 'const u16', possible loss of data
+K:\code\portfolio\c_scripting_language\source\k_lang_lexical.c(368,10): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\portfolio\c_scripting_language\source\k_lang_lexical.c(408,72): warning C4244: 'function': conversion from '__int64' to 'u32', possible loss of data
+K:\code\portfolio\c_scripting_language\source\k_lang_lexical.c(426,9): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\portfolio\c_scripting_language\source\k_lang_lexical.c(454,40): warning C4244: 'initializing': conversion from '__int64' to 'const u32', possible loss of data
+K:\code\portfolio\c_scripting_language\source\k_lang_lexical.c(456,9): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\portfolio\c_scripting_language\source\k_lang_lexical.c(495,30): warning C4244: '=': conversion from '__int64' to 'u32', possible loss of data
+K:\code\portfolio\c_scripting_language\source\k_lang_lexical.c(478,34): warning C4244: 'initializing': conversion from '__int64' to 'u32', possible loss of data
+K:\code\portfolio\c_scripting_language\source\k_lang_lexical.c(539,17): warning C4090: '=': different 'const' qualifiers
+K:\code\portfolio\c_scripting_language\source\k_lang_lexical.c(543,29): warning C4244: 'initializing': conversion from 'u64' to 'const u32', possible loss of data
+  k_lang_vm.c
+K:\code\portfolio\c_scripting_language\source\k_lang_vm.c(243,34): warning C4090: '=': different 'const' qualifiers
+K:\code\portfolio\c_scripting_language\source\k_lang_vm.c(254,68): warning C4133: 'function': incompatible types - from 'k_lang_script_object_t *' to 'k_lang_value_t *'
+K:\code\portfolio\c_scripting_language\source\k_lang_vm.c(279,5): warning C4244: 'initializing': conversion from 'r64' to 's64', possible loss of data
+K:\code\portfolio\c_scripting_language\source\k_lang_vm.c(282,5): warning C4244: 'initializing': conversion from 'r64' to 's64', possible loss of data
+K:\code\portfolio\c_scripting_language\source\k_lang_vm.c(285,5): warning C4244: 'initializing': conversion from 'r64' to 's64', possible loss of data
+K:\code\portfolio\c_scripting_language\source\k_lang_vm.c(288,5): warning C4244: 'initializing': conversion from 'r64' to 's64', possible loss of data
+K:\code\portfolio\c_scripting_language\source\k_lang_vm.c(253,21): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\portfolio\c_scripting_language\source\k_lang_vm.c(315,21): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\portfolio\c_scripting_language\source\k_lang_vm.c(355,28): warning C4090: '=': different 'const' qualifiers
+  k_lang_vm_object.c
+K:\code\portfolio\c_scripting_language\source\k_lang_vm_object.c(61,8): warning C4090: '=': different 'const' qualifiers
+K:\code\portfolio\c_scripting_language\source\k_lang_vm_object.c(133,7): warning C4090: 'initializing': different 'const' qualifiers
+  Generating Code...
+  lang.vcxproj -> K:\code\portfolio\c_scripting_language\build\debug\lang.exe

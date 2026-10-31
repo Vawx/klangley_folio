@@ -44,6 +44,32 @@ extern k_lang_array_handle_t *k_lang_array_create(const u32 count, const u16 typ
 
 /*
 ==================================================================
+commits an open ended (no bounds) array. this _MUST_ happen
+for the array to be "generally used". as in, until the array
+is committed using size(), count(), etc _will assert_
+using next() will _NOT_ assert
+@arr: the array to commit (must have been opened first)
+@count: number of elements this array is using
+return: updated arr
+==================================================================
+*/
+extern const k_lang_array_handle_t *k_lang_array_commit_open_ended(const k_lang_array_handle_t *arr, const u32 count);
+
+/*
+==================================================================
+creates an array with no bounds. if the bounds are not closed and the
+array is used, it will assert. k_lang_array_commit_open_ended(arr, count)
+will close the array, making it usable
+@count: element count
+@type_size: size of the element type
+return: k_lang_array_handle_t, used to access the array and its 
+members.
+==================================================================
+*/
+extern k_lang_array_handle_t *k_lang_array_create_open_ended(const u16 type_size);
+
+/*
+==================================================================
 get the array size, in total
 @arr_handle: array to get from
 return: how much memory, in bytes, this array has reserved. "ptr" to "end"
@@ -78,6 +104,16 @@ return: how many elements are in this array from "ptr" to "walking"
 ==================================================================
 */
 extern u32 k_lang_array_count(const k_lang_array_handle_t *arr_handle);
+
+/*
+==================================================================
+get array element at index, if possible
+@arr: array to get from
+@idx: idx in array to get
+return: void * to the array ptr index
+==================================================================
+*/
+extern const void *k_lang_array_at(const k_lang_array_handle_t *arr_handle, const u32 idx);
 
 /*
 ==================================================================

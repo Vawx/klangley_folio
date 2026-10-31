@@ -20,7 +20,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 /**
-#implements test_script
+#implement test_script
 
 int x = 4;
 float y = 12.44f;
@@ -34,6 +34,9 @@ func test_add(int x, int y) : int {
 #include "k_lang_platform_flags.h"
 #include "k_lang_file.h"
 #include "k_lang_lexical.h"
+#include "k_lang_compiler.h"
+#include "k_lang_assert.h"
+#include "k_lang_vm.h"
 
 K_LANG_PLATFORM_FLAG k_lang_get_platform() {
 	#if defined(K_LANG_WIN32) 
@@ -70,10 +73,17 @@ boolean k_lang_platform_memory_free(void *ptr) {
 
 
 int main(int argc, char **argv) {
-	k_lang_file_set_root_directory(argv[0], strlen(argv[0]));
+	k_lang_file_set_root_directory(argv[0], (u8)strlen(argv[0]));
+	k_lang_logger_init();
 
 	k_lang_file_handle_t *file_handle = k_lang_file_for("test.lang");
-	k_lang_lexical_begin(file_handle);
+	k_lang_parser_t *parser = k_lang_lexical_begin(file_handle);
+	k_lang_script_object_t *script_obj = k_lang_compiler_begin_compile(parser->tokens);
+	if(script_obj == NULL) {
+		LOG_PANIC("failed to compile script");
+	}
+
+	k_lang_virtual_machine_interpret_start(script_obj);
 
 	return 0;
 }

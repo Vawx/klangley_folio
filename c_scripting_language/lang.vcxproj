@@ -21,18 +21,26 @@
   <ItemGroup>
     <ClCompile Include="source\k_lang.c" />
     <ClCompile Include="source\k_lang_array.c" />
-    <ClCompile Include="source\k_lang_expression.c" />
+    <ClCompile Include="source\k_lang_assert.c" />
+    <ClCompile Include="source\k_lang_compile.c" />
     <ClCompile Include="source\k_lang_file.c" />
     <ClCompile Include="source\k_lang_lexical.c" />
+    <ClCompile Include="source\k_lang_vm.c" />
+    <ClCompile Include="source\k_lang_vm_object.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="source\k_lang_array.h" />
+    <ClInclude Include="source\k_lang_assert.h" />
+    <ClInclude Include="source\k_lang_compiler.h" />
+    <ClInclude Include="source\k_lang_compiler_types.h" />
     <ClInclude Include="source\k_lang_file.h" />
     <ClInclude Include="source\k_lang_int.h" />
     <ClInclude Include="source\k_lang_lexical.h" />
     <ClInclude Include="source\k_lang_lexical_types.h" />
     <ClInclude Include="source\k_lang_op_codes.h" />
     <ClInclude Include="source\k_lang_platform_flags.h" />
+    <ClInclude Include="source\k_lang_vm.h" />
+    <ClInclude Include="source\k_lang_vm_object.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="script\test.lang" />
@@ -135,7 +143,7 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>Default</LanguageStandard>
       <ExceptionHandling>false</ExceptionHandling>

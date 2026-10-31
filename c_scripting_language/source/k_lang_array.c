@@ -54,9 +54,9 @@ contains global buffers
 ==================================================================
 */
 typedef struct k_lang_array_private_t {
-	u8 *global_memory_pointer;
-	u8 *global_memory_pointer_walking;
-	u8 *global_memory_pointer_end;
+	void *global_memory_pointer;
+	void *global_memory_pointer_walking;
+	void *global_memory_pointer_end;
 
 	k_lang_array_t *arrays;
 	k_lang_array_t *arrays_walking;
@@ -89,7 +89,7 @@ static k_lang_array_private_t *k_lang_array_private() {
 	if(arr_private.global_memory_pointer == NULL) {
 		arr_private.global_memory_pointer = k_lang_platform_memory_alloc(K_LANG_ARRAY_PRIVATE_GLOBAL_MEMORY_BUFFER_ALLOCATION_SIZE);
 		arr_private.global_memory_pointer_walking = arr_private.global_memory_pointer;
-		arr_private.global_memory_pointer_end = arr_private.global_memory_pointer + K_LANG_ARRAY_PRIVATE_GLOBAL_MEMORY_BUFFER_ALLOCATION_SIZE;
+		arr_private.global_memory_pointer_end = (u8*)arr_private.global_memory_pointer + K_LANG_ARRAY_PRIVATE_GLOBAL_MEMORY_BUFFER_ALLOCATION_SIZE;
 		arr_private.global_array_memory_size = K_LANG_ARRAY_PRIVATE_GLOBAL_MEMORY_BUFFER_ALLOCATION_SIZE;
 
 		arr_private.arrays = (k_lang_array_t *)k_lang_platform_memory_alloc(K_LANG_ARRAY_PRIVATE_ARRAYS_INITIAL_COUNT * sizeof(k_lang_array_t *));
@@ -109,6 +109,11 @@ static boolean k_lang_array_internal_is_arr_valid(const k_lang_array_t *arr) {
 }
 
 k_lang_array_t *k_lang_array_create(const u32 count, const u16 type_size) {
+	if(type_size <= 0) {
+		__debugbreak(); // invalid size
+		return NULL;
+	}
+
 	k_lang_array_private_t *arr_private = k_lang_array_private();
 	if(arr_private->arrays_walking < arr_private->arrays_end) {
 		k_lang_array_t *arr = arr_private->arrays_walking++; // take and then increment arrays walking count
@@ -118,8 +123,8 @@ k_lang_array_t *k_lang_array_create(const u32 count, const u16 type_size) {
 		arr->type_size = type_size;
 		arr->requested_next_waiting_for_commit = k_false;
 
-		arr_private->global_memory_pointer_walking += count * type_size;
-		if((arr_private->global_memory_pointer_walking - arr_private->global_memory_pointer) < count * type_size) {
+		(u8*)arr_private->global_memory_pointer_walking += count * type_size;
+		if(((u8*)arr_private->global_memory_pointer_walking - arr_private->global_memory_pointer) < count * type_size) {
 			__debugbreak(); // out of global memory
 		}
 
@@ -130,7 +135,40 @@ k_lang_array_t *k_lang_array_create(const u32 count, const u16 type_size) {
 	return NULL;
 }
 
+const k_lang_array_t *k_lang_array_commit_open_ended(const k_lang_array_t *arr, const u32 count) {
+	if(arr->end != NULL) {
+		__debugbreak(); // trying to commit an open ended array that isnt open ended
+	}
+
+	k_lang_array_t *in_arr = (k_lang_array_t *)arr;
+	in_arr->end = in_arr->ptr + (count * arr->type_size);
+	return arr;
+}
+
+k_lang_array_t *k_lang_array_create_open_ended(const u16 type_size) {
+	if(type_size <= 0) {
+		__debugbreak(); // invalid size
+		return NULL;
+	}
+
+	k_lang_array_private_t *arr_private = k_lang_array_private();
+	if(arr_private->arrays_walking < arr_private->arrays_end) {
+		k_lang_array_t *arr = arr_private->arrays_walking++;
+		arr->ptr = arr_private->global_memory_pointer_walking;
+		arr->walking = arr->ptr;
+		arr->end = NULL; // this as null flags this array as something that cant be generally used, as its bounds are unidentifiable
+		arr->type_size = type_size;
+		arr->requested_next_waiting_for_commit = k_false;
+		return arr;
+	}
+	return NULL;
+}
+
 u64 k_lang_array_size_total(const k_lang_array_t *arr_handle) {
+	if(arr_handle->end == NULL) {
+		__debugbreak(); // trying to get size from an open ended array, which has no size
+	}
+
 	if(k_lang_array_internal_is_arr_valid(arr_handle) == k_true) {
 		return arr_handle->end - arr_handle->ptr;
 	}
@@ -138,6 +176,10 @@ u64 k_lang_array_size_total(const k_lang_array_t *arr_handle) {
 }
 
 u64 k_lang_array_size(const k_lang_array_t *arr_handle) {
+	if(arr_handle->end == NULL) {
+		__debugbreak(); // trying to get size from an open ended array, which has no size
+	}
+
 	if(k_lang_array_internal_is_arr_valid(arr_handle) == k_true) {
 		return arr_handle->walking - arr_handle->ptr;
 	}
@@ -145,20 +187,43 @@ u64 k_lang_array_size(const k_lang_array_t *arr_handle) {
 }
 
 u32 k_lang_array_count_total(const k_lang_array_t *arr_handle) {
+	if(arr_handle->end == NULL) {
+		__debugbreak(); // trying to get count from an open ended array, which has no count
+	}
+
 	u64 size = k_lang_array_size_total(arr_handle);
 	if(size > 0) {
-		return size / arr_handle->type_size;
+		return (u32)(size / arr_handle->type_size);
 	}
 	return 0;
 }
 
 u32 k_lang_array_count(const k_lang_array_t *arr_handle) {
+	if(arr_handle->end == NULL) {
+		__debugbreak(); // trying to get count from an open ended array, which has no count
+	}
+
 	u64 size = k_lang_array_size(arr_handle);
 	if(size > 0) {
-		return size / arr_handle->type_size;
+		return (u32)(size / arr_handle->type_size);
 	}
 	return 0;
 }
+
+const void *k_lang_array_at(const k_lang_array_t *arr_handle, const u32 idx) {
+	if(arr_handle->end == NULL) {
+		__debugbreak(); // trying to get an element from an array that has no bounds
+	}
+
+	if(k_lang_array_internal_is_arr_valid(arr_handle) == k_true) {
+		if(idx <= k_lang_array_count(arr_handle)) {
+			return &arr_handle->ptr[idx * arr_handle->type_size];
+		}
+	}
+	__debugbreak(); // the array failed to be valid or idx is out of range.
+	return NULL;
+}
+
 
 u16 k_lang_array_type_size(const k_lang_array_t *arr_handle) {
 	if(k_lang_array_internal_is_arr_valid(arr_handle) == k_true) {
@@ -168,6 +233,17 @@ u16 k_lang_array_type_size(const k_lang_array_t *arr_handle) {
 }
 
 const void *k_lang_array_ptr_const(const k_lang_array_t *arr_handle) {
+	if(arr_handle->end == NULL) {
+		// i am unsure about letting the constant version of the pointer 
+		// be accessible in the "open ended" state. 
+		// what im going to do now is allow it if the array is valid but im unsure of
+		// the totality / concequence(s) that could arrise from doing this
+		// todo: mess with this and see how it breaks
+
+		// extra note: this is one of those implied risks of exposing direct access to 
+		// memory buffers. be careful
+	}
+
 	if(k_lang_array_internal_is_arr_valid(arr_handle) == k_true) {
 		return arr_handle->ptr;
 	}
@@ -175,6 +251,10 @@ const void *k_lang_array_ptr_const(const k_lang_array_t *arr_handle) {
 }
 
 void *k_lang_array_ptr(const k_lang_array_t *arr_handle) {
+	if(arr_handle->end == NULL) {
+		__debugbreak(); // do not allow direct access/handling the pointer to an open ended array
+	}
+
 	if(k_lang_array_internal_is_arr_valid(arr_handle) == k_true) {
 		return arr_handle->ptr;
 	}
@@ -182,6 +262,10 @@ void *k_lang_array_ptr(const k_lang_array_t *arr_handle) {
 }
 
 static boolean k_lang_array_internal_has_room(const k_lang_array_t *arr) {
+	if(arr->end == NULL) {
+		return k_true;
+	}
+
 	const u16 current_count = k_lang_array_count(arr);
 	const u16 total_count = k_lang_array_count_total(arr);
 	return current_count < total_count;
