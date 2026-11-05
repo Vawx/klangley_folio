@@ -25,6 +25,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 extern void k_lang_virtual_machine_interpret_start(k_lang_script_object_t *func_obj);
-
+extern void k_lang_virtual_machine_print_value(const k_lang_value_t *val);
+	 
 #endif
 

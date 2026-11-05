@@ -24,6 +24,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "k_lang_compiler_types.h"
 
 extern k_lang_script_object_t *k_lang_compiler_begin_compile(const k_lang_array_handle_t *tokens_handle);
-
+extern u32 k_lang_compiler_dissassemble_instruction(k_lang_code_blob_t *blob, u32 offset);
+	 
 
 #endif

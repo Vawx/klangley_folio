@@ -2,7 +2,7 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-      <FullPath>K:\code\portfolio\c_scripting_language\build\debug\lang.exe</FullPath>
+      <FullPath>K:\code\lang\build\debug\lang.exe</FullPath>
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles />

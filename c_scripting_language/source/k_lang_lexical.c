@@ -321,6 +321,7 @@ static k_lang_token_t *k_lang_lexical_internal_token_single_lexeme(k_lang_token_
 		} break;
 		case K_LANG_SYMBOL_SEMI_COLON: {
 			token->type = K_LANG_LEXICAL_TOKEN_TYPE_SEMI_COLON;
+			*(parser->src_current - 1) = '\0';
 		} break;
 		case K_LANG_SYMBOL_COLON: {
 			token->type = K_LANG_LEXICAL_TOKEN_TYPE_COLON;
@@ -355,6 +356,7 @@ static k_lang_token_t *k_lang_lexical_internal_token_alphabet(k_lang_token_t *to
 			// found matching keyword, no longer ident.
 			token->type = k_lang_lexical_internal_keywords[i].type;
 			token->lexeme.ptr = k_lang_lexical_internal_keywords[i].ptr;
+			token->lexeme.is_long = k_true;
 			token->s_val = start_char_ptr;
 			found_keyword = k_true;
 			break;
@@ -369,6 +371,7 @@ static k_lang_token_t *k_lang_lexical_internal_token_alphabet(k_lang_token_t *to
 			*single_lexeme_ptr = *start_char_ptr;
 		} else {
 			token->lexeme.ptr = start_char_ptr;
+			token->lexeme.is_long = k_true;
 		}
 	}
 
@@ -378,6 +381,7 @@ static k_lang_token_t *k_lang_lexical_internal_token_alphabet(k_lang_token_t *to
 		// if the next character is a terminator character, zero it		
 		*parser->src_current++ = '\0';
 	}
+
 
 	k_lang_array_commit(parser->tokens, token);	
 
@@ -406,7 +410,7 @@ static k_lang_token_t *k_lang_lexical_internal_token_number(k_lang_token_t *toke
 	if(expected_floating_point == k_true) {
 		token->type = K_LANG_LEXICAL_TOKEN_TYPE_FLOAT;
 		token->f_val = k_lang_lexical_string_to_float(num_start_ptr, num_ptr - num_start_ptr);
-		parser->src_current += num_ptr - num_start_ptr;
+		parser->src_current += (num_ptr - num_start_ptr) - 1;
 	} else {
 		token->type = K_LANG_LEXICAL_TOKEN_TYPE_INTEGER;
 		token->i_val = lexeme - '0';
@@ -417,6 +421,8 @@ static k_lang_token_t *k_lang_lexical_internal_token_number(k_lang_token_t *toke
 			token->i_val += nc - '0';
 			nc = k_lang_lexical_internal_next_character(parser);
 		}
+
+		--parser->src_current;
 	}
 
 	token->lexeme.is_long = expected_floating_point == k_true || token->i_val > 9;
@@ -556,14 +562,13 @@ k_lang_parser_t *k_lang_lexical_begin(const k_lang_file_handle_t *src_file) {
 	parser->tok_end = parser->tok_start + k_lang_array_size_total(parser->tokens);
 
 	for(;;) {
-	begin_loop:
 		static k_lang_token_t *last_token = NULL;
-
 		k_lang_token_t *token = k_lang_array_next(parser->tokens);
 		if(token == NULL) {
 			__debugbreak(); // out of tokens?
 		}
 
+		begin_loop:
 		const char c = k_lang_lexical_internal_next_character(parser);
 		switch(c) {
 			case K_LANG_EOF: { 
@@ -620,7 +625,7 @@ k_lang_parser_t *k_lang_lexical_begin(const k_lang_file_handle_t *src_file) {
 			case K_LANG_SYMBOL_COMMA: 
 			case K_LANG_SYMBOL_SEMI_COLON:
 			case K_LANG_SYMBOL_COLON: {
-				token = k_lang_lexical_internal_token_single_lexeme(token, parser, c);
+				token = k_lang_lexical_internal_token_single_lexeme(token, parser, c);				
 			} break;
 			case K_LANG_SYMBOL_DOUBLE_QUOTE: {
 				token = k_lang_lexical_internal_token_string_const(token, parser, c);

@@ -113,11 +113,16 @@ static void k_lang_compiler_internal_call(k_lang_compiler_t *compiler, boolean c
 static void k_lang_compiler_internal_variable(k_lang_compiler_t *compiler, boolean can_be_assigned);
 static void k_lang_compiler_internal_number_int(k_lang_compiler_t *compiler, boolean can_be_assigned);
 static void k_lang_compiler_internal_number_float(k_lang_compiler_t *compiler, boolean can_be_assigned);
+static void k_lang_compiler_internal_string(k_lang_compiler_t *compiler, boolean can_be_assigned);
+static void k_lang_compiler_internal_declaration(k_lang_compiler_t *compiler);
+static void k_lang_compiler_internal_declare_variable(k_lang_compiler_t *compiler);
 
 static void k_lang_compiler_internal_expression(k_lang_compiler_t *compiler);
 static void k_lang_compiler_internal_print_statement(k_lang_compiler_t *compiler);
 static boolean k_lang_compiler_internal_match_token_type(k_lang_compiler_t *compiler, K_LANG_LEXICAL_TOKEN_TYPE type);
 static u8 k_lang_compiler_internal_make_constant(k_lang_compiler_t *compiler, k_lang_value_t value);
+static void k_lang_compiler_internal_dissassemble_code_blob(k_lang_code_blob_t *blob, const char *name);
+
 /*
 ==================================================================
 this table drives the parser with precedence rules. each token
@@ -145,7 +150,7 @@ static const k_lang_compiler_precedence_rule_t compiler_precedence_rules[] = {
 	{K_LANG_LEXICAL_TOKEN_TYPE_LESS,				NULL,									k_lang_compiler_internal_binary,	K_LANG_COMPILER_PRECEDENCE_COMPARISON},
 	{K_LANG_LEXICAL_TOKEN_TYPE_LESS_EQ,				NULL,									k_lang_compiler_internal_binary,	K_LANG_COMPILER_PRECEDENCE_COMPARISON},
 	{K_LANG_LEXICAL_TOKEN_TYPE_IDENT,				k_lang_compiler_internal_variable,		NULL,								K_LANG_COMPILER_PRECEDENCE_NONE},
-	{K_LANG_LEXICAL_TOKEN_TYPE_STRING,				NULL,									NULL,								K_LANG_COMPILER_PRECEDENCE_NONE},
+	{K_LANG_LEXICAL_TOKEN_TYPE_STRING,				k_lang_compiler_internal_string,		NULL,								K_LANG_COMPILER_PRECEDENCE_NONE},
 	{K_LANG_LEXICAL_TOKEN_TYPE_FLOAT,				k_lang_compiler_internal_number_float,	NULL,								K_LANG_COMPILER_PRECEDENCE_NONE},
 	{K_LANG_LEXICAL_TOKEN_TYPE_INTEGER,				k_lang_compiler_internal_number_int,	NULL,								K_LANG_COMPILER_PRECEDENCE_NONE},
 	{K_LANG_LEXICAL_TOKEN_TYPE_AND,					NULL,									NULL,								K_LANG_COMPILER_PRECEDENCE_NONE},
@@ -192,6 +197,14 @@ typedef struct k_lang_compiler_local_value_t {
 	};
 } k_lang_compiler_local_value_t;
 
+
+/*
+==================================================================
+max number of local variables for any one function
+==================================================================
+*/
+#define K_LANG_COMPILER_LOCAL_VARIABLE_COUNT_MAX 32
+
 /*
 ==================================================================
 struct representation of a compiler value array. can be local or captured
@@ -201,7 +214,7 @@ struct representation of a compiler value array. can be local or captured
 ==================================================================
 */
 typedef struct k_lang_compiler_static_value_array_t {
-	k_lang_compiler_local_value_t arr[32];
+	k_lang_compiler_local_value_t arr[K_LANG_COMPILER_LOCAL_VARIABLE_COUNT_MAX];
 	u8 idx;
 } k_lang_compiler_static_value_array_t;
 
@@ -287,7 +300,7 @@ static k_lang_compiler_t *k_lang_compiler_internal_new(k_lang_compiler_t *last, 
 	} else {
 		local->token.lexeme.is_long = k_false;
 		local->token.lexeme.ptr = NULL;
-		char *single = &local->token.lexeme.single;
+		char *single = (char*)&local->token.lexeme.single;
 		*single = '\0';
 	}
 
@@ -297,8 +310,9 @@ static k_lang_compiler_t *k_lang_compiler_internal_new(k_lang_compiler_t *last, 
 }
 
 static void k_lang_compiler_internal_advance_token(k_lang_compiler_t * compiler) {
+	printf("%s\n", K_LANG_LEXICAL_TOKEN_TYPE_STR[compiler->current_token->type]);
 	compiler->current_token++;
-	if(compiler->current_token >= compiler->end_token) {
+	if(compiler->current_token > compiler->end_token) {
 		LOG_PANIC("cannot advance tokens any further.");
 		return;
 	}	
@@ -326,14 +340,14 @@ static void k_lang_compiler_internal_precedence(k_lang_compiler_t *compiler, K_L
 	}
 	
 	k_lang_compiler_precedence_rule_t *infix_rule = (k_lang_compiler_precedence_rule_t*)k_lang_compiler_internal_get_precedence_rule(compiler->current_token->type);
-	LOG_TELL("%d %s", infix_rule->precedence, K_LANG_LEXICAL_TOKEN_TYPE_STR[compiler->current_token->type]);
+	//LOG_TELL("%d %s", infix_rule->precedence, K_LANG_LEXICAL_TOKEN_TYPE_STR[compiler->current_token->type]);
 
 	boolean can_be_assigned = precedence <= K_LANG_COMPILER_PRECEDENCE_ASSIGNMENT;
 	prefix_func(compiler, can_be_assigned);
 
 	// not a big fan of how this while loop is written however:
-	// accessing precedence rules is static const data so if there is a failure here, its a logic fault. not a memory issue
-	// in that since, its ok 
+	// accessing precedence rules is static const data so if there is a failure here, its a logic fault. not a memory issue.
+	// its ok 
 	while(precedence <= ((k_lang_compiler_precedence_rule_t*)k_lang_compiler_internal_get_precedence_rule(compiler->current_token->type))->precedence) {
 		k_lang_compiler_internal_advance_token(compiler);
 		infix_rule = (k_lang_compiler_precedence_rule_t*)k_lang_compiler_internal_get_precedence_rule(compiler->current_token->last->type);
@@ -344,7 +358,6 @@ static void k_lang_compiler_internal_precedence(k_lang_compiler_t *compiler, K_L
 
 	if(can_be_assigned && k_lang_compiler_internal_match_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_EQ) == k_true) {
 		LOG_PANIC("invalid assignment target");
-		k_lang_compiler_internal_expression(compiler);
 	}
 }
 
@@ -362,7 +375,7 @@ static boolean k_lang_compiler_internal_match_token_type(k_lang_compiler_t *comp
 
 static void k_lang_compiler_internal_consume_token_type(k_lang_compiler_t *compiler, K_LANG_LEXICAL_TOKEN_TYPE type, const char *message) {
 	if(compiler->current_token->type == type) {
-		++compiler->current_token;
+		k_lang_compiler_internal_advance_token(compiler);
 		if(compiler->current_token > compiler->end_token) {
 			LOG_YELL("compiler token ptrs are out of range from each other");
 			__debugbreak();
@@ -373,61 +386,72 @@ static void k_lang_compiler_internal_consume_token_type(k_lang_compiler_t *compi
 }
 
 static u8 k_lang_compiler_internal_simple_instruction(const char *name, u32 offset) {
-	LOG_TELL("%s", name);
+	printf("%s\n", name);
+	return offset + 1;
+}
+
+static u8 k_lang_compiler_internal_simple_instruction_n(const char *name, s32 n, u32 offset) {
+	printf("%s_%d\n", name, n);
 	return offset + 1;
 }
 
 static u32 k_lang_compiler_internal_constant_instruction(const char *name, k_lang_code_blob_t *blob, u32 offset) {
 	const u8 *constant = k_lang_array_at(blob->instructions, offset + 1);
-	LOG_TELL("%-16s %4d '", name, *constant);
+	const k_lang_value_t *constant_val = k_lang_array_at(blob->constants, *constant);
+
+	printf("%-16s %4d '", name, constant);
+	k_lang_virtual_machine_print_value(constant_val);
 
 	const k_lang_value_t *val = k_lang_array_at(blob->constants, *constant);
 	if(val->type == K_LANG_VALUE_TYPE_INT) {
-		LOG_TELL("%d", val->i_val);
+		("%d\n", val->i_val);
 	}
+	printf("'\n");
 	return offset + 2;
 }
 
-static u32 k_lang_compiler_internal_dissassemble_instruction(k_lang_code_blob_t *blob, u32 offset) {
+static u32 k_lang_compiler_internal_byte_instruction(const char *name, k_lang_code_blob_t *blob, u32 offset) {
+	u8 *slot = k_lang_array_at(blob->instructions, offset + 1);
+	printf("%-16s %4d\n", name, *slot);
+	return offset + 2;
+}
+
+u32 k_lang_compiler_dissassemble_instruction(k_lang_code_blob_t *blob, u32 offset) {
+
 	const u8 *instruction = k_lang_array_at(blob->instructions, offset);
 	switch(*instruction) {
-		case K_LANG_OP_RETURN: {
-			return k_lang_compiler_internal_simple_instruction("OP_RETURN", offset);
-		};
-		case K_LANG_OP_CONSTANT: {
-			return k_lang_compiler_internal_constant_instruction("OP_CONSTANT", blob, offset);
-		};
-		case K_LANG_OP_NEGATIVE: {
-			return k_lang_compiler_internal_simple_instruction("OP_NEGATIVE", offset);
-		};
-		case K_LANG_OP_ADD: {
-			return k_lang_compiler_internal_simple_instruction("OP_ADD", offset);
-		};
-		case K_LANG_OP_SUB: {
-			return k_lang_compiler_internal_simple_instruction("OP_SUB", offset);
-		};
-		case K_LANG_OP_MUL: {
-			return k_lang_compiler_internal_simple_instruction("OP_MUL", offset);
-		};
-		case K_LANG_OP_DIV: {
-			return k_lang_compiler_internal_simple_instruction("OP_DIV", offset);
-		};
-		case K_LANG_OP_TRUE: {
-			return k_lang_compiler_internal_simple_instruction("OP_TRUE", offset);
-		} break;
-		case K_LANG_OP_FALSE: {
-			return k_lang_compiler_internal_simple_instruction("OP_FALSE", offset);
-		} break;
-		case K_LANG_OP_PRINT: {
-			return k_lang_compiler_internal_simple_instruction("OP_PRINT", offset);
-		} break;
-		case K_LANG_OP_NULL: {
-			return k_lang_compiler_internal_simple_instruction("OP_NULL", offset);
-		} break;
-		case K_LANG_OP_NOT: {
-			return k_lang_compiler_internal_simple_instruction("OP_NOT", offset);
-		} break;
+		case K_LANG_OP_RETURN:			{ return k_lang_compiler_internal_simple_instruction("OP_RETURN", offset); };
+		case K_LANG_OP_CONSTANT:		{ return k_lang_compiler_internal_constant_instruction("OP_CONSTANT", blob, offset); };
+		case K_LANG_OP_NEGATIVE:		{ return k_lang_compiler_internal_simple_instruction("OP_NEGATIVE", offset); };
+		case K_LANG_OP_ADD:				{ return k_lang_compiler_internal_simple_instruction("OP_ADD", offset); };
+		case K_LANG_OP_SUB:				{ return k_lang_compiler_internal_simple_instruction("OP_SUB", offset); };
+		case K_LANG_OP_MUL:				{ return k_lang_compiler_internal_simple_instruction("OP_MUL", offset); };
+		case K_LANG_OP_DIV:				{ return k_lang_compiler_internal_simple_instruction("OP_DIV", offset); };
+		case K_LANG_OP_TRUE:			{ return k_lang_compiler_internal_simple_instruction("OP_TRUE", offset); };
+		case K_LANG_OP_FALSE:			{ return k_lang_compiler_internal_simple_instruction("OP_FALSE", offset); };
+		case K_LANG_OP_PRINT:			{ return k_lang_compiler_internal_simple_instruction("OP_PRINT", offset); };
+		case K_LANG_OP_NULL:			{ return k_lang_compiler_internal_simple_instruction("OP_NULL", offset); };
+		case K_LANG_OP_NOT:				{ return k_lang_compiler_internal_simple_instruction("OP_NOT", offset); };
+		case K_LANG_OP_DEFINE_GLOBAL:	{ return k_lang_compiler_internal_constant_instruction("OP_DEFINE_GLOBAL", blob, offset); };
+		case K_LANG_OP_GET_GLOBAL:		{ return k_lang_compiler_internal_constant_instruction("OP_GET_GLOBAL", blob, offset); };
+		case K_LANG_OP_SET_GLOBAL:		{ return k_lang_compiler_internal_constant_instruction("OP_SET_GLOBAL", blob, offset); };
+		case K_LANG_OP_GET_LOCAL:		{ return k_lang_compiler_internal_byte_instruction("OP_GET_LOCAL", blob, offset); }
+		case K_LANG_OP_SET_LOCAL:		{ return k_lang_compiler_internal_byte_instruction("OP_SET_LOCAL", blob, offset); }
+		case K_LANG_OP_POP:				{ return k_lang_compiler_internal_simple_instruction("OP_POP", offset); };
+		case K_LANG_OP_EQ:				{ return k_lang_compiler_internal_simple_instruction("OP_EQ_EQ", offset); };
+		case K_LANG_OP_GREATER:			{ return k_lang_compiler_internal_simple_instruction("OP_GREATER", offset); };
+		case K_LANG_OP_LESS:			{ return k_lang_compiler_internal_simple_instruction("OP_LESS", offset); };
+		case K_LANG_OP_CALL_0:
+		case K_LANG_OP_CALL_1:
+		case K_LANG_OP_CALL_2:
+		case K_LANG_OP_CALL_3:
+		case K_LANG_OP_CALL_4:
+		case K_LANG_OP_CALL_5:
+		case K_LANG_OP_CALL_6:
+		case K_LANG_OP_CALL_7:
+		case K_LANG_OP_CALL_8:			{ return k_lang_compiler_internal_simple_instruction_n("OP_CALL", *instruction - K_LANG_OP_CALL_0, offset); };
 		default: {
+			LOG_YELL("uknown op %d", *instruction);
 			return offset + 1;	
 		}
 	}
@@ -439,22 +463,33 @@ static u8 k_lang_compiler_internal_identifier_constant(k_lang_compiler_t *compil
 	if(token->lexeme.is_long == k_true) {
 		val.s_val.ptr = token->lexeme.ptr;
 		val.s_val.len = (u32)strlen(token->lexeme.ptr);
+
+		val.name.ptr = token->lexeme.ptr;
+		val.name.len = val.s_val.len;
+
 	} else {
 		val.s_val.character = token->lexeme.single;
-		val.s_val.len = 1;
+		val.name.character = token->lexeme.single;
 	}
 
+
+	val.type = K_LANG_VALUE_TYPE_INDENTIFIER;
 	return k_lang_compiler_internal_make_constant(compiler, val);
 }
 
 static u8 k_lang_compiler_internal_parse_variable(k_lang_compiler_t *compiler, const char *err) {
 	k_lang_compiler_internal_consume_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_IDENT, err);
-	return k_lang_compiler_internal_identifier_constant(compiler, compiler->current_token);
+
+	k_lang_compiler_internal_declare_variable(compiler);
+	if(compiler->scope_depth > 0) {
+		return 0;
+	}
+	return k_lang_compiler_internal_identifier_constant(compiler, compiler->current_token->last);
 }
 
 static void k_lang_compiler_internal_dissassemble_code_blob(k_lang_code_blob_t *blob, const char *name) {
 	for(u32 i = 0; i < k_lang_array_count(blob->instructions);) {
-		i = k_lang_compiler_internal_dissassemble_instruction(blob, i);
+		i = k_lang_compiler_dissassemble_instruction(blob, i);
 		if(i == K_LANG_OP_UNKNOWN) {
 			__debugbreak(); // invalid instruction
 		}
@@ -569,7 +604,7 @@ static s8 k_lang_compiler_internal_resolve_up_value(k_lang_compiler_t *in_compil
 static void k_lang_compiler_internal_named_variable(k_lang_compiler_t *compiler, k_lang_token_t *token, boolean can_be_assigned) {
 	K_LANG_OP_CODE get_op = K_LANG_OP_UNKNOWN;
 	K_LANG_OP_CODE set_op = K_LANG_OP_UNKNOWN;
-	u8 arg = k_lang_compiler_internal_resolve_local_value(compiler, token, k_false);
+	s8 arg = k_lang_compiler_internal_resolve_local_value(compiler, token, k_false);
 	if (arg != -1) {
 		get_op = K_LANG_OP_GET_LOCAL;
 		set_op = K_LANG_OP_SET_LOCAL;
@@ -582,12 +617,29 @@ static void k_lang_compiler_internal_named_variable(k_lang_compiler_t *compiler,
 		set_op = K_LANG_OP_SET_GLOBAL;
 	}
 
-	if (can_be_assigned && k_lang_compiler_internal_check_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_EQ)) {
+	if (can_be_assigned && k_lang_compiler_internal_match_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_EQ) == k_true) {
 		k_lang_compiler_internal_expression(compiler);
 		k_lang_compiler_internal_emit_bytes(compiler, set_op, arg);
 	} else {		
 		k_lang_compiler_internal_emit_bytes(compiler, get_op, arg);
 	}
+}
+
+static void k_lang_compiler_internal_string(k_lang_compiler_t *compiler, boolean can_be_assigned) {
+	k_lang_value_t new_val = {.type = K_LANG_VALUE_TYPE_STRING};
+	k_lang_token_t *last = compiler->current_token->last;
+	if(last->type != K_LANG_LEXICAL_TOKEN_TYPE_STRING) {
+		LOG_PANIC("invalid token for string");
+	}
+
+	new_val.s_val.len = strlen(last->s_val);
+	if(new_val.s_val.len > 1) {
+		new_val.s_val.ptr = last->s_val;
+	} else {
+		new_val.s_val.character = *last->s_val;
+	}
+
+	k_lang_compiler_internal_emit_constant(compiler, new_val);
 }
 
 static void k_lang_compiler_internal_variable(k_lang_compiler_t *compiler, boolean can_be_assigned) {
@@ -620,6 +672,12 @@ static void k_lang_compiler_internal_literal(k_lang_compiler_t *compiler, boolea
 
 static void k_lang_compiler_internal_expression(k_lang_compiler_t *compiler) {
 	k_lang_compiler_internal_precedence(compiler, K_LANG_COMPILER_PRECEDENCE_ASSIGNMENT);
+}
+
+static void k_lang_compiler_internal_expression_statement(k_lang_compiler_t *compiler) {
+	k_lang_compiler_internal_expression(compiler);
+	k_lang_compiler_internal_emit_byte(compiler,  K_LANG_OP_POP);
+	k_lang_compiler_internal_consume_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_SEMI_COLON, "expect ; after value.");
 }
 
 static void k_lang_compiler_internal_unary(k_lang_compiler_t *compiler, boolean can_be_assigned) {
@@ -683,10 +741,10 @@ static void k_lang_compiler_internal_binary(k_lang_compiler_t *compiler, boolean
 			k_lang_compiler_internal_emit_byte(compiler, K_LANG_OP_DIV);
 		} break;
 		case K_LANG_LEXICAL_TOKEN_TYPE_NOT_EQ: {
-			k_lang_compiler_internal_emit_bytes(compiler, K_LANG_OP_EQUAL, K_LANG_OP_NOT);
+			k_lang_compiler_internal_emit_bytes(compiler, K_LANG_OP_EQ, K_LANG_OP_NOT);
 		} break;
 		case K_LANG_LEXICAL_TOKEN_TYPE_EQ_EQ: {
-			k_lang_compiler_internal_emit_byte(compiler, K_LANG_OP_EQUAL);
+			k_lang_compiler_internal_emit_byte(compiler, K_LANG_OP_EQ);
 		} break;
 		case K_LANG_LEXICAL_TOKEN_TYPE_GREATER: {
 			k_lang_compiler_internal_emit_byte(compiler, K_LANG_OP_GREATER);
@@ -703,6 +761,26 @@ static void k_lang_compiler_internal_binary(k_lang_compiler_t *compiler, boolean
 	}
 }
 
+static void k_lang_compiler_internal_begin_scope(k_lang_compiler_t *compiler) {
+	++compiler->scope_depth;
+}
+
+static void k_lang_compiler_internal_end_scope(k_lang_compiler_t *compiler) {
+	--compiler->scope_depth;
+
+	while(compiler->locals.idx > 0 && compiler->locals.arr[compiler->locals.idx - 1].depth > compiler->scope_depth) {
+		k_lang_compiler_internal_emit_byte(compiler, K_LANG_OP_POP);
+		--compiler->locals.idx;
+	}
+}
+
+static void k_lang_compiler_internal_block(k_lang_compiler_t *compiler) {
+	while(k_lang_compiler_internal_check_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_RIGHT_BRACE) == k_true && k_lang_compiler_internal_check_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_EOF) == k_false) {
+		k_lang_compiler_internal_declaration(compiler);
+	}
+	k_lang_compiler_internal_consume_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_RIGHT_BRACE, "expect } after block");
+}
+
 static void k_lang_compiler_internal_grouping(k_lang_compiler_t *compiler, boolean can_be_assigned) {
 	k_lang_compiler_internal_expression(compiler);
 	k_lang_compiler_internal_consume_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_RIGHT_PARENTHESES, "expect ')' after expression");
@@ -711,15 +789,44 @@ static void k_lang_compiler_internal_grouping(k_lang_compiler_t *compiler, boole
 static void k_lang_compiler_internal_statement(k_lang_compiler_t *compiler) {
 	if(k_lang_compiler_internal_match_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_PRINT) == k_true) {
 		k_lang_compiler_internal_print_statement(compiler);
+	} else if(k_lang_compiler_internal_match_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_LEFT_BRACE) == k_true) {
+		k_lang_compiler_internal_begin_scope(compiler);
+		k_lang_compiler_internal_block(compiler);
+		k_lang_compiler_internal_end_scope(compiler);
+	} else if(k_lang_compiler_internal_match_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_RETURN) == k_true) {
+		__debugbreak();
+	} else if(k_lang_compiler_internal_match_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_IF) == k_true) {
+		__debugbreak();
+	} else {
+		k_lang_compiler_internal_expression_statement(compiler);
 	}
 }
 
-static void k_lang_compiler_internal_define_variable(k_lang_compiler_t *compiler, const u8 val) {
-	k_lang_compiler_internal_emit_bytes(compiler, K_LANG_OP_DEFINED_GLOBAL, val);
+static void k_lang_compiler_internal_mark_local_initialized(k_lang_compiler_t *compiler) {
+	compiler->locals.arr[compiler->locals.idx - 1].depth = compiler->scope_depth;
 }
 
+static void k_lang_compiler_internal_define_variable(k_lang_compiler_t *compiler, const u8 val) {
+	if(compiler->scope_depth > 0) {
+		k_lang_compiler_internal_mark_local_initialized(compiler);
+		return;
+	}
+	k_lang_compiler_internal_emit_bytes(compiler, K_LANG_OP_DEFINE_GLOBAL, val);
+}
+
+static void k_lang_compiler_internal_add_local(k_lang_compiler_t *compiler, k_lang_token_t *local_token) {
+	if(compiler->locals.arr->idx >= K_LANG_COMPILER_LOCAL_VARIABLE_COUNT_MAX) {
+		LOG_PANIC("too many local variables in ffunction. limit is %d", K_LANG_COMPILER_LOCAL_VARIABLE_COUNT_MAX);
+	}
+
+	k_lang_compiler_local_value_t *local = &compiler->locals.arr[compiler->locals.arr->idx++];
+	memcpy(local, local_token, sizeof(k_lang_token_t));
+	local->depth = -1;
+}
+
+// this is an already defined variable declaration
 static void k_lang_compiler_internal_variable_declaration(k_lang_compiler_t *compiler) {
-	u8 global = k_lang_compiler_internal_parse_variable(compiler, "expect variable name");
+	u8 global = k_lang_compiler_internal_parse_variable(compiler, "expected variable name");
 
 	if(k_lang_compiler_internal_match_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_EQ) == k_true) {
 		k_lang_compiler_internal_expression(compiler);
@@ -727,12 +834,33 @@ static void k_lang_compiler_internal_variable_declaration(k_lang_compiler_t *com
 		k_lang_compiler_internal_emit_byte(compiler, K_LANG_OP_NULL);
 	}
 
-	k_lang_compiler_internal_consume_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_SEMI_COLON, "expect ; after variable decl");
+	k_lang_compiler_internal_consume_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_SEMI_COLON, "expect ; after declaration");
 	k_lang_compiler_internal_define_variable(compiler, global);
 }
 
+// this is declaring a new variable
+static void k_lang_compiler_internal_declare_variable(k_lang_compiler_t *compiler) {
+	if(compiler->scope_depth == 0) {
+		return;
+	}
+
+	k_lang_token_t *name = compiler->current_token->last;
+	for(u32 i = compiler->locals.idx - 1; i >= 0; i--) {
+		k_lang_compiler_local_value_t *local = &compiler->locals.arr[i];
+		if(local->depth != -1 && local->depth < compiler->scope_depth) {
+			break;
+		}
+		if(k_lang_compiler_internal_identifiers_equal(name, &local->token) == k_true) {
+			LOG_PANIC("already defined variable with name %s", name->lexeme.is_long ? name->lexeme.ptr : &name->lexeme.single);
+		}
+	}
+	k_lang_compiler_internal_add_local(compiler, name);
+}
+
 static void k_lang_compiler_internal_declaration(k_lang_compiler_t *compiler) {
-	if(k_lang_compiler_internal_match_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_VARIABLE) == k_true) {
+	if(k_lang_compiler_internal_match_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_VARIABLE) == k_true ||
+	   k_lang_compiler_internal_match_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_INTEGER) == k_true ||
+	   k_lang_compiler_internal_match_token_type(compiler, K_LANG_LEXICAL_TOKEN_TYPE_FLOAT) == k_true) {
 		k_lang_compiler_internal_variable_declaration(compiler);
 	} else {
 		k_lang_compiler_internal_statement(compiler);
@@ -772,6 +900,7 @@ k_lang_script_object_t *k_lang_compiler_begin_compile(const k_lang_array_handle_
 		compiler->start_token++;
 	}
 	
+
 	// reset compiler 
 	compiler->start_token = (k_lang_token_t*)k_lang_array_ptr(tokens_handle);
 	compiler->current_token = compiler->start_token;
@@ -797,6 +926,8 @@ k_lang_script_object_t *k_lang_compiler_begin_compile(const k_lang_array_handle_
 	do {
 		k_lang_compiler_internal_declaration(compiler);
 	} while(compiler->current_token->type != K_LANG_LEXICAL_TOKEN_TYPE_EOF);
+	
+	k_lang_compiler_internal_dissassemble_code_blob(compiler->current_blob, "initt");
 
 	compiler->current_token = compiler->start_token;
 

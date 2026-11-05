@@ -21,7 +21,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "k_lang_array.h"
 #include "k_lang_lexical_types.h"
-#include "k_lang_compiler_types.h"
+#include "k_lang_compiler.h"
 #include "k_lang_op_codes.h"
 #include "k_lang_assert.h"
 #include "k_lang_vm_object.h"
@@ -68,14 +68,21 @@ static const k_lang_value_t *k_lang_virtual_machine_internal_pop_value();
 utility for ops
 ==================================================================
 */
-#define K_LANG_VIRTUAL_MACHINE_BINARY_OP(value_type, op) \
-r64 b = k_lang_virtual_machine_internal_pop_value()->r_val; \
-r64 a = k_lang_virtual_machine_internal_pop_value()->r_val; \
-k_lang_virtual_machine_internal_push_value(value_type(a op b)); \
-
 #define K_LANG_VIRTUAL_MACHINE_BOOL_VAL(value)   ((k_lang_value_t){K_LANG_VALUE_TYPE_BOOLEAN, {.b_val = value}})
 #define K_LANG_VIRTUAL_MACHINE_NUMBER_VAL(value) ((k_lang_value_t){K_LANG_VALUE_TYPE_INT, {.i_val = value}})
 
+/*
+==================================================================
+struct defining an entry to global variables within the virtual
+machine.
+@lexeme: original definition by name (variable name)
+@value_ptr: global value ptr 
+==================================================================
+*/
+typedef struct k_lang_virtual_machine_global_entry_t {
+	k_lang_token_lexeme_t lexeme;
+	k_lang_value_t *value_ptr;
+} k_lang_virtual_machine_global_entry_t;
 
 /*
 ==================================================================
@@ -107,12 +114,15 @@ global instance of a virtual machine
 static k_lang_virtual_machine_t virtual_machine;
 
 static void k_lang_virtual_machine_internal_push_value(k_lang_value_t val_template) {
-	*virtual_machine.stack_top = val_template;
-	virtual_machine.stack_top++;
+	*virtual_machine.stack_top++ = val_template;
+	printf("");
 }
 
 static const k_lang_value_t *k_lang_virtual_machine_internal_pop_value() {
 	virtual_machine.stack_top--;
+	if(virtual_machine.stack_top < virtual_machine.stack) {
+		virtual_machine.stack_top = virtual_machine.stack;
+	}
 	return virtual_machine.stack_top;
 }
 
@@ -175,25 +185,29 @@ static boolean k_lang_virtual_machine_internal_call(k_lang_script_object_t *clos
     return k_true;
 }
 
-static void k_lang_virtual_machine_internal_print_value(const k_lang_value_t *val) {
+void k_lang_virtual_machine_print_value(const k_lang_value_t *val) {
 	switch(val->type) {
 		case K_LANG_VALUE_TYPE_FLOAT: {
-			LOG_TELL("%.6f", val->r_val);
+			printf("%.6f", val->r_val);
 		} break;
 		case K_LANG_VALUE_TYPE_INT: {
-			LOG_TELL("%d", val->i_val);
+			printf("%d", val->i_val);
 		} break;
 		case K_LANG_VALUE_TYPE_STRING: {
-			LOG_TELL("%s", val->s_val);
+			if(val->s_val.len > 1) {
+				printf("%s", val->s_val.ptr);
+			} else {
+				printf("%c", val->s_val.character);
+			}
 		} break;
 		case K_LANG_VALUE_TYPE_ARR: {
-			LOG_YELL("this is where arrays should be printed");
+			printf("this is where arrays should be printed\n");
 		} break;
 		case K_LANG_VALUE_TYPE_BOOLEAN: {
-			LOG_TELL("%s", val->b_val ? "true" : "false");
+			printf("%s", val->b_val ? "true" : "false");
 		} break;
 		case K_LANG_VALUE_TYPE_NULL: {
-			LOG_TELL("NULL");
+			printf("NULL");
 		} break;		
 	}
 }
@@ -244,10 +258,35 @@ static void k_lang_virtual_machine_internal_close_up_values(k_lang_value_t *last
 	}
 }
 
+static boolean k_lang_virtual_machine_is_value_global(k_lang_value_t *val) {
+	for(u32 i = 0; i < k_lang_array_count(virtual_machine.globals); ++i) {
+		k_lang_virtual_machine_global_entry_t *next_entry = k_lang_array_at(virtual_machine.globals, i);
+		if(val->s_val.len > 1 && next_entry->lexeme.is_long == k_true) {
+			if(strcmp(val->s_val.ptr, next_entry->lexeme.ptr) == 0) {
+				return k_true;
+			}
+		} else {
+			if(val->s_val.character == next_entry->lexeme.single) {
+				return k_true;
+			}
+		}		
+	}
+	return k_false;
+}
+
 static K_LANG_RESULT k_lang_virtual_machine_internal_interpret_start() {
 	k_lang_virtual_machine_call_frame_t *call_frame = &virtual_machine.call_frames[virtual_machine.call_frames_count - 1];
 
 	for(;;) {
+		printf("          ");
+		for (k_lang_value_t *slot = virtual_machine.stack; slot < virtual_machine.stack_top; slot++) {
+			printf("[ ");
+			k_lang_virtual_machine_print_value(slot);
+			printf(" ]");
+		}
+		printf("\n");
+		k_lang_compiler_dissassemble_instruction(call_frame->closure->closure.func_ptr->blob, call_frame->instruction_pointer - k_lang_array_ptr(call_frame->closure->closure.func_ptr->blob->instructions));
+
 		switch(*call_frame->instruction_pointer++) {
 			case K_LANG_OP_RETURN: {
 				k_lang_value_t *result = k_lang_virtual_machine_internal_pop_value();
@@ -260,7 +299,7 @@ static K_LANG_RESULT k_lang_virtual_machine_internal_interpret_start() {
 			} break;
 			case K_LANG_OP_NULL: {
 				k_lang_value_t new_val = {.type = K_LANG_VALUE_TYPE_NULL};
-				k_lang_virtual_machine_internal_push_value(new_val);				
+				k_lang_virtual_machine_internal_push_value(new_val);
 			} break;
 			case K_LANG_OP_NEGATIVE: {
 				const k_lang_value_t *val = k_lang_virtual_machine_internal_pop_value();
@@ -276,44 +315,243 @@ static K_LANG_RESULT k_lang_virtual_machine_internal_interpret_start() {
 				k_lang_virtual_machine_internal_push_value(new_val);
 			} break;
 			case K_LANG_OP_ADD: {
-				K_LANG_VIRTUAL_MACHINE_BINARY_OP(K_LANG_VIRTUAL_MACHINE_NUMBER_VAL, +);
+				k_lang_value_t *b = k_lang_virtual_machine_internal_peek(0);
+				k_lang_value_t *a = k_lang_virtual_machine_internal_peek(1);
+
+				k_lang_value_t template = {.type = a->type};
+				if(a->type == K_LANG_VALUE_TYPE_STRING) {
+					k_lang_array_handle_t *str_ptr = k_lang_array_create(a->s_val.len + b->s_val.len, sizeof(unsigned char));
+					template.s_val.ptr = k_lang_array_ptr(str_ptr);
+					memcpy(template.s_val.ptr, a->s_val.ptr, a->s_val.len);
+					memcpy(template.s_val.ptr + a->s_val.len, b->s_val.ptr, b->s_val.len);
+					template.s_val.len = a->s_val.len + b->s_val.len;
+
+					k_lang_virtual_machine_internal_pop_value();
+					k_lang_virtual_machine_internal_pop_value();
+
+					k_lang_virtual_machine_internal_push_value(template);
+				} else if(a->type == K_LANG_VALUE_TYPE_INT) {
+					k_lang_value_t *b = k_lang_virtual_machine_internal_pop_value();
+					k_lang_value_t *a = k_lang_virtual_machine_internal_pop_value();
+					if(b->type == K_LANG_VALUE_TYPE_FLOAT) {
+						template.r_val = a->i_val + b->r_val;
+					} else {
+						template.i_val = a->i_val + b->i_val;
+					}
+					k_lang_virtual_machine_internal_push_value(template);
+				} else if(a->type == K_LANG_VALUE_TYPE_FLOAT) {
+					k_lang_value_t *b = k_lang_virtual_machine_internal_pop_value();
+					k_lang_value_t *a = k_lang_virtual_machine_internal_pop_value();
+					if(b->type == K_LANG_VALUE_TYPE_INT) {
+						template.r_val = a->r_val + b->i_val;
+					} else {
+						template.r_val = a->r_val + b->r_val;
+					}
+					k_lang_virtual_machine_internal_push_value(template);
+				} else {
+					LOG_PANIC("ADD mismatch in types");
+				}
 			} break;
 			case K_LANG_OP_SUB: {
-				K_LANG_VIRTUAL_MACHINE_BINARY_OP(K_LANG_VIRTUAL_MACHINE_NUMBER_VAL, -);
+				k_lang_value_t *b = k_lang_virtual_machine_internal_peek(0);
+				k_lang_value_t *a = k_lang_virtual_machine_internal_peek(1);
+
+				if(a->type != b->type) {
+					if(a->type == K_LANG_VALUE_TYPE_INT && b->type == K_LANG_VALUE_TYPE_FLOAT ||
+					   a->type == K_LANG_VALUE_TYPE_FLOAT && b->type == K_LANG_VALUE_TYPE_INT) {
+
+					} else {
+						LOG_PANIC("SUBtract missmatch");
+					}					
+				}
+				
+				k_lang_value_t template = {.type = a->type};
+				if(a->type == K_LANG_VALUE_TYPE_INT) {
+					k_lang_value_t *b = k_lang_virtual_machine_internal_pop_value();
+					k_lang_value_t *a = k_lang_virtual_machine_internal_pop_value();
+					template.i_val = a->i_val - b->i_val;
+				}
+				if(a->type == K_LANG_VALUE_TYPE_FLOAT) {
+					k_lang_value_t *b = k_lang_virtual_machine_internal_pop_value();
+					k_lang_value_t *a = k_lang_virtual_machine_internal_pop_value();
+					template.r_val = a->r_val - b->r_val;
+				}
+				k_lang_virtual_machine_internal_pop_value();
+				k_lang_virtual_machine_internal_pop_value();
+
+				k_lang_virtual_machine_internal_push_value(template);
 			} break;
 			case K_LANG_OP_MUL: {
-				K_LANG_VIRTUAL_MACHINE_BINARY_OP(K_LANG_VIRTUAL_MACHINE_NUMBER_VAL, *);
+				k_lang_value_t *b = k_lang_virtual_machine_internal_peek(0);
+				k_lang_value_t *a = k_lang_virtual_machine_internal_peek(1);
+
+				k_lang_value_t template = {.type = a->type};
+				if(a->type == K_LANG_VALUE_TYPE_INT) {
+					k_lang_value_t *b = k_lang_virtual_machine_internal_pop_value();
+					k_lang_value_t *a = k_lang_virtual_machine_internal_pop_value();
+					if(b->type == K_LANG_VALUE_TYPE_FLOAT) {
+						template.r_val = a->i_val * b->r_val;
+						template.type = K_LANG_VALUE_TYPE_FLOAT;
+					} else {
+						template.i_val = a->i_val * b->i_val;
+					}
+				} else if(a->type == K_LANG_VALUE_TYPE_FLOAT) {
+					k_lang_value_t *b = k_lang_virtual_machine_internal_pop_value();
+					k_lang_value_t *a = k_lang_virtual_machine_internal_pop_value();
+					if(b->type == K_LANG_VALUE_TYPE_INT) {
+						template.r_val = a->r_val * b->i_val;
+					} else {
+						template.r_val = a->r_val * b->r_val;
+					}
+				} else {
+					LOG_PANIC("multiply type mismatch");
+				}
+				k_lang_virtual_machine_internal_pop_value();
+				k_lang_virtual_machine_internal_pop_value();
+
+				k_lang_virtual_machine_internal_push_value(template);
 			} break;
 			case K_LANG_OP_DIV: {
-				K_LANG_VIRTUAL_MACHINE_BINARY_OP(K_LANG_VIRTUAL_MACHINE_NUMBER_VAL, / );
+				k_lang_value_t *b = k_lang_virtual_machine_internal_peek(0);
+				k_lang_value_t *a = k_lang_virtual_machine_internal_peek(1);
+
+				if(a->type != b->type) {
+					LOG_PANIC("mismatch types to add");
+				}
+
+				k_lang_value_t template = {.type = a->type};
+				if(a->type == K_LANG_VALUE_TYPE_INT) {
+					k_lang_value_t *b = k_lang_virtual_machine_internal_pop_value();
+					k_lang_value_t *a = k_lang_virtual_machine_internal_pop_value();
+					if(a->i_val == 0 || b->i_val == 0) {
+						template.i_val = 0;
+					} else {
+						template.i_val = a->i_val / b->i_val;
+					}
+				}
+				if(a->type == K_LANG_VALUE_TYPE_FLOAT) {
+					k_lang_value_t *b = k_lang_virtual_machine_internal_pop_value();
+					k_lang_value_t *a = k_lang_virtual_machine_internal_pop_value();
+					if(a->r_val == 0.f || b->r_val == 0.f) {
+						template.r_val = 0;
+					} else {
+						template.r_val = a->r_val / b->r_val;
+					}
+				}
+				k_lang_virtual_machine_internal_pop_value();
+				k_lang_virtual_machine_internal_pop_value();
+
+				k_lang_virtual_machine_internal_push_value(template);
 			} break;
 			case K_LANG_OP_PRINT: {
 				const k_lang_value_t *val = k_lang_virtual_machine_internal_pop_value();
-				k_lang_virtual_machine_internal_print_value(val);
+				k_lang_virtual_machine_print_value(val);
 			} break;
-			case K_LANG_OP_DEFINED_GLOBAL: {
-				k_lang_value_t *val = k_lang_array_next(virtual_machine.globals);
-				//val->name.ptr = 
+			case K_LANG_OP_DEFINE_GLOBAL: {
+				k_lang_value_t *value_string = k_lang_array_at(call_frame->closure->closure.func_ptr->blob->constants, *call_frame->instruction_pointer++);
+				k_lang_value_t *to_set = k_lang_virtual_machine_internal_peek(0);
+
+				boolean found = k_false;
+				for(u8 i = 0; i < k_lang_array_count(virtual_machine.globals); ++i) {
+					if(k_lang_virtual_machine_is_value_global(value_string) == k_true) {
+						k_lang_virtual_machine_global_entry_t *global_value = k_lang_array_at(virtual_machine.globals, i);
+						global_value->value_ptr = to_set;
+						found = k_true;
+						break;
+					}
+				}
+
+				if(found == k_false) {
+					LOG_PANIC("unknown global variable to set");
+				}
+
+				k_lang_virtual_machine_internal_pop_value();
 			} break;
-			case K_LANG_OP_EQUAL: {
+			case K_LANG_OP_GET_GLOBAL: {
+				k_lang_value_t *value = k_lang_array_at(call_frame->closure->closure.func_ptr->blob->constants, *call_frame->instruction_pointer++);
+				k_lang_virtual_machine_global_entry_t *global_value = NULL;
+				boolean found = k_false;
+				for(u8 i = 0; i < k_lang_array_count(virtual_machine.globals); ++i) {
+					global_value = k_lang_array_at(virtual_machine.globals, i);
+					if(global_value->lexeme.is_long && value->name.len > 1) {
+						if(strcmp(global_value->lexeme.ptr, value->name.ptr) == 0) {
+							found = k_true;
+							break;
+						}
+					} else if(global_value->lexeme.single == value->name.character) {
+						found = k_true;
+						break;
+					}
+				}
+
+				if(found == k_true) {
+					k_lang_virtual_machine_internal_push_value(*global_value->value_ptr);
+				} else {
+					LOG_PANIC("undefined variable");
+				}
+			} break;
+			case K_LANG_OP_SET_GLOBAL: {
+				k_lang_value_t *constant_value = k_lang_array_at(call_frame->closure->closure.func_ptr->blob->constants, *call_frame->instruction_pointer++);
+				k_lang_value_t *new_constant_value = k_lang_virtual_machine_internal_peek(0);
+
+				k_lang_virtual_machine_global_entry_t *global_value = NULL;
+				boolean found = k_false;
+				for(u8 i = 0; i < k_lang_array_count(virtual_machine.globals); ++i) {
+					global_value = k_lang_array_at(virtual_machine.globals, i);
+					if(global_value->lexeme.is_long && constant_value->name.len > 1) {
+						if(strcmp(global_value->lexeme.ptr, constant_value->name.ptr) == 0) {
+							found = k_true;
+							break;
+						}
+					} else if(global_value->lexeme.single == constant_value->name.character) {
+						found = k_true;
+						break;
+					}
+				}
+
+				if(found == k_true) {
+					memcpy(global_value->value_ptr, new_constant_value, sizeof(k_lang_value_t));
+				} else {
+					LOG_PANIC("unknown global variable");
+				}
+			} break;
+			case K_LANG_OP_GET_LOCAL: {
+				u8 *slot = *call_frame->instruction_pointer++;
+				k_lang_virtual_machine_internal_push_value(virtual_machine.stack[*slot]);
+			} break;
+			case K_LANG_OP_SET_LOCAL: {
+				u8 *slot = *call_frame->instruction_pointer++;
+				memcpy(&virtual_machine.stack[*slot], k_lang_virtual_machine_internal_peek(0), sizeof(k_lang_value_t));
+			} break;
+			case K_LANG_OP_EQ: {
 				const k_lang_value_t *b = k_lang_virtual_machine_internal_pop_value();
 				const k_lang_value_t *a = k_lang_virtual_machine_internal_pop_value();
-				const boolean eq = k_lang_virtual_machine_internal_values_equal(a, b);
-				k_lang_value_t new_value = {.type = K_LANG_VALUE_TYPE_BOOLEAN, {.b_val = eq}};
+				k_lang_value_t new_value = {.type = K_LANG_VALUE_TYPE_BOOLEAN, {.b_val = a->b_val == b->b_val}};
 				k_lang_virtual_machine_internal_push_value(new_value);
 			} break;
 			case K_LANG_OP_GREATER: {
-				K_LANG_VIRTUAL_MACHINE_BINARY_OP(K_LANG_VIRTUAL_MACHINE_BOOL_VAL, > );
+				const k_lang_value_t *b = k_lang_virtual_machine_internal_pop_value();
+				const k_lang_value_t *a = k_lang_virtual_machine_internal_pop_value();
+				const boolean eq = k_lang_virtual_machine_internal_values_equal(a, b);
+				k_lang_value_t new_value = {.type = K_LANG_VALUE_TYPE_BOOLEAN, {.b_val = a->b_val > b->b_val}};
+				k_lang_virtual_machine_internal_push_value(new_value);
 			} break;
 			case K_LANG_OP_LESS: {
-				K_LANG_VIRTUAL_MACHINE_BINARY_OP(K_LANG_VIRTUAL_MACHINE_BOOL_VAL, < );
+				const k_lang_value_t *b = k_lang_virtual_machine_internal_pop_value();
+				const k_lang_value_t *a = k_lang_virtual_machine_internal_pop_value();
+				const boolean eq = k_lang_virtual_machine_internal_values_equal(a, b);
+				k_lang_value_t new_value = {.type = K_LANG_VALUE_TYPE_BOOLEAN, {.b_val = a->b_val < b->b_val}};
+				k_lang_virtual_machine_internal_push_value(new_value);
 			} break;
 			case K_LANG_OP_NOT: {
 				k_lang_virtual_machine_internal_push_value(K_LANG_VIRTUAL_MACHINE_BOOL_VAL(k_lang_virtual_machine_internal_value_falsey(k_lang_virtual_machine_internal_pop_value())));
 			} break;
 			case K_LANG_OP_CONSTANT: {
-				k_lang_value_t *value = k_lang_array_at(call_frame->closure->closure.func_ptr->blob->constants, *call_frame->instruction_pointer);
+				k_lang_value_t *value = k_lang_array_at(call_frame->closure->closure.func_ptr->blob->constants, *call_frame->instruction_pointer++);
 				k_lang_virtual_machine_internal_push_value(*value);
+			} break;
+			case K_LANG_OP_POP: {
+				k_lang_virtual_machine_internal_pop_value();
 			} break;
 			case K_LANG_OP_CALL_0:
 			case K_LANG_OP_CALL_1:
@@ -331,7 +569,7 @@ static K_LANG_RESULT k_lang_virtual_machine_internal_interpret_start() {
 				call_frame = &virtual_machine.call_frames[virtual_machine.call_frames_count - 1];
 			} break;
 			default: {
-
+				__debugbreak();
 			} break;
 		}
 	}
@@ -340,25 +578,52 @@ static K_LANG_RESULT k_lang_virtual_machine_internal_interpret_start() {
 void k_lang_virtual_machine_interpret_start(k_lang_script_object_t *func_obj) {
 	k_lang_virtual_machine_internal_reset_stack();
 
+	k_lang_script_object_t *closure_object = k_lang_script_object_create(K_LANG_SCRIPT_OBJECT_TYPE_CLOSURE);
+	closure_object = k_lang_script_object_init_closure(closure_object, func_obj);
+
+	virtual_machine.globals = k_lang_array_create(UINT8_MAX, sizeof(k_lang_virtual_machine_global_entry_t));
+	virtual_machine.instruction_ptr = k_lang_array_ptr(func_obj->function.blob->instructions);
+	virtual_machine.code_blob = closure_object->closure.func_ptr->blob;
+	virtual_machine.stack_top = virtual_machine.stack;
+
+	for(u32 i = 0; i < k_lang_array_count(func_obj->function.blob->constants); ++i) {
+		k_lang_value_t *const_val = k_lang_array_at(func_obj->function.blob->constants, i);
+		if(k_lang_virtual_machine_is_value_global(const_val) == k_true) {
+			continue;
+		}
+
+		k_lang_virtual_machine_global_entry_t *next_entry = k_lang_array_next(virtual_machine.globals);
+
+		switch(const_val->type) {
+			case K_LANG_VALUE_TYPE_INDENTIFIER: {
+				k_lang_value_t *const_val_next = k_lang_array_at(func_obj->function.blob->constants, i + 1);
+				if(const_val_next == NULL) {
+					LOG_PANIC("invalid identifier");
+				}
+				if(const_val->s_val.len > 1) {
+					next_entry->lexeme.is_long = k_true;
+					next_entry->lexeme.ptr = const_val->s_val.ptr;
+				} else {
+					next_entry->lexeme.is_long = k_false;
+					char *sing = &next_entry->lexeme.single;
+					*sing = const_val->name.character;
+				}
+				next_entry->value_ptr = const_val_next;
+				++i;
+				k_lang_array_commit(virtual_machine.globals, next_entry);
+			} break;
+		}
+	}
+
 	k_lang_value_t val = {0};
 	val.type = K_LANG_VALUE_TYPE_OBJ;
 	val.script_obj = func_obj;
 	k_lang_virtual_machine_internal_push_value(val);
-
-	k_lang_script_object_t *closure_object = k_lang_script_object_create(K_LANG_SCRIPT_OBJECT_TYPE_CLOSURE);
-	closure_object = k_lang_script_object_init_closure(closure_object, func_obj);
-
 	k_lang_virtual_machine_internal_pop_value();
-
-	virtual_machine.globals = k_lang_array_create(UINT8_MAX, sizeof(char));
-	virtual_machine.instruction_ptr = k_lang_array_ptr(func_obj->function.blob->instructions);
-	virtual_machine.code_blob = closure_object->function.blob;
-	virtual_machine.stack_top = virtual_machine.stack;
 
 	val.type = K_LANG_VALUE_TYPE_CLOSURE;
 	val.script_obj = closure_object;
-	val.script_obj->previous = closure_object;
-
+	val.script_obj->previous = func_obj;
 	k_lang_virtual_machine_internal_call_value(&val, 0);
 
     k_lang_virtual_machine_internal_interpret_start();

@@ -1,1 +1,10 @@
-print !(5 - 4 > 3 * 2 == !null);
+var breakfast = "beignets"; 
+var beverage = "cafe au lait"; 
+breakfast = "beignets with " + beverage; 
+
+print breakfast;
+
+int x = 400;
+float y = 32.55;
+
+print x * y;

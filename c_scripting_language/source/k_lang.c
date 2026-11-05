@@ -71,7 +71,6 @@ boolean k_lang_platform_memory_free(void *ptr) {
 	#endif
 }
 
-
 int main(int argc, char **argv) {
 	k_lang_file_set_root_directory(argv[0], (u8)strlen(argv[0]));
 	k_lang_logger_init();
