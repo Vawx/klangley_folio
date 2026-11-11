@@ -1,0 +1,10 @@
+^K:\BOX3D\.FETCHCONTENT-CACHE\IMGUI-SUBBUILD\CMAKEFILES\1CE6E82B81386DDE0736F3FF69F5C02B\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SK:/box3d/.fetchcontent-cache/imgui-subbuild -BK:/box3d/.fetchcontent-cache/imgui-subbuild --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file K:/box3d/.fetchcontent-cache/imgui-subbuild/imgui-populate.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

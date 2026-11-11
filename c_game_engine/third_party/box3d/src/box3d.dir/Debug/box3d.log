@@ -1,0 +1,5 @@
+﻿  Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35219 for x64
+  Copyright (C) Microsoft Corporation.  All rights reserved.
+  cl /c /IK:\box3d\src\..\include /IK:\box3d\src /ZI /W4 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\"Debug\"" /RTC1 /MTd /std:c17 /Fo"box3d.dir\Debug\\" /Fd"K:\box3d\src\Debug\box3dd.pdb" /external:W4 /TC /wd4820 /wd5045 /wd4061 /wd4711 /wd4710 /errorReport:prompt K:\box3d\src\mesh.c
+  mesh.c
+  box3d.vcxproj -> K:\box3d\src\Debug\box3dd.lib

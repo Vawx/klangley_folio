@@ -1,0 +1,1035 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="source">
+      <UniqueIdentifier>{AEFF187A-BDE8-4D13-AC99-3D1A615DF54C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include">
+      <UniqueIdentifier>{254e33dc-3390-4ca7-b30c-3e8dd0e5fac0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\box3d">
+      <UniqueIdentifier>{2a7724d3-e767-4563-9ca7-4cea7d41a88d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\cglm">
+      <UniqueIdentifier>{24531875-256a-411c-be8f-c5da0be4fae0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\iprof">
+      <UniqueIdentifier>{a84c5180-fb3c-4a7c-9441-5bfd18643941}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\quelsolaar">
+      <UniqueIdentifier>{c96c4c16-cd49-45fd-b7a7-8ce266e71fff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\sokol">
+      <UniqueIdentifier>{5af2b748-492e-400e-9cc3-253103c4b355}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\stb">
+      <UniqueIdentifier>{0765c590-f867-4936-9930-047aa81505a4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ufbx">
+      <UniqueIdentifier>{8a1ecf95-03f5-4074-91a4-efb33d530580}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\uuid4">
+      <UniqueIdentifier>{00045369-7bb7-4b3d-996e-3a55192e2198}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="source\bt_ozz_from_file">
+      <UniqueIdentifier>{ebabddc2-cfa2-4e8f-84e7-832fd2d79c7a}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="source\bt_array.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_assert.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_platform_entry.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_math.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_app_template.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_platform_gfx.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_audio.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_ufbx.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_directory.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_int.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_version.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_profile.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="include\quelsolaar\forge\f_math.c">
+      <Filter>include\quelsolaar</Filter>
+    </ClCompile>
+    <ClCompile Include="include\quelsolaar\forge\f_matrix_make.c">
+      <Filter>include\quelsolaar</Filter>
+    </ClCompile>
+    <ClCompile Include="include\quelsolaar\forge\f_matrix_operations.c">
+      <Filter>include\quelsolaar</Filter>
+    </ClCompile>
+    <ClCompile Include="include\quelsolaar\forge\f_mem_debug.c">
+      <Filter>include\quelsolaar</Filter>
+    </ClCompile>
+    <ClCompile Include="include\quelsolaar\forge\f_noise.c">
+      <Filter>include\quelsolaar</Filter>
+    </ClCompile>
+    <ClCompile Include="include\quelsolaar\forge\f_path.c">
+      <Filter>include\quelsolaar</Filter>
+    </ClCompile>
+    <ClCompile Include="include\quelsolaar\forge\f_sort.c">
+      <Filter>include\quelsolaar</Filter>
+    </ClCompile>
+    <ClCompile Include="include\quelsolaar\forge\f_text.c">
+      <Filter>include\quelsolaar</Filter>
+    </ClCompile>
+    <ClCompile Include="include\quelsolaar\forge\f_types.c">
+      <Filter>include\quelsolaar</Filter>
+    </ClCompile>
+    <ClCompile Include="include\stb\deprecated\stb_image.c">
+      <Filter>include\stb</Filter>
+    </ClCompile>
+    <ClCompile Include="include\stb\deprecated\stretch_test.c">
+      <Filter>include\stb</Filter>
+    </ClCompile>
+    <ClCompile Include="include\stb\stb_vorbis.c">
+      <Filter>include\stb</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\compiler_test.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\compiler_test.cpp">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\deflate_benchmark\deflate_benchmark.cpp">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\deflate_benchmark\gather_deflate_main.cpp">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\fuzz_cache_persist.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\fuzz_deflate.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\fuzz_deflate_persist.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\fuzz_deflate_roundtrip.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\fuzz_strtod_parse_persist.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\fuzz_strtod_persist.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\fuzz_ufbx.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\fuzz_ufbx_persist.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\hash_collider.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\minimal_load.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\minimal_main.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\test_build.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\test_build.cpp">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\test_deflate.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\ufbx_libc_os.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\ufbx_malloc.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\ufbx_printf.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\misc\wasm_hasher\wasm_hasher.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\ufbx\ufbx.c">
+      <Filter>include\ufbx</Filter>
+    </ClCompile>
+    <ClCompile Include="include\uuid4\uuid4.c">
+      <Filter>include\uuid4</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_camera.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_physics.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_ecs.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_character.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_imgui.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_ozz.c">
+      <Filter>source</Filter>
+    </ClCompile>
+    <ClCompile Include="source\bt_ozz_from_file\bt_ozz_from_file.cpp">
+      <Filter>source\bt_ozz_from_file</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="source\bt_math.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_array.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_assert.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_int.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_platform_entry.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_platform_flags.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_color_types.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_platform_gfx.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_audio.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_ufbx.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_directory.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_directory_shared_types.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_int_shared_types.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_version.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_profile.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\aabb2d.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\affine-mat.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\affine-post.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\affine-pre.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\affine.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\affine2d.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\applesimd.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\bezier.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\box.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\aabb2d.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\affine.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\affine2d.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\bezier.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\box.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\cam.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\clipspace\ortho_lh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\clipspace\ortho_lh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\clipspace\ortho_rh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\clipspace\ortho_rh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\clipspace\persp_lh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\clipspace\persp_lh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\clipspace\persp_rh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\clipspace\persp_rh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\clipspace\project_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\clipspace\project_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\clipspace\view_lh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\clipspace\view_lh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\clipspace\view_rh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\clipspace\view_rh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\curve.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\ease.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\euler.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\frustum.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\io.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\ivec2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\ivec3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\ivec4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\mat2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\mat2x3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\mat2x4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\mat3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\mat3x2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\mat3x4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\mat4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\mat4x2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\mat4x3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\noise.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\plane.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\project.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\quat.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\ray.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\sphere.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\vec2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\vec3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call\vec4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\call.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\cam.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\cglm.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\ortho_lh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\ortho_lh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\ortho_rh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\ortho_rh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\persp.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\persp_lh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\persp_lh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\persp_rh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\persp_rh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\project_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\project_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\view_lh.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\view_lh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\view_lh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\view_rh.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\view_rh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\clipspace\view_rh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\color.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\common.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\curve.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\ease.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\euler.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\frustum.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\handed\euler_to_quat_lh.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\handed\euler_to_quat_rh.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\io.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\ivec2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\ivec3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\ivec4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\mat2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\mat2x3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\mat2x4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\mat3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\mat3x2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\mat3x4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\mat4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\mat4x2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\mat4x3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\noise.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\plane.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\project.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\quat.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\ray.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\arm.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\avx\affine.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\avx\mat4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\intrin.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\neon\affine.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\neon\mat2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\neon\mat4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\neon\quat.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\sse2\affine.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\sse2\mat2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\sse2\mat3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\sse2\mat4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\sse2\quat.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\wasm\affine.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\wasm\mat2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\wasm\mat3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\wasm\mat4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\wasm\quat.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\wasm.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\simd\x86.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\sphere.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\aabb2d.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\affine-mat.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\affine-post.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\affine-pre.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\affine.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\affine2d.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\box.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\cam.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\clipspace\ortho_lh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\clipspace\ortho_lh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\clipspace\ortho_rh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\clipspace\ortho_rh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\clipspace\persp_lh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\clipspace\persp_lh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\clipspace\persp_rh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\clipspace\persp_rh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\clipspace\project_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\clipspace\project_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\clipspace\view_lh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\clipspace\view_lh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\clipspace\view_rh_no.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\clipspace\view_rh_zo.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\color.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\curve.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\euler.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\frustum.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\handed\euler_to_quat_lh.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\handed\euler_to_quat_rh.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\io.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\ivec2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\ivec3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\ivec4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\mat2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\mat2x3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\mat2x4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\mat3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\mat3x2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\mat3x4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\mat4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\mat4x2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\mat4x3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\noise.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\plane.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\project.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\quat.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\ray.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\sphere.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\vec2-ext.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\vec2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\vec3-ext.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\vec3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\vec4-ext.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct\vec4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\struct.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\types-struct.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\types.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\util.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\vec2-ext.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\vec2.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\vec3-ext.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\vec3.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\vec4-ext.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\vec4.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\cglm\version.h">
+      <Filter>include\cglm</Filter>
+    </ClInclude>
+    <ClInclude Include="include\quelsolaar\forge\forge.h">
+      <Filter>include\quelsolaar</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\sokol_app.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\sokol_args.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\sokol_audio.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\sokol_fetch.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\sokol_gfx.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\sokol_glue.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\sokol_log.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\sokol_time.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\util\sokol_app_imgui.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\util\sokol_color.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\util\sokol_debugtext.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\util\sokol_fontstash.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\util\sokol_framebuffer.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\util\sokol_gfx_imgui.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\util\sokol_gl.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\util\sokol_imgui.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\util\sokol_letterbox.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\util\sokol_memtrack.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\util\sokol_nuklear.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\util\sokol_shape.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sokol\util\sokol_spine.h">
+      <Filter>include\sokol</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\deprecated\rrsprintf.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\deprecated\stb.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\deprecated\stb_image_resize.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\deprecated\stretchy_buffer.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_connected_components.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_c_lexer.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_divide.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_ds.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_dxt.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_easy_font.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_herringbone_wang_tile.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_hexwave.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_image.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_image_resize2.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_image_write.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_include.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_leakcheck.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_perlin.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_rect_pack.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_sprintf.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_textedit.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_tilemap_editor.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_truetype.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\stb\stb_voxel_render.h">
+      <Filter>include\stb</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ufbx\misc\ufbx_malloc.h">
+      <Filter>include\ufbx</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ufbx\misc\ufbx_printf.h">
+      <Filter>include\ufbx</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ufbx\ufbx.h">
+      <Filter>include\ufbx</Filter>
+    </ClInclude>
+    <ClInclude Include="include\uuid4\uuid4.h">
+      <Filter>include\uuid4</Filter>
+    </ClInclude>
+    <ClInclude Include="include\box3d\base.h">
+      <Filter>include\box3d</Filter>
+    </ClInclude>
+    <ClInclude Include="include\box3d\box3d.h">
+      <Filter>include\box3d</Filter>
+    </ClInclude>
+    <ClInclude Include="include\box3d\collision.h">
+      <Filter>include\box3d</Filter>
+    </ClInclude>
+    <ClInclude Include="include\box3d\config.h">
+      <Filter>include\box3d</Filter>
+    </ClInclude>
+    <ClInclude Include="include\box3d\constants.h">
+      <Filter>include\box3d</Filter>
+    </ClInclude>
+    <ClInclude Include="include\box3d\id.h">
+      <Filter>include\box3d</Filter>
+    </ClInclude>
+    <ClInclude Include="include\box3d\math_functions.h">
+      <Filter>include\box3d</Filter>
+    </ClInclude>
+    <ClInclude Include="include\box3d\types.h">
+      <Filter>include\box3d</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_camera.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_physics.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_physics_shared_types.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_ecs.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_ecs_shared_types.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_camera_shared_types.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_platform_gfx_shared_types.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_ufbx_shared_types.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_character.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_character_shared_types.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_platform_entry_shared_types.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_imgui.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_audio_shared_types.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_imgui_shared_types.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_ozz.h">
+      <Filter>source</Filter>
+    </ClInclude>
+    <ClInclude Include="source\bt_ozz_from_file\bt_ozz_from_file.h">
+      <Filter>source\bt_ozz_from_file</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="include\*.h" />
+  </ItemGroup>
+</Project>

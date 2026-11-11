@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source">
+      <UniqueIdentifier>{420249c2-6bd0-49dd-a2a9-d7c1785f6537}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdPartySource">
+      <UniqueIdentifier>{47917f04-6293-4f79-b820-7c2ce45415bd}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="source\bt_main.c">
+      <Filter>Source</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

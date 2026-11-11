@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="K:\box3d\test\main.c" />
+    <ClCompile Include="K:\box3d\test\test_allocator.c" />
+    <ClCompile Include="K:\box3d\test\test_bitset.c" />
+    <ClCompile Include="K:\box3d\test\test_body.c" />
+    <ClCompile Include="K:\box3d\test\test_body_query.c" />
+    <ClCompile Include="K:\box3d\test\test_collision.c" />
+    <ClCompile Include="K:\box3d\test\test_compound.c" />
+    <ClCompile Include="K:\box3d\test\test_container.c" />
+    <ClCompile Include="K:\box3d\test\test_determinism.c" />
+    <ClCompile Include="K:\box3d\test\test_distance.c" />
+    <ClCompile Include="K:\box3d\test\test_height_field.c" />
+    <ClCompile Include="K:\box3d\test\test_hull.c" />
+    <ClCompile Include="K:\box3d\test\test_id.c" />
+    <ClCompile Include="K:\box3d\test\test_joint.c" />
+    <ClCompile Include="K:\box3d\test\test_large_world.c" />
+    <ClCompile Include="K:\box3d\test\test_math.c" />
+    <ClCompile Include="K:\box3d\test\test_mover.c" />
+    <ClCompile Include="K:\box3d\test\test_recording.c" />
+    <ClCompile Include="K:\box3d\test\test_shape.c" />
+    <ClCompile Include="K:\box3d\test\test_table.c" />
+    <ClCompile Include="K:\box3d\test\test_world.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="K:\box3d\test\test_macros.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="K:\box3d\test\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+</Project>

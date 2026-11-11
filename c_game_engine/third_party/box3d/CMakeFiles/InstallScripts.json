@@ -1,0 +1,15 @@
+{
+	"InstallScripts" : 
+	[
+		"K:/box3d/cmake_install.cmake",
+		"K:/box3d/src/cmake_install.cmake",
+		"K:/box3d/shared/cmake_install.cmake",
+		"K:/box3d/test/cmake_install.cmake",
+		"K:/box3d/samples/cmake_install.cmake",
+		"K:/box3d/.fetchcontent-cache/nfd-build/cmake_install.cmake",
+		"K:/box3d/.fetchcontent-cache/nfd-build/src/cmake_install.cmake",
+		"K:/box3d/samples/shaders/cmake_install.cmake",
+		"K:/box3d/samples/gfx/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

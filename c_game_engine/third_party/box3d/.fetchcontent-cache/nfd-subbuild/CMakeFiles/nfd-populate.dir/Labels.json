@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/nfd-subbuild/CMakeFiles/nfd-populate"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/nfd-subbuild/CMakeFiles/63550b656f73eb35c39079df8662d1da/nfd-populate.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/nfd-subbuild/CMakeFiles/70865ad01a4795c701bbd7fbb76fd5f1/nfd-populate-complete.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/nfd-subbuild/CMakeFiles/0f4e54a4197da4eb15afd72fdbde07bd/nfd-populate-build.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/nfd-subbuild/CMakeFiles/0f4e54a4197da4eb15afd72fdbde07bd/nfd-populate-configure.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/nfd-subbuild/CMakeFiles/0f4e54a4197da4eb15afd72fdbde07bd/nfd-populate-download.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/nfd-subbuild/CMakeFiles/0f4e54a4197da4eb15afd72fdbde07bd/nfd-populate-install.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/nfd-subbuild/CMakeFiles/0f4e54a4197da4eb15afd72fdbde07bd/nfd-populate-mkdir.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/nfd-subbuild/CMakeFiles/0f4e54a4197da4eb15afd72fdbde07bd/nfd-populate-patch.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/nfd-subbuild/CMakeFiles/0f4e54a4197da4eb15afd72fdbde07bd/nfd-populate-test.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/nfd-subbuild/CMakeFiles/0f4e54a4197da4eb15afd72fdbde07bd/nfd-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"nfd-populate"
+		],
+		"name" : "nfd-populate"
+	}
+}

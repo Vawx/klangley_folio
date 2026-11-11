@@ -1,0 +1,10 @@
+﻿  Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35219 for x64
+  Copyright (C) Microsoft Corporation.  All rights reserved.
+  cl /c /IK:\box3d\shared /IK:\box3d\src\..\include /IK:\box3d\src /ZI /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\"Debug\"" /RTC1 /MTd /std:c17 /Fo"shared.dir\Debug\\" /Fd"K:\box3d\shared\Debug\shared.pdb" /external:W1 /TC /errorReport:prompt K:\box3d\shared\benchmarks.c K:\box3d\shared\determinism.c K:\box3d\shared\human.c K:\box3d\shared\overflow_color.c K:\box3d\shared\stability.c
+  benchmarks.c
+  determinism.c
+  human.c
+  overflow_color.c
+  stability.c
+  Generating Code...
+  shared.vcxproj -> K:\box3d\shared\Debug\shared.lib

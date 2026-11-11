@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="K:\box3d\CMakeFiles\bf0d6e67ec6de4bb896c99d12f2064be\INSTALL_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{2CD210DD-59DA-3845-AADC-2C9075089B99}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

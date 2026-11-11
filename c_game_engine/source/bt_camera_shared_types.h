@@ -1,0 +1,16 @@
+#if !defined(_BT_CAMERA_SHARED_TYPES_H_)
+#define _BT_CAMERA_SHARED_TYPES_H_
+
+typedef enum bt_camera_movement_direction {
+	BT_CAMERA_MOVEMENT_DIRECTION_NORTH,
+	BT_CAMERA_MOVEMENT_DIRECTION_EAST,
+	BT_CAMERA_MOVEMENT_DIRECTION_SOUTH,
+	BT_CAMERA_MOVEMENT_DIRECTION_WEST,
+} bt_camera_movement_direction;
+
+#endif
+
+
+
+
+

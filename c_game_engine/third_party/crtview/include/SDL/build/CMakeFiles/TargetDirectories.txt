@@ -1,0 +1,9 @@
+K:/bruce/third_party/crtview/include/SDL/build/CMakeFiles/sdl_headers_copy.dir
+K:/bruce/third_party/crtview/include/SDL/build/CMakeFiles/SDL2main.dir
+K:/bruce/third_party/crtview/include/SDL/build/CMakeFiles/SDL2.dir
+K:/bruce/third_party/crtview/include/SDL/build/CMakeFiles/SDL2-static.dir
+K:/bruce/third_party/crtview/include/SDL/build/CMakeFiles/SDL2_test.dir
+K:/bruce/third_party/crtview/include/SDL/build/CMakeFiles/uninstall.dir
+K:/bruce/third_party/crtview/include/SDL/build/CMakeFiles/INSTALL.dir
+K:/bruce/third_party/crtview/include/SDL/build/CMakeFiles/ALL_BUILD.dir
+K:/bruce/third_party/crtview/include/SDL/build/CMakeFiles/ZERO_CHECK.dir

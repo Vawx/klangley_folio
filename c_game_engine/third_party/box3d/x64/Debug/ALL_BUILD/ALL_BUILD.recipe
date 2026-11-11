@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <ProjectOutputs>
+    <ProjectOutput>
+      <FullPath>K:\box3d\x64\Debug\ZERO_CHECK</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>K:\box3d\x64\Debug\shaders</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>K:\box3d\bin\Debug\samples.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>K:\box3d\bin\Debug\test.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>K:\bt\third_party\box3d\x64\Debug\ALL_BUILD</FullPath>
+    </ProjectOutput>
+  </ProjectOutputs>
+  <ContentFiles />
+  <SatelliteDlls />
+  <NonRecipeFileRefs />
+</Project>

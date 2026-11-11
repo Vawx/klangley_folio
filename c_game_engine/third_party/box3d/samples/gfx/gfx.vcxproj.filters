@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="K:\box3d\samples\gfx\arena.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\debug_adapter.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\debug_shapes.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\draw.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\edges.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\geometry_registry.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\gtao.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\highlight_mask.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\highlight_outline.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\highlight_target.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\ibl.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\overlay.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\renderer.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\scene_target.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\shadow.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\sky.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\sokol_impl.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\text.c" />
+    <ClCompile Include="K:\box3d\samples\gfx\tone_map.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="K:\box3d\samples\gfx\arena.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\debug_adapter.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\debug_shapes.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\draw_overlay.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\draw.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\edges.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\geometry_registry.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\gtao.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\highlight_mask.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\highlight_outline.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\highlight_target.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\ibl.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\overlay.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\projection.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\qsort.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\renderer.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\scene_target.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\shadow.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\sky.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\text.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\tone_map.h" />
+    <ClInclude Include="K:\box3d\samples\gfx\utility.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="K:\box3d\samples\gfx\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+</Project>

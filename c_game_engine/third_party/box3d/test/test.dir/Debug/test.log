@@ -1,0 +1,12 @@
+﻿  Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35219 for x64
+  Copyright (C) Microsoft Corporation.  All rights reserved.
+  cl /c /IK:\box3d\src /IK:\box3d\src\..\include /IK:\box3d\shared /ZI /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D BOX3D_VALIDATE /D "CMAKE_INTDIR=\"Debug\"" /RTC1 /MTd /std:c17 /Fo"test.dir\Debug\\" /Fd"test.dir\Debug\vc143.pdb" /external:W1 /TC /errorReport:prompt K:\box3d\test\test_body.c K:\box3d\test\test_body_query.c K:\box3d\test\test_determinism.c K:\box3d\test\test_joint.c K:\box3d\test\test_large_world.c K:\box3d\test\test_recording.c K:\box3d\test\test_world.c
+  test_body.c
+  test_body_query.c
+  test_determinism.c
+  test_joint.c
+  test_large_world.c
+  test_recording.c
+  test_world.c
+  Generating Code...
+  test.vcxproj -> K:\box3d\bin\Debug\test.exe

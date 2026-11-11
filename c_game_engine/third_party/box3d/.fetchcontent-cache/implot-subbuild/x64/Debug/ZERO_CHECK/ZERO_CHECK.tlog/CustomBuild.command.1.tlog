@@ -1,0 +1,10 @@
+^K:\BOX3D\.FETCHCONTENT-CACHE\IMPLOT-SUBBUILD\CMAKEFILES\9DFDB1993884B152B142D95E7C24F875\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SK:/box3d/.fetchcontent-cache/implot-subbuild -BK:/box3d/.fetchcontent-cache/implot-subbuild --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file K:/box3d/.fetchcontent-cache/implot-subbuild/implot-populate.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

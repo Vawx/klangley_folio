@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/imgui-subbuild/CMakeFiles/imgui-populate"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/imgui-subbuild/CMakeFiles/1ce6e82b81386dde0736f3ff69f5c02b/imgui-populate.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/imgui-subbuild/CMakeFiles/862c0d4da9623bc892bc80e798e85720/imgui-populate-complete.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/imgui-subbuild/CMakeFiles/394551f5b4463b69ad19460cbd36122e/imgui-populate-build.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/imgui-subbuild/CMakeFiles/394551f5b4463b69ad19460cbd36122e/imgui-populate-configure.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/imgui-subbuild/CMakeFiles/394551f5b4463b69ad19460cbd36122e/imgui-populate-download.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/imgui-subbuild/CMakeFiles/394551f5b4463b69ad19460cbd36122e/imgui-populate-install.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/imgui-subbuild/CMakeFiles/394551f5b4463b69ad19460cbd36122e/imgui-populate-mkdir.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/imgui-subbuild/CMakeFiles/394551f5b4463b69ad19460cbd36122e/imgui-populate-patch.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/imgui-subbuild/CMakeFiles/394551f5b4463b69ad19460cbd36122e/imgui-populate-test.rule"
+		},
+		{
+			"file" : "K:/box3d/.fetchcontent-cache/imgui-subbuild/CMakeFiles/394551f5b4463b69ad19460cbd36122e/imgui-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"imgui-populate"
+		],
+		"name" : "imgui-populate"
+	}
+}

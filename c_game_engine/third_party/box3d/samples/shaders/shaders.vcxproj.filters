@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="K:\box3d\samples\shaders\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="K:\box3d\samples\shaders\shapes\cube.glsl" />
+    <None Include="K:\box3d\samples\shaders\shapes\sphere.glsl" />
+    <None Include="K:\box3d\samples\shaders\shapes\capsule.glsl" />
+    <None Include="K:\box3d\samples\shaders\shapes\geom.glsl" />
+    <None Include="K:\box3d\samples\shaders\shapes\edge.glsl" />
+    <None Include="K:\box3d\samples\shaders\shapes\shadow_caster_cube.glsl" />
+    <None Include="K:\box3d\samples\shaders\shapes\shadow_caster_geom.glsl" />
+    <None Include="K:\box3d\samples\shaders\shapes\shadow_caster_sphere.glsl" />
+    <None Include="K:\box3d\samples\shaders\shapes\shadow_caster_capsule.glsl" />
+    <None Include="K:\box3d\samples\shaders\ibl\sky.glsl" />
+    <None Include="K:\box3d\samples\shaders\ibl\brdf_lut.glsl" />
+    <None Include="K:\box3d\samples\shaders\ibl\sky_to_cube.glsl" />
+    <None Include="K:\box3d\samples\shaders\ibl\prefilter.glsl" />
+    <None Include="K:\box3d\samples\shaders\post\depth_only_cube.glsl" />
+    <None Include="K:\box3d\samples\shaders\post\depth_only_sphere.glsl" />
+    <None Include="K:\box3d\samples\shaders\post\depth_only_capsule.glsl" />
+    <None Include="K:\box3d\samples\shaders\post\depth_only_geom.glsl" />
+    <None Include="K:\box3d\samples\shaders\post\gtao_prefilter_depth.glsl" />
+    <None Include="K:\box3d\samples\shaders\post\gtao_main_pass.glsl" />
+    <None Include="K:\box3d\samples\shaders\post\gtao_denoise.glsl" />
+    <None Include="K:\box3d\samples\shaders\post\tonemap.glsl" />
+    <None Include="K:\box3d\samples\shaders\post\mask_sphere.glsl" />
+    <None Include="K:\box3d\samples\shaders\post\mask_capsule.glsl" />
+    <None Include="K:\box3d\samples\shaders\post\mask_hull.glsl" />
+    <None Include="K:\box3d\samples\shaders\post\highlight_outline.glsl" />
+    <None Include="K:\box3d\samples\shaders\overlays\line.glsl" />
+    <None Include="K:\box3d\samples\shaders\overlays\point.glsl" />
+    <None Include="K:\box3d\samples\shaders\generated\cube.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\sphere.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\capsule.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\geom.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\edge.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\shadow_caster_cube.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\shadow_caster_geom.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\shadow_caster_sphere.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\shadow_caster_capsule.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\sky.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\brdf_lut.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\sky_to_cube.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\prefilter.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\depth_only_cube.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\depth_only_sphere.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\depth_only_capsule.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\depth_only_geom.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\gtao_prefilter_depth.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\gtao_main_pass.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\gtao_denoise.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\tonemap.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\mask_sphere.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\mask_capsule.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\mask_hull.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\highlight_outline.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\overlay_line.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="K:\box3d\samples\shaders\generated\overlay_point.glsl.h">
+      <Filter>Header Files</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{8DB9B0C8-F8D3-335D-BEB1-061FDE8AA3AB}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

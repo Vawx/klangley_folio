@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "obj\\iprofTestx64Debug\\test.obj",
+            "outputs": [
+                "obj\\iprofTestx64Debug\\test.cpp.obj.dt.module.json",
+                "obj\\iprofTestx64Debug\\test.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

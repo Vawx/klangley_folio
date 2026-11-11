@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="K:\box3d\shared\benchmarks.c" />
+    <ClCompile Include="K:\box3d\shared\determinism.c" />
+    <ClCompile Include="K:\box3d\shared\human.c" />
+    <ClCompile Include="K:\box3d\shared\overflow_color.c" />
+    <ClCompile Include="K:\box3d\shared\stability.c" />
+    <ClCompile Include="K:\box3d\shared\utils.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="K:\box3d\shared\benchmarks.h" />
+    <ClInclude Include="K:\box3d\shared\determinism.h" />
+    <ClInclude Include="K:\box3d\shared\human.h" />
+    <ClInclude Include="K:\box3d\shared\overflow_color.h" />
+    <ClInclude Include="K:\box3d\shared\stability.h" />
+    <ClInclude Include="K:\box3d\shared\utils.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="K:\box3d\shared\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+</Project>

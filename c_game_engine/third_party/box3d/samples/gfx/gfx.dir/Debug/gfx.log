@@ -1,0 +1,5 @@
+﻿  Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35219 for x64
+  Copyright (C) Microsoft Corporation.  All rights reserved.
+  cl /c /IK:\box3d\samples\gfx\.. /IK:\box3d\src\..\include /IK:\box3d\src /ZI /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D SOKOL_D3D11 /D "CMAKE_INTDIR=\"Debug\"" /RTC1 /MTd /Fo"gfx.dir\Debug\\" /Fd"K:\box3d\samples\gfx\Debug\gfx.pdb" /external:W0 /TC /errorReport:prompt  /external:I "K:/box3d/extern/sokol" /external:I "K:/box3d/samples/shaders/generated" K:\box3d\samples\gfx\debug_adapter.c
+  debug_adapter.c
+  gfx.vcxproj -> K:\box3d\samples\gfx\Debug\gfx.lib

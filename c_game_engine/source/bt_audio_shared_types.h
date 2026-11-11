@@ -1,0 +1,17 @@
+#if !defined(_BT_AUDIO_SHARED_TYPES_H_)
+#define _BT_AUDIO_SHARED_TYPES_H_
+
+typedef enum bt_audio_channel {
+	BT_AUDIO_CHANNEL_NONE,
+	BT_AUDIO_CHANNEL_MUSIC,
+	BT_AUDIO_CHANNEL_GAME,
+	BT_AUDIO_CHANNEL_FOLEY,
+	BT_AUDIO_CHANNEL_ENEMY,	
+	BT_AUDIO_CHANNEL_UI,	
+
+	BT_AUDIO_CHANNEL_COUNT
+} bt_audio_channel;
+
+#endif 
+
+

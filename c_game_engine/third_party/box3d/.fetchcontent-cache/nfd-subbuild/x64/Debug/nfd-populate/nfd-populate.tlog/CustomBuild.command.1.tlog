@@ -1,0 +1,150 @@
+^K:\BOX3D\.FETCHCONTENT-CACHE\NFD-SUBBUILD\CMAKEFILES\0F4E54A4197DA4EB15AFD72FDBDE07BD\NFD-POPULATE-MKDIR.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -Dcfgdir=/Debug -P K:/box3d/.fetchcontent-cache/nfd-subbuild/nfd-populate-prefix/tmp/nfd-populate-mkdirs.cmake
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch K:/box3d/.fetchcontent-cache/nfd-subbuild/nfd-populate-prefix/src/nfd-populate-stamp/Debug/nfd-populate-mkdir
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^K:\BOX3D\.FETCHCONTENT-CACHE\NFD-SUBBUILD\CMAKEFILES\0F4E54A4197DA4EB15AFD72FDBDE07BD\NFD-POPULATE-DOWNLOAD.RULE
+setlocal
+cd K:\box3d\.fetchcontent-cache
+if %errorlevel% neq 0 goto :cmEnd
+K:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P K:/box3d/.fetchcontent-cache/nfd-subbuild/nfd-populate-prefix/tmp/nfd-populate-gitclone.cmake
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch K:/box3d/.fetchcontent-cache/nfd-subbuild/nfd-populate-prefix/src/nfd-populate-stamp/Debug/nfd-populate-download
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^K:\BOX3D\.FETCHCONTENT-CACHE\NFD-SUBBUILD\CMAKEFILES\0F4E54A4197DA4EB15AFD72FDBDE07BD\NFD-POPULATE-UPDATE.RULE
+setlocal
+cd K:\box3d\.fetchcontent-cache\nfd-src
+if %errorlevel% neq 0 goto :cmEnd
+K:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -Dcan_fetch=YES -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P K:/box3d/.fetchcontent-cache/nfd-subbuild/nfd-populate-prefix/tmp/nfd-populate-gitupdate.cmake
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^K:\BOX3D\.FETCHCONTENT-CACHE\NFD-SUBBUILD\CMAKEFILES\0F4E54A4197DA4EB15AFD72FDBDE07BD\NFD-POPULATE-PATCH.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch K:/box3d/.fetchcontent-cache/nfd-subbuild/nfd-populate-prefix/src/nfd-populate-stamp/Debug/nfd-populate-patch
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^K:\BOX3D\.FETCHCONTENT-CACHE\NFD-SUBBUILD\CMAKEFILES\0F4E54A4197DA4EB15AFD72FDBDE07BD\NFD-POPULATE-CONFIGURE.RULE
+setlocal
+cd K:\box3d\.fetchcontent-cache\nfd-build
+if %errorlevel% neq 0 goto :cmEnd
+K:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch K:/box3d/.fetchcontent-cache/nfd-subbuild/nfd-populate-prefix/src/nfd-populate-stamp/Debug/nfd-populate-configure
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^K:\BOX3D\.FETCHCONTENT-CACHE\NFD-SUBBUILD\CMAKEFILES\0F4E54A4197DA4EB15AFD72FDBDE07BD\NFD-POPULATE-BUILD.RULE
+setlocal
+cd K:\box3d\.fetchcontent-cache\nfd-build
+if %errorlevel% neq 0 goto :cmEnd
+K:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch K:/box3d/.fetchcontent-cache/nfd-subbuild/nfd-populate-prefix/src/nfd-populate-stamp/Debug/nfd-populate-build
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^K:\BOX3D\.FETCHCONTENT-CACHE\NFD-SUBBUILD\CMAKEFILES\0F4E54A4197DA4EB15AFD72FDBDE07BD\NFD-POPULATE-INSTALL.RULE
+setlocal
+cd K:\box3d\.fetchcontent-cache\nfd-build
+if %errorlevel% neq 0 goto :cmEnd
+K:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch K:/box3d/.fetchcontent-cache/nfd-subbuild/nfd-populate-prefix/src/nfd-populate-stamp/Debug/nfd-populate-install
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^K:\BOX3D\.FETCHCONTENT-CACHE\NFD-SUBBUILD\CMAKEFILES\0F4E54A4197DA4EB15AFD72FDBDE07BD\NFD-POPULATE-TEST.RULE
+setlocal
+cd K:\box3d\.fetchcontent-cache\nfd-build
+if %errorlevel% neq 0 goto :cmEnd
+K:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch K:/box3d/.fetchcontent-cache/nfd-subbuild/nfd-populate-prefix/src/nfd-populate-stamp/Debug/nfd-populate-test
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^K:\BOX3D\.FETCHCONTENT-CACHE\NFD-SUBBUILD\CMAKEFILES\70865AD01A4795C701BBD7FBB76FD5F1\NFD-POPULATE-COMPLETE.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E make_directory K:/box3d/.fetchcontent-cache/nfd-subbuild/CMakeFiles/Debug
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch K:/box3d/.fetchcontent-cache/nfd-subbuild/CMakeFiles/Debug/nfd-populate-complete
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch K:/box3d/.fetchcontent-cache/nfd-subbuild/nfd-populate-prefix/src/nfd-populate-stamp/Debug/nfd-populate-done
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^K:\BOX3D\.FETCHCONTENT-CACHE\NFD-SUBBUILD\CMAKEFILES\63550B656F73EB35C39079DF8662D1DA\NFD-POPULATE.RULE
+setlocal
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^K:\BOX3D\.FETCHCONTENT-CACHE\NFD-SUBBUILD\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SK:/box3d/.fetchcontent-cache/nfd-subbuild -BK:/box3d/.fetchcontent-cache/nfd-subbuild --check-stamp-file K:/box3d/.fetchcontent-cache/nfd-subbuild/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

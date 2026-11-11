@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\implot-subbuild\CMakeFiles\961c8dba5f5a7364804767e8a83a04c2\implot-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\implot-subbuild\CMakeFiles\961c8dba5f5a7364804767e8a83a04c2\implot-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\implot-subbuild\CMakeFiles\961c8dba5f5a7364804767e8a83a04c2\implot-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\implot-subbuild\CMakeFiles\961c8dba5f5a7364804767e8a83a04c2\implot-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\implot-subbuild\CMakeFiles\961c8dba5f5a7364804767e8a83a04c2\implot-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\implot-subbuild\CMakeFiles\961c8dba5f5a7364804767e8a83a04c2\implot-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\implot-subbuild\CMakeFiles\961c8dba5f5a7364804767e8a83a04c2\implot-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\implot-subbuild\CMakeFiles\961c8dba5f5a7364804767e8a83a04c2\implot-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\implot-subbuild\CMakeFiles\090ffda4dd65db9dc1645c778e533fd6\implot-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\implot-subbuild\CMakeFiles\9dfdb1993884b152b142d95e7c24f875\implot-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\implot-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="K:\box3d\.fetchcontent-cache\implot-subbuild\CMakeFiles\implot-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{B6131F68-DB35-317C-A0D9-68C9ED4D48B7}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

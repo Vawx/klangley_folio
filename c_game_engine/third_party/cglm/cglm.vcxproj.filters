@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\euler.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\affine.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\io.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\quat.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\cam.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\vec2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\ivec2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\vec3.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\ivec3.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\vec4.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\ivec4.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\mat2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\mat2x3.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\mat2x4.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\mat3.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\mat3x2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\mat3x4.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\mat4.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\mat4x2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\mat4x3.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\plane.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\noise.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\frustum.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\box.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\aabb2d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\project.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\sphere.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\ease.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\curve.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\bezier.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\ray.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\affine2d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\clipspace\ortho_lh_no.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\clipspace\ortho_lh_zo.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\clipspace\ortho_rh_no.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\clipspace\ortho_rh_zo.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\clipspace\persp_lh_no.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\clipspace\persp_lh_zo.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\clipspace\persp_rh_no.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\clipspace\persp_rh_zo.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\clipspace\view_lh_no.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\clipspace\view_lh_zo.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\clipspace\view_rh_no.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\clipspace\view_rh_zo.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\clipspace\project_no.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="K:\bruce\third_party\cglm\src\clipspace\project_zo.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="K:\bruce\third_party\cglm\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{A579205E-3581-32C7-82CB-858000985752}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

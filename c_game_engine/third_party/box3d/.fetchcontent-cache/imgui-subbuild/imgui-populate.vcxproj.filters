@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\imgui-subbuild\CMakeFiles\394551f5b4463b69ad19460cbd36122e\imgui-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\imgui-subbuild\CMakeFiles\394551f5b4463b69ad19460cbd36122e\imgui-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\imgui-subbuild\CMakeFiles\394551f5b4463b69ad19460cbd36122e\imgui-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\imgui-subbuild\CMakeFiles\394551f5b4463b69ad19460cbd36122e\imgui-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\imgui-subbuild\CMakeFiles\394551f5b4463b69ad19460cbd36122e\imgui-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\imgui-subbuild\CMakeFiles\394551f5b4463b69ad19460cbd36122e\imgui-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\imgui-subbuild\CMakeFiles\394551f5b4463b69ad19460cbd36122e\imgui-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\imgui-subbuild\CMakeFiles\394551f5b4463b69ad19460cbd36122e\imgui-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\imgui-subbuild\CMakeFiles\862c0d4da9623bc892bc80e798e85720\imgui-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\imgui-subbuild\CMakeFiles\1ce6e82b81386dde0736f3ff69f5c02b\imgui-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="K:\box3d\.fetchcontent-cache\imgui-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="K:\box3d\.fetchcontent-cache\imgui-subbuild\CMakeFiles\imgui-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{00E0DCDE-D26C-317F-A4B3-383310A822C0}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

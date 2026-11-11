@@ -1,0 +1,29 @@
+﻿  Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35219 for x64
+  Copyright (C) Microsoft Corporation.  All rights reserved.
+  cl /c /IK:\box3d\samples /IK:\box3d\samples\..\data /IK:\box3d\samples\gfx\.. /IK:\box3d\src\..\include /IK:\box3d\src /IK:\box3d\shared /I"K:\box3d\.fetchcontent-cache\nfd-src\src\include" /ZI /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D SOKOL_D3D11 /D "CMAKE_INTDIR=\"Debug\"" /EHsc /RTC1 /MTd /std:c++20 /Fo"samples.dir\Debug\\" /Fd"samples.dir\Debug\vc143.pdb" /external:W0 /TP /errorReport:prompt  /external:I "K:/box3d/extern/sokol" /external:I "K:/box3d/.fetchcontent-cache/imgui-src" /external:I "K:/box3d/.fetchcontent-cache/implot-src" K:\box3d\samples\main.cpp K:\box3d\samples\sample.cpp K:\box3d\samples\sample_benchmark.cpp K:\box3d\samples\sample_bodies.cpp K:\box3d\samples\sample_character.cpp K:\box3d\samples\sample_collision.cpp K:\box3d\samples\sample_compound.cpp K:\box3d\samples\sample_continuous.cpp K:\box3d\samples\sample_determinism.cpp K:\box3d\samples\sample_events.cpp K:\box3d\samples\sample_geometry.cpp K:\box3d\samples\sample_issues.cpp K:\box3d\samples\sample_joint.cpp K:\box3d\samples\sample_manifold.cpp K:\box3d\samples\sample_mesh.cpp K:\box3d\samples\sample_ragdoll.cpp K:\box3d\samples\sample_replay.cpp K:\box3d\samples\sample_robustness.cpp K:\box3d\samples\sample_shapes.cpp K:\box3d\samples\sample_stacking.cpp K:\box3d\samples\sample_tree.cpp K:\box3d\samples\sample_world.cpp
+  main.cpp
+  sample.cpp
+  sample_benchmark.cpp
+  sample_bodies.cpp
+  sample_character.cpp
+  sample_collision.cpp
+  sample_compound.cpp
+  sample_continuous.cpp
+  sample_determinism.cpp
+  sample_events.cpp
+  sample_geometry.cpp
+  sample_issues.cpp
+  sample_joint.cpp
+  sample_manifold.cpp
+  sample_mesh.cpp
+  sample_ragdoll.cpp
+  sample_replay.cpp
+  sample_robustness.cpp
+  sample_shapes.cpp
+  sample_stacking.cpp
+  Generating Code...
+  Compiling...
+  sample_tree.cpp
+  sample_world.cpp
+  Generating Code...
+  samples.vcxproj -> K:\box3d\bin\Debug\samples.exe
