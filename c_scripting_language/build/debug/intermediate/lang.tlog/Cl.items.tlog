@@ -1,8 +1,0 @@
-K:\code\lang\source\k_lang.c;K:\code\lang\build\debug\intermediate\k_lang.obj
-K:\code\lang\source\k_lang_array.c;K:\code\lang\build\debug\intermediate\k_lang_array.obj
-K:\code\lang\source\k_lang_assert.c;K:\code\lang\build\debug\intermediate\k_lang_assert.obj
-K:\code\lang\source\k_lang_compile.c;K:\code\lang\build\debug\intermediate\k_lang_compile.obj
-K:\code\lang\source\k_lang_file.c;K:\code\lang\build\debug\intermediate\k_lang_file.obj
-K:\code\lang\source\k_lang_lexical.c;K:\code\lang\build\debug\intermediate\k_lang_lexical.obj
-K:\code\lang\source\k_lang_vm.c;K:\code\lang\build\debug\intermediate\k_lang_vm.obj
-K:\code\lang\source\k_lang_vm_object.c;K:\code\lang\build\debug\intermediate\k_lang_vm_object.obj

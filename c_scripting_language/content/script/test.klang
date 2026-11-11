@@ -1,0 +1,11 @@
+#implement test_script
+
+func testing_function() : void {
+	num x = 400;
+	num y = 200.4;
+	print x + y * y - x;
+}
+
+print 123321;
+
+

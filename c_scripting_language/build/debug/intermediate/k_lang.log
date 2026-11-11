@@ -1,0 +1,67 @@
+﻿  klang_virtual_machine.c
+K:\code\k_lang\source\klang_lexical_types.h(155,6): warning C4201: nonstandard extension used: nameless struct/union
+  (compiling source file 'source/klang_virtual_machine.c')
+  
+K:\code\k_lang\source\klang_compiler_types.h(57,6): warning C4201: nonstandard extension used: nameless struct/union
+  (compiling source file 'source/klang_virtual_machine.c')
+  
+K:\code\k_lang\source\klang_compiler_types.h(132,6): warning C4201: nonstandard extension used: nameless struct/union
+  (compiling source file 'source/klang_virtual_machine.c')
+  
+K:\code\k_lang\source\klang_virtual_machine.c(194,11): warning C4267: '=': conversion from 'size_t' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_virtual_machine.c(293,20): warning C4457: declaration of 'blob' hides function parameter
+      K:\code\k_lang\source\klang_virtual_machine.c(186,65):
+      see declaration of 'blob'
+  
+K:\code\k_lang\source\klang_virtual_machine.c(300,19): warning C4090: '=': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(322,19): warning C4090: '=': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(362,19): warning C4090: '=': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(190,14): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(193,8): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(208,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(209,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(213,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(214,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(227,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(228,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(234,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(235,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(239,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(240,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(246,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(247,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(251,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(252,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(258,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(259,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(263,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(264,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(270,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(271,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(275,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(276,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(283,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(284,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(289,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(294,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(315,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(316,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(334,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(335,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(339,40): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(354,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(355,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(380,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(390,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(208,16): warning C4189: 'peek_b': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_virtual_machine.c(234,16): warning C4189: 'peek_b': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_virtual_machine.c(246,16): warning C4189: 'peek_b': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_virtual_machine.c(258,16): warning C4189: 'peek_b': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_virtual_machine.c(270,16): warning C4189: 'peek_b': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_virtual_machine.c(316,16): warning C4189: 'return_type': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_virtual_machine.c(434,38): warning C4244: 'function': conversion from 'float' to 'DWORD', possible loss of data
+K:\code\k_lang\source\klang_virtual_machine.c(412,51): warning C4100: 'p_param': unreferenced parameter
+K:\code\k_lang\source\klang_virtual_machine.c(418,10): warning C4189: 'result': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_virtual_machine.c(463,102): warning C4057: 'function': 'LPDWORD' differs in indirection to slightly different base types from 'u32 *'
+K:\code\k_lang\source\klang_virtual_machine.c(485,9): warning C4189: 'result': local variable is initialized but not referenced
+  k_lang.vcxproj -> K:\code\k_lang\build\debug\k_lang.exe

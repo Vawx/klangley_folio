@@ -1,0 +1,6 @@
+K:\code\k_lang\source\klang.c;K:\code\k_lang\build\debug\intermediate\klang.obj
+K:\code\k_lang\source\klang_array.c;K:\code\k_lang\build\debug\intermediate\klang_array.obj
+K:\code\k_lang\source\klang_compiler.c;K:\code\k_lang\build\debug\intermediate\klang_compiler.obj
+K:\code\k_lang\source\klang_debug.c;K:\code\k_lang\build\debug\intermediate\klang_debug.obj
+K:\code\k_lang\source\klang_tokenizer.c;K:\code\k_lang\build\debug\intermediate\klang_tokenizer.obj
+K:\code\k_lang\source\klang_virtual_machine.c;K:\code\k_lang\build\debug\intermediate\klang_virtual_machine.obj

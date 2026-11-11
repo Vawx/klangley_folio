@@ -1,0 +1,9 @@
+#implement test_script_2
+
+num a = 3;
+num b = (10 + 4000);
+num c = 10.65 * (128 * 128);
+
+num x = a * b / c;
+
+print a;
