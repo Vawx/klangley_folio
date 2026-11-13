@@ -547,6 +547,64 @@ static k_token_t *k_lexical_internal_token_gen_symbol(k_token_t *token_next, k_t
 }
 
 /*
+=======================================================================================
+// Paul Hsieh hash. public domain
+=======================================================================================
+*/
+#define stb__get16(p) ((p)[0] | ((p)[1] << 8))
+
+/*
+=======================================================================================
+STB Nothings "stb_hash_fast" function. Public domain
+note: stb_hash_fast -- Paul Hsieh's hash function (beats Bob Jenkins'?)
+=======================================================================================
+*/
+unsigned int stb_hash_fast(void *p, int len) {
+    unsigned char *q = (unsigned char *) p;
+    unsigned int hash = len;
+
+    if (len <= 0 || q == NULL) return 0;
+
+    /* Main loop */
+    for (;len > 3; len -= 4) {
+        unsigned int val;
+        hash +=  stb__get16(q);
+        val   = (stb__get16(q+2) << 11);
+        hash  = (hash << 16) ^ hash ^ val;
+        q    += 4;
+        hash += hash >> 11;
+    }
+
+    /* Handle end cases */
+    switch (len) {
+        case 3: hash += stb__get16(q);
+            hash ^= hash << 16;
+            hash ^= q[2] << 18;
+            hash += hash >> 11;
+            break;
+        case 2: hash += stb__get16(q);
+            hash ^= hash << 11;
+            hash += hash >> 17;
+            break;
+        case 1: hash += q[0];
+            hash ^= hash << 10;
+            hash += hash >> 1;
+            break;
+        case 0: break;
+    }
+
+    /* Force "avalanching" of final 127 bits */
+    hash ^= hash << 3;
+    hash += hash >> 5;
+    hash ^= hash << 4;
+    hash += hash >> 17;
+    hash ^= hash << 25;
+    hash += hash >> 6;
+
+    return hash;
+}
+
+/*
  =======================================================================================
 internal function to generate a keyword or identifier token from the current section of 
 code in tokenizer.
@@ -564,8 +622,12 @@ static k_token_t *k_lexical_internal_token_gen_keyword_or_ident(k_token_t *token
     char *ptr = current;
     while(k_lexical_internal_is_keyword_or_symbol_letter(*ptr)) {++ptr;}
     const char floating_ptr_val = *ptr;
-    *ptr++ = '\0'; // need to zero this out so that the keyword can be found
-    
+    *ptr++ = '\0';
+
+    if(token_next->last && token_next->last->type == K_TOKEN_TYPE_FUNC) {
+        printf("");
+    }
+
     boolean found_keyword = k_false;
     for(u8 i = 0; i < sizeof(k_keywords) / sizeof(k_keywords[0]); ++i) {
         if(strcmp(current, k_keywords[i].key_word) == 0) {
@@ -587,15 +649,41 @@ static k_token_t *k_lexical_internal_token_gen_keyword_or_ident(k_token_t *token
         *ptr = floating_ptr_val;
         token_next->type = K_TOKEN_TYPE_IDENT;
         token_next->value_type = K_TOKEN_VALUE_TYPE_STRING;
-        u8 *len = (u8*)&token_next->lexeme.len;
+        u8 *len = (u8 *)&token_next->lexeme.len;
         *len = (u8)(ptr - current);
         memcpy(token_next->lexeme.ptr, current, token_next->lexeme.len);
         token_next->s_val = token_next->lexeme.ptr;
+
+        if(token_next->last->type != K_TOKEN_TYPE_FUNC) {
+            boolean found = k_false;
+            k_token_t *look_back_token = token_next->last;
+            while(look_back_token != NULL) {
+                look_back_token = look_back_token->last;
+                if(look_back_token->type == K_TOKEN_TYPE_IMPLEMENT) {
+                    found = k_false;
+                    break; // not found
+                }
+                if(look_back_token->type == K_TOKEN_TYPE_FUNC) {
+                    k_token_t *str_tok = look_back_token + 1; // found a function, check if right one
+                    if(strcmp(str_tok->lexeme.ptr, token_next->lexeme.ptr) == 0) {
+                        // found a function 
+                        found = k_true;
+                        break;
+                    }
+                }                
+            }
+            if(found == k_true) {
+                // found matching function 
+                token_next->type = K_TOKEN_TYPE_CALL;
+            }
+        }
+        // hash strings that are not keywords
+        u64 *hash = &token_next->lexeme.hash;
+        *hash = stb_hash_fast(token_next->lexeme.ptr, token_next->lexeme.len);
     }
-    
-    k_lexical_internal_advance_tokenizer_by(tokenizer, (u8)(ptr - current));
-    
     k_lang_array_commit(tokenizer->tokens, token_next);
+    
+    k_lexical_internal_advance_tokenizer_by(tokenizer, (u8)(ptr - current));    
     return token_next;
 }
 

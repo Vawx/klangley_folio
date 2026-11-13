@@ -2,10 +2,8 @@
 
 func testing_function() : void {
 	num x = 400;
-	num y = 200.4;
-	print x + y * y - x;
+	print x;
 }
 
-print 123321;
-
+testing_function();
 

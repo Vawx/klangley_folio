@@ -47,7 +47,8 @@ typedef enum K_OP_CODE {
 	K_OP_GET_VALUE,
 	K_OP_SET_VALUE,
 
-	K_OP_DEFINE_FUNCTION,
+	K_OP_DECLARE_FUNCTION,
+	K_OP_DECLARE_FUNCTION_FINISHED,
 
 	K_OP_SET_RETURN_TYPE,
 	K_OP_FUNCTION,
@@ -78,6 +79,8 @@ typedef enum K_OP_CODE {
 	K_OP_RETURN,
 	K_OP_NULL,
 } K_OP_CODE;
+
+extern const char *k_opcodes_to_str(u8 op);
 
 
 #endif // KLANG_OPCODES_H

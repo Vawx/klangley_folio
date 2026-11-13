@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": ".\\build\\debug\\intermediate\\klang_hash_table.obj",
+            "outputs": [
+                ".\\build\\debug\\intermediate\\klang_hash_table.h.obj.dt.module.json",
+                ".\\build\\debug\\intermediate\\klang_hash_table.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

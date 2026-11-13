@@ -314,9 +314,10 @@ const void *k_lang_array_pop(const k_lang_array_t *arr_handle) {
 
 const void *k_lang_array_push(const k_lang_array_t *arr_handle, void *ptr) {
 	if(k_lang_array_internal_is_arr_valid(arr_handle) == k_true) {
+		void *arr_handle_walking = arr_handle->walking;
 		memcpy(((k_lang_array_t *)arr_handle)->walking, ptr, ((k_lang_array_t *)arr_handle)->type_size);
 		((k_lang_array_t *)arr_handle)->walking += arr_handle->type_size;
-		return ((k_lang_array_t *)arr_handle)->walking;
+		return arr_handle_walking;
 	}
 	return NULL;
 }

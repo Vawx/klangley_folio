@@ -66,7 +66,21 @@ typedef struct k_virtual_machine_global_entry_t {
 /*
 ==================================================================
 global instance vm
-@blob: instruction set and data 
+@global_blobs: this holds _all_ active (or available) global blobs 
+to be executed on. as an example, a blob might be a whole script
+or maybe just 1 function. its just a list of instructions and some 
+variables.
+@blob_stack: this is the active stack of blobs being activated on.
+this can grow and shrink depending on the calls being executed.
+as an exmaple, a function call find its blob, pushes it to the stack,
+and then returns its value when down. including things like
+func_a() {func_b(); func_c();}
+@blob: the current blob on top of the blob stack
+@globals: this is an array handle to keep track of the current blobs variables.
+@globals_start: blob relative start of globals (available to active instruction set)
+@globals_end: blob relative end of globals (available to active instruction set);
+@instruction_ptr: the current instruction set being processed (expected to end with OP_RETURN)
+@instruction_ptr_end: instructions are kept in linear memory across all blobs. this enforces boundaries
 @thread_handle: thread handle to vm looop
 @mutex_handle: mutex to lock and unlock vm loop / push blob
 @thread_id: id of the thread created
@@ -76,8 +90,16 @@ global instance vm
 ==================================================================
 */
 typedef struct k_virtual_machine_t {
-	k_code_blob_t *blob; //  
-	k_lang_array_handle_t *globals; // k_lang_virtual_machine_global_entry_t
+	k_lang_array_handle_t *blob_globals; // k_code_blob_t
+	k_lang_array_handle_t *blob_stack; // k_code_blob_t
+	k_code_blob_t *blob;			
+
+	k_lang_array_handle_t *globals; // k_virtual_machine_global_entry_t
+	k_virtual_machine_global_entry_t *globals_start;
+	k_virtual_machine_global_entry_t *globals_end;
+
+	u8 *instruction_ptr;
+	u8 *instruction_end_ptr;
 
 	void *thread_handle;
 	void *mutex_handle;
@@ -175,6 +197,93 @@ static s8 k_virtual_machine_values_compare(const k_value_t *a, const k_value_t *
 	return k_false;
 }
 
+static void k_virtual_machine_set_blob(k_code_blob_t *blob, u8 offset);
+
+static boolean k_compiler_call(k_compiler_function_t *func, u8 offset) {
+	k_virtual_machine_set_blob(func->blob, offset);
+}
+
+static boolean k_compiler_call_value(k_value_t *value, u8 idx, u8 offset) {
+	switch(value->f_val.type) {
+		case K_FUNCTION_TYPE_FUNCTION: {
+
+		} break;
+		case K_FUNCTION_TYPE_SCRIPT: {
+			return k_compiler_call(&value->f_val, offset);
+		} break;
+		case K_FUNCTION_TYPE_INITIALIZER: {
+
+		} break;
+		case K_FUNCTION_TYPE_TOP_LEVEL: {
+
+		} break;
+	}
+}
+
+static void k_virtual_machine_set_blob(k_code_blob_t *blob, u8 offset) {
+
+	u16 starting_idx = k_lang_array_count(k_internal_virtual_machine.globals);
+	for(u8 i = 0; i < k_lang_array_count(blob->variables); ++i) {
+		k_value_t *value = k_lang_array_at(blob->variables, i);
+		k_virtual_machine_global_entry_t *global = k_lang_array_next(k_internal_virtual_machine.globals);
+		u8 *len = &value->lexeme.len;
+		*len = strlen(value->lexeme.ptr);
+		memcpy(global->lexeme.ptr, value->lexeme.ptr, value->lexeme.len);
+		global->value.type = value->type;
+		switch(value->type) {
+			case K_VALUE_TYPE_NUMBER: {
+				global->value.r_val = value->r_val;
+			} break;
+			case K_VALUE_TYPE_STRING: {
+				global->value.s_val = value->s_val;
+			} break;
+			case K_VALUE_TYPE_ARRAY: {
+
+			} break;
+			case K_VALUE_TYPE_FUNCTION: {
+				global->value.f_val = value->f_val;
+			} break;
+			case K_VALUE_TYPE_BOOLEAN: {
+				global->value.b_val = value->b_val;
+			} break;
+			case K_VALUE_TYPE_IDENTIFIER: {
+
+			} break;
+		}
+
+		k_lang_array_commit(k_internal_virtual_machine.globals, global);
+		
+	}
+
+	
+	u16 ending_index = k_lang_array_count(k_internal_virtual_machine.globals);
+	k_internal_virtual_machine.globals_start = k_lang_array_at(k_internal_virtual_machine.globals, starting_idx);
+	k_internal_virtual_machine.globals_end = k_lang_array_at(k_internal_virtual_machine.globals, ending_index);
+
+	if(k_internal_virtual_machine.blob != NULL) {
+		k_internal_virtual_machine.blob->instruction_idx += ending_index;
+	}
+
+	k_internal_virtual_machine.blob = k_lang_array_push(k_internal_virtual_machine.blob_stack, blob);
+	k_internal_virtual_machine.instruction_ptr = (u8*)k_lang_array_ptr(k_internal_virtual_machine.blob->instructions) + k_internal_virtual_machine.blob->instruction_idx;
+	k_internal_virtual_machine.instruction_ptr += offset;
+	k_internal_virtual_machine.instruction_end_ptr = k_internal_virtual_machine.instruction_ptr + (k_lang_array_count(k_internal_virtual_machine.blob->instructions) - offset);
+	printf("");
+}
+
+static void k_virtual_machine_pop_instruction_blob() {
+	if(k_internal_virtual_machine.blob == NULL) {
+		__debugbreak(); // pop nothing
+		return;
+	}
+
+	const u32 offset = k_internal_virtual_machine.instruction_ptr - k_lang_array_ptr(k_internal_virtual_machine.blob->instructions);
+	k_internal_virtual_machine.blob->instruction_idx = offset;
+	k_internal_virtual_machine.blob = k_lang_array_pop(k_internal_virtual_machine.blob_stack);
+	k_internal_virtual_machine.instruction_ptr = (u8*)k_lang_array_ptr(k_internal_virtual_machine.blob->instructions) + k_internal_virtual_machine.blob->instruction_idx;
+	k_internal_virtual_machine.instruction_end_ptr = k_internal_virtual_machine.instruction_ptr + (k_lang_array_count(k_internal_virtual_machine.blob->instructions));
+}
+
 /*
 ==================================================================
 the main interpret loop. this is run _per_ blob. so the blob
@@ -183,28 +292,44 @@ needs to hold everything required to be interpreted
 return: result of ok or error
 ==================================================================
 */
-static K_LANG_RESULT k_virtual_machine_interpret(k_code_blob_t *blob) {
+static K_LANG_RESULT k_virtual_machine_interpret() {
 	k_virtual_machine_reset_stack();
 
-	for(u8 i = 0; i < k_lang_array_count(blob->variables); ++i) {
-		k_value_t *value = k_lang_array_at(blob->variables, i);
-		if(value->type == K_VALUE_TYPE_IDENTIFIER) {
-			k_virtual_machine_global_entry_t *global = k_lang_array_next(k_internal_virtual_machine.globals);
-			u8 *len = &value->lexeme.len;
-			*len = strlen(value->lexeme.ptr);
-			memcpy(global->lexeme.ptr, value->lexeme.ptr, value->lexeme.len);
-			k_lang_array_commit(k_internal_virtual_machine.globals, global);
-		}
-	}
-
-	u8 *inst = k_lang_array_ptr(blob->instructions);
-
 	for(;;) {
-		switch(*inst++) {
+		printf("%s\n", k_opcodes_to_str(*k_internal_virtual_machine.instruction_ptr));
+		u8 *instruction = k_internal_virtual_machine.instruction_ptr++;
+		if(instruction > k_internal_virtual_machine.instruction_end_ptr) {
+			__debugbreak(); // out of range instruction. missing return?
+		}
+
+		const u8 inst = *instruction;
+		switch(inst) {
+
 			case K_OP_RETURN: {
-				return K_LANG_RESULT_OK;
+
+				const u8 blob_stack_size = k_lang_array_count(k_internal_virtual_machine.blob_stack);
+
+				// ran out of blobs on the stack. clean up and return
+				if(blob_stack_size == 0) {
+					// reset globals 
+					k_lang_array_seek_start(k_internal_virtual_machine.globals);
+
+					// and stack
+					k_lang_array_seek_start(k_internal_virtual_machine.blob_stack);
+
+					// and blob globals
+					k_lang_array_seek_start(k_internal_virtual_machine.blob_globals);
+
+					return K_LANG_RESULT_OK;
+				}
+
+				k_value_t *return_value = k_lang_array_at(k_internal_virtual_machine.globals, inst);
+				if(return_value->type != K_VALUE_TYPE_NULL && return_value->type == K_VALUE_TYPE_NONE) {
+					k_virtual_machine_push_value(*return_value);
+				}
+				k_virtual_machine_pop_instruction_blob();
 			} break;
-			case K_OP_ADD: {			
+			case K_OP_ADD: {
 				k_value_t *peek_b = k_virtual_machine_peek_value(0);
 				k_value_t *peek_a = k_virtual_machine_peek_value(1);
 				k_value_t template = {.type = peek_a->type};
@@ -230,7 +355,7 @@ static K_LANG_RESULT k_virtual_machine_interpret(k_code_blob_t *blob) {
 				}
 				k_virtual_machine_push_value(template);
 			} break;
-			case K_OP_SUB: {			
+			case K_OP_SUB: {
 				k_value_t *peek_b = k_virtual_machine_peek_value(0);
 				k_value_t *peek_a = k_virtual_machine_peek_value(1);
 				k_value_t template = {.type = peek_a->type};
@@ -242,7 +367,7 @@ static K_LANG_RESULT k_virtual_machine_interpret(k_code_blob_t *blob) {
 				}
 				k_virtual_machine_push_value(template);
 			} break;
-			case K_OP_MUL: {			
+			case K_OP_MUL: {
 				k_value_t *peek_b = k_virtual_machine_peek_value(0);
 				k_value_t *peek_a = k_virtual_machine_peek_value(1);
 				k_value_t template = {.type = peek_a->type};
@@ -254,7 +379,7 @@ static K_LANG_RESULT k_virtual_machine_interpret(k_code_blob_t *blob) {
 				}
 				k_virtual_machine_push_value(template);
 			} break;
-			case K_OP_DIV: {			
+			case K_OP_DIV: {
 				k_value_t *peek_b = k_virtual_machine_peek_value(0);
 				k_value_t *peek_a = k_virtual_machine_peek_value(1);
 				k_value_t template = {.type = peek_a->type};
@@ -266,7 +391,7 @@ static K_LANG_RESULT k_virtual_machine_interpret(k_code_blob_t *blob) {
 				}
 				k_virtual_machine_push_value(template);
 			} break;
-			case K_OP_MOD: {		
+			case K_OP_MOD: {
 				k_value_t *peek_b = k_virtual_machine_peek_value(0);
 				k_value_t *peek_a = k_virtual_machine_peek_value(1);
 				k_value_t template = {.type = peek_a->type};
@@ -291,7 +416,7 @@ static K_LANG_RESULT k_virtual_machine_interpret(k_code_blob_t *blob) {
 			} break;
 			case K_OP_GET_VALUE: {
 				k_code_blob_t *blob = k_internal_virtual_machine.blob;
-				k_value_t *value_ident = k_lang_array_at(blob->variables, *inst++);
+				k_value_t *value_ident = k_lang_array_at(blob->variables, *instruction++);
 
 				k_virtual_machine_global_entry_t *global_value = NULL;
 
@@ -311,31 +436,38 @@ static K_LANG_RESULT k_virtual_machine_interpret(k_code_blob_t *blob) {
 					__debugbreak(); // unknown value
 				}
 			} break;
-			case K_OP_DEFINE_FUNCTION: {
-				k_value_t *value_ident = k_lang_array_at(k_internal_virtual_machine.blob->variables, *inst++);
-				k_value_t *return_type = k_virtual_machine_pop_value();
+			case K_OP_DECLARE_FUNCTION: {
+			u8 *end = instruction++;
+			if(*end != K_OP_DECLARE_FUNCTION_FINISHED) {
+				do {
+					++end;
+				} while(*end != K_OP_DECLARE_FUNCTION_FINISHED);
+				++end;
+			}
 
-				k_virtual_machine_global_entry_t *global_value = NULL;
+			k_code_blob_t *blob = k_internal_virtual_machine.blob;
+			k_value_t *func_entry = k_lang_array_at(blob->variables, *end);
 
-				boolean found = k_false;
-				for(u8 i = 0; i < k_lang_array_count(k_internal_virtual_machine.globals); ++i) {
-					global_value = k_lang_array_at(k_internal_virtual_machine.globals, i);
+			k_virtual_machine_global_entry_t *func_global = NULL;
 
-					if(strcmp(value_ident->lexeme.ptr, global_value->lexeme.ptr) == 0) {
-						memcpy(&global_value->value, value_ident, sizeof(k_value_t));
-						found = k_true;
-						break;
-					}
+			boolean found = k_false;
+			for(u8 i = 0; i < k_lang_array_count(k_internal_virtual_machine.globals); ++i) {
+				func_global = k_lang_array_at(k_internal_virtual_machine.globals, i);
+				if(strcmp(func_global->lexeme.ptr, func_entry->lexeme.ptr) == 0) {
+					memcpy(&func_global->value, func_entry, sizeof(k_value_t));
+					found = k_true;
+					break;
 				}
+			}
 
-				// at this point the function and return type are known and saved in globals
-				// when called is the next thing:
-				// the whole "size" of the instruction list (where the function starts to where it ends).
-
-				printf("");
-			} break;
+			if(found == k_false) {
+				__debugbreak();
+			}
+			k_internal_virtual_machine.instruction_ptr = end;
+		} break;
 			case K_OP_DEFINE_VALUE: {
-				k_value_t *value_ident = k_lang_array_at(k_internal_virtual_machine.blob->variables, *inst++);
+				*instruction++;
+				k_value_t *value_ident = k_lang_array_at(k_internal_virtual_machine.blob->variables, *instruction++);
 				k_value_t *value = k_virtual_machine_peek_value(0);
 
 				boolean found = k_false;
@@ -355,11 +487,10 @@ static K_LANG_RESULT k_virtual_machine_interpret(k_code_blob_t *blob) {
 				k_virtual_machine_pop_value();
 			} break;
 			case K_OP_SET_VALUE: {
-				k_value_t *value_ident = k_lang_array_at(blob->variables, *inst++);
+				k_value_t *value_ident = k_lang_array_at(k_internal_virtual_machine.blob->variables, *instruction++);
 				k_value_t *value = k_virtual_machine_peek_value(0);
 
 				k_virtual_machine_global_entry_t *global_value = NULL;
-
 
 				boolean found = k_false;
 				for(u8 i = 0; i < k_lang_array_count(k_internal_virtual_machine.globals); ++i) {
@@ -381,8 +512,9 @@ static K_LANG_RESULT k_virtual_machine_interpret(k_code_blob_t *blob) {
 				memcpy(&global_value->value, value, sizeof(k_value_t));
 			} break;
 			case K_OP_CONSTANT_VALUE: {
-				k_value_t *value = k_lang_array_at(blob->variables, *inst++);
-				k_virtual_machine_push_value(*value);
+				*instruction++;
+				k_virtual_machine_global_entry_t *value = k_lang_array_at(k_internal_virtual_machine.globals, *instruction++);
+				k_virtual_machine_push_value(value->value);
 			} break;
 			case K_OP_POP: {
 				k_virtual_machine_pop_value();
@@ -391,15 +523,51 @@ static K_LANG_RESULT k_virtual_machine_interpret(k_code_blob_t *blob) {
 				printf("");
 			} break;
 			case K_OP_SET_RETURN_TYPE: {
-				k_value_t *type_val = k_lang_array_at(blob->variables, *inst++);
-				k_virtual_machine_push_value(*type_val);
+				k_virtual_machine_global_entry_t *type_val = k_lang_array_at(k_internal_virtual_machine.globals, *instruction++);
+				k_virtual_machine_push_value(type_val->value);
+			} break;
+			case K_OP_CALL_0: {
+				*instruction++;
+				u8 argc = *instruction++;
+				k_virtual_machine_global_entry_t *entry = k_internal_virtual_machine.globals_start + *instruction++;
+
+				k_value_t return_template = {0};
+				if(k_compiler_call_value(&entry->value, argc, 1) == k_false) {
+					switch(entry->value.f_val.return_type) {
+						case K_VALUE_TYPE_NONE: {
+							return_template.type = K_TOKEN_TYPE_VOID;
+						} break;
+						case K_VALUE_TYPE_NUMBER: {
+							return_template.type = K_TOKEN_TYPE_NUMBER;
+							//return_template.r_val = 
+						} break;
+						case K_VALUE_TYPE_STRING: {
+
+						} break;
+						case K_VALUE_TYPE_ARRAY: {
+
+						} break;
+						case K_VALUE_TYPE_FUNCTION: {
+
+						} break;
+						case K_VALUE_TYPE_BOOLEAN: {
+
+						} break;
+						case K_VALUE_TYPE_IDENTIFIER: {
+
+						} break;
+					}
+				}
+
+				printf("");
 			} break;
 			default: {
 				__debugbreak(); // invalid instruction
-			}
+			}	
 		}
 	}
 }
+
 
 /*
 ==================================================================
@@ -415,7 +583,6 @@ core vm loop.
 */
 static DWORD WINAPI k_virtual_machine_loop(LPVOID p_param) {
 	while(k_internal_virtual_machine.running == k_true) {
-
 		k_code_blob_t *next = k_internal_virtual_machine.blob;
 		if(next != NULL && next->instructions != NULL) {
 			// thread lock
@@ -456,6 +623,9 @@ init the virtual machine
 void k_virtual_machine_init() {
 	if(k_internal_virtual_machine.blob == NULL) {
 		k_internal_virtual_machine.globals = k_lang_array_create(K_VIRTUAL_MACHINE_STACK_COUNT, sizeof(k_virtual_machine_global_entry_t));
+		k_internal_virtual_machine.blob_stack = k_lang_array_create(K_VIRTUAL_MACHINE_BLOB_COUNT, sizeof(k_code_blob_t));
+		k_internal_virtual_machine.blob_globals = k_lang_array_create(K_VIRTUAL_MACHINE_BLOB_COUNT, sizeof(k_code_blob_t));
+
 
 		if(k_lang_get_platform() == K_LANG_PLATFORM_FLAG_IS_WINDOWS) {
 
@@ -479,7 +649,7 @@ void k_virtual_machine_init() {
 
 /*
 ==================================================================
-push a blob into the vm to be interpreted
+push a blob into the vm to be interpreted. this kicks off a 
 @blob: to interepret
 return: void
 ==================================================================
@@ -488,7 +658,7 @@ void k_virtual_machine_push_blob(void *blob) {
 	if(k_lang_get_platform() == K_LANG_PLATFORM_FLAG_IS_WINDOWS) {
 		DWORD result = WaitForSingleObject(k_internal_virtual_machine.mutex_handle, INFINITE);
 		if(k_internal_virtual_machine.blob == NULL) {
-			k_internal_virtual_machine.blob = (k_code_blob_t*)blob;
+			k_virtual_machine_set_blob((k_code_blob_t *)blob, 0);
 		}
 		ReleaseMutex(k_internal_virtual_machine.mutex_handle);
 	}

@@ -64,11 +64,13 @@ struct representing a blob of byte instruction and program constants
 this is the compiled result of a script
 @instructions: byte code instructions for the code blob
 @constants: constant value(s) in the program(s)
+@instruction_idx: this keeps the instruction state so when blobs are pushed and popped, they know where to start
 ==================================================================
 */
 typedef struct k_code_blob_t {
     const k_lang_array_handle_t *instructions;	// u8 byte code instructions
     const k_lang_array_handle_t *variables;		// k_value_t
+    u8 instruction_idx;
 } k_code_blob_t;
 
 /*
@@ -98,7 +100,10 @@ typedef struct k_compiler_function_t {
     const u8 *blob_start;
     u8 *blob_walking;
     const u8 *blob_end;
+
+    k_code_blob_t *blob;
     K_FUNCTION_TYPE type;
+    K_TOKEN_TYPE return_type;
 } k_compiler_function_t ;
 
 /*

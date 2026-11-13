@@ -27,27 +27,35 @@ void k_debug_print_value(const k_value_t *val);
 
 static u8 k_compiler_simple_instruction(const char *name, k_code_blob_t *blob, u32 offset) {
 	u8 *instruction = k_lang_array_at(blob->instructions, offset);
-	printf("<op: %s>\n", name);
+	printf("<op:%s>\n", name);
 	return offset + 1;
 }
 
-static u8 k_compiler_return_type_instruction(const char *name, k_code_blob_t *blob, u32 offset) {
-	u8 *instruction = k_lang_array_at(blob->instructions, offset + 1);
-	K_TOKEN_TYPE *return_type = k_lang_array_at(blob->instructions, offset + 2);
+static u8 k_compiler_function_declare(const char *name, k_code_blob_t *blob, u32 offset) {
+	u8 *instruction = k_lang_array_at(blob->instructions, offset);
+	printf("<op:%s>\n", name);
+	return offset + 2;
+}
 
-	printf("<op:%s> <id:%d> <value %d>\n", name, *instruction, *return_type);
+static u8 k_compiler_return_type_instruction(const char *name, k_code_blob_t *blob, u32 offset) {
+	u8 *return_type = k_lang_array_at(blob->instructions, offset + 1);
+	u8 *value_idx = k_lang_array_at(blob->instructions, offset + 2);
+
+	k_value_t *value = k_lang_array_at(blob->variables, *return_type);
+
+	printf("<op:%s> <id:%d> <value %d>\n", name, *return_type, value->type);
 	return offset + 2;
 }
 
 static u8 k_compiler_define_function_instruction(const char *name, k_code_blob_t *blob, u32 offset) {
 	u8 *instruction = k_lang_array_at(blob->instructions, offset + 1);
 	const k_value_t *constant_val = k_lang_array_at(blob->variables, *instruction);
-	printf("<op:%s> <lexeme:%s> <id:%d> <value '", name, constant_val->lexeme.ptr, constant_val, *instruction);
+	printf("<op:%s> <lexeme:%s> <id:%d> <value '", name, constant_val->lexeme.ptr, *instruction, constant_val->f_val.type);
 	k_debug_print_value(constant_val);
 	printf(">'\n");
 
 	instruction = k_lang_array_at(blob->instructions, offset + 2);
-	return offset + 2;
+	return offset + 5;
 }
 
 static u8 k_compiler_function_type_instruction(const char *name, k_code_blob_t *blob, u32 offset) {
@@ -120,8 +128,9 @@ u32 k_compiler_dissassemble_instruction(k_code_blob_t *blob, u32 offset) {
 		case K_OP_LOOP:				{ return k_compiler_jump_instruction("OP_LOOP", -1, blob, offset); }
 		case K_OP_SET_RETURN_TYPE:  { return k_compiler_return_type_instruction("OP_SET_RETURN_TYPE", blob, offset); };
 		case K_OP_FUNCTION:			{ return k_compiler_function_type_instruction("OP_FUNCTION", blob, offset); };
-		case K_OP_DEFINE_FUNCTION:	{ return k_compiler_define_function_instruction("OP_DEFINE_FUNCTION", blob, offset); }
-		case K_OP_CALL_0:
+		case K_OP_DECLARE_FUNCTION_FINISHED:	{ return k_compiler_define_function_instruction("OP_DECLARE_FUNCTION_FINISHED", blob, offset); }
+		case K_OP_DECLARE_FUNCTION:	{ return k_compiler_function_declare("OP_DECLARE_FUNCTION", blob, offset); }
+		case K_OP_CALL_0:			{
 		case K_OP_CALL_1:
 		case K_OP_CALL_2:
 		case K_OP_CALL_3:
@@ -129,9 +138,9 @@ u32 k_compiler_dissassemble_instruction(k_code_blob_t *blob, u32 offset) {
 		case K_OP_CALL_5:
 		case K_OP_CALL_6:
 		case K_OP_CALL_7:
-		case K_OP_CALL_8:			{ return k_compiler_simple_instruction_n("OP_CALL", *instruction - K_OP_CALL_0, offset); };
+		case K_OP_CALL_8:			 return k_compiler_byte_instruction("OP_CALL",blob, offset); };
 		default: {
-			__debugbreak();
+			
 			return offset + 1;	
 		}
 	}

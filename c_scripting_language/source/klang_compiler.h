@@ -52,4 +52,3 @@ return: void
 extern const k_code_blob_handle_t *k_compiler_start_compile(const k_compiler_handle_t *compiler);
 
 #endif //KLANG_COMPILER_H
-

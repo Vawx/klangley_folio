@@ -165,6 +165,10 @@ static boolean k_compiler_match_token_type(k_compiler_t *compiler, K_TOKEN_TYPE 
 static void k_compiler_consume_token(k_compiler_t *compiler, K_TOKEN_TYPE type);
 static void k_compiler_named_variable(k_compiler_t *compiler, k_token_t *token, boolean can_be_assigned);
 static void k_compiler_declaration(k_compiler_t *compiler);
+static void k_compiler_begin_scope(k_compiler_t *compiler);
+static void k_compiler_end_scope(k_compiler_t *compiler);
+static void k_compiler_block(k_compiler_t *compiler);
+static boolean k_compiler_check_token_type(k_compiler_t *compiler, K_TOKEN_TYPE type);
 
 /*
 ==================================================================
@@ -172,13 +176,52 @@ PRECEDENCE FUNCTION POINTERS
 ==================================================================
 */
 
+static u8 k_compiler_get_arg_count(k_compiler_t *compiler) {
+    u8 result = 0;
+    if(k_compiler_check_token_type(compiler, K_TOKEN_TYPE_RIGHT_PARENTHESES) == k_false) {
+        __debugbreak();
+        // args
+    }
+
+    k_compiler_consume_token(compiler, K_TOKEN_TYPE_RIGHT_PARENTHESES);
+    return result;
+}
+
 static void k_compiler_precedence_grouping(k_compiler_t *compiler, boolean can_be_assigned) {
     k_compiler_expression(compiler);
     k_compiler_consume_token(compiler, K_TOKEN_TYPE_RIGHT_PARENTHESES);
 }
 
 static void k_compiler_precedence_call(k_compiler_t *compiler, boolean can_be_assigned) {
+    k_token_t *current_token = compiler->walking;
+    while(current_token != NULL && current_token->type != K_TOKEN_TYPE_FUNC) {
+        current_token = current_token->last;
+        if(current_token->type == K_TOKEN_TYPE_IMPLEMENT) {
+            __debugbreak(); // unknown funciton call
+        }
+    }
 
+    if(current_token->next->type != K_TOKEN_TYPE_IDENT) {
+        __debugbreak(); // func with no name
+    }
+    current_token = current_token->next;
+    
+    u8 i = 0;
+    for(i = 0; i < k_lang_array_count(compiler->blob.variables); ++i) {
+        k_value_t *value = k_lang_array_at(compiler->blob.variables, i);
+        if(strcmp(current_token->lexeme.ptr, value->lexeme.ptr) == 0) {
+            break;
+        }
+    }
+
+    if(i >= k_lang_array_count(compiler->blob.variables)) {
+        __debugbreak(); // cant find function object (been added?)
+    }
+
+    u8 arg_count = k_compiler_get_arg_count(compiler);    
+    k_compiler_emit_bytes(compiler, K_OP_CALL_0, arg_count);
+    k_compiler_emit_byte(compiler, i);
+    k_compiler_emit_byte(compiler, K_OP_RETURN);
 }
 
 static void k_compiler_precedence_unary(k_compiler_t *compiler, boolean can_be_assigned) {
@@ -309,6 +352,7 @@ static const k_compiler_precedence_rule_t k_compiler_internal_precedence_rules[]
     {K_TOKEN_TYPE_LESS,                         NULL,                                       k_compiler_precedence_binary,                   K_COMPILER_PRECEDENCE_COMPARISON},
     {K_TOKEN_TYPE_LESS_EQ,                      NULL,                                       k_compiler_precedence_binary,                   K_COMPILER_PRECEDENCE_COMPARISON},
     {K_TOKEN_TYPE_IDENT,                        k_compiler_precedence_variable,             NULL,                                           K_COMPILER_PRECEDENCE_NONE},
+    {K_TOKEN_TYPE_CALL,                         k_compiler_precedence_variable,             NULL,                                           K_COMPILER_PRECEDENCE_NONE},
     {K_TOKEN_TYPE_STRING,                       k_compiler_precedence_string,               NULL,                                           K_COMPILER_PRECEDENCE_NONE},
     {K_TOKEN_TYPE_NULL,                         k_compiler_precedence_literal,              NULL,                                           K_COMPILER_PRECEDENCE_NONE},
     {K_TOKEN_TYPE_OR,                           NULL,                                       k_compiler_precedence_or,                       K_COMPILER_PRECEDENCE_OR},
@@ -418,6 +462,10 @@ return: void
 ==================================================================
 */
 static void k_compiler_named_variable(k_compiler_t *compiler, k_token_t *token, boolean can_be_assigned) {
+    if(token->type == K_TOKEN_TYPE_CALL) {
+        return;
+    }
+
     K_OP_CODE get_op = K_OP_UNKNOWN;
     K_OP_CODE set_op = K_OP_UNKNOWN;
 
@@ -724,7 +772,12 @@ static void k_compiler_statement(k_compiler_t *compiler) {
      // todo: things like print, if, return, for, ect
     if(k_compiler_match_token_type(compiler, K_TOKEN_TYPE_PRINT) == k_true) {
         k_compiler_print_statement(compiler);
-
+    } else if(k_compiler_match_token_type(compiler, K_TOKEN_TYPE_LEFT_BRACE) == k_true) {
+        k_compiler_begin_scope(compiler);
+        k_compiler_block(compiler);
+        k_compiler_end_scope(compiler);
+    } else if(k_compiler_match_token_type(compiler, K_TOKEN_TYPE_RETURN) == k_true) {
+        printf("");
     } else {
         k_compiler_expression_statement(compiler);
     }   
@@ -749,12 +802,15 @@ static void k_compiler_function(k_compiler_t *compiler, K_FUNCTION_TYPE type) {
     k_compiler_begin_scope(compiler);
 
     k_compiler_function_t func = {.type = type};    
-    s32 blob_idx = k_lang_array_count(compiler->blob.instructions) - 1;
+    func.blob = &compiler->blob;
+    s32 blob_idx = k_lang_array_count(func.blob->instructions) - 1;
     if(blob_idx >= 0) {
-        func.blob_start = k_lang_array_at(compiler->blob.instructions, blob_idx);
+        func.blob_start = k_lang_array_at(func.blob->instructions, blob_idx);
     } else {
-        func.blob_start = k_lang_array_ptr(compiler->blob.instructions);
+        func.blob_start = k_lang_array_ptr(func.blob->instructions);
     }
+
+    k_compiler_consume_token(compiler, K_TOKEN_TYPE_IDENT);
 
     k_compiler_consume_token(compiler, K_TOKEN_TYPE_LEFT_PARENTHESES);
     if(k_compiler_check_token_type(compiler, K_TOKEN_TYPE_RIGHT_PARENTHESES) == k_false) {
@@ -770,22 +826,18 @@ static void k_compiler_function(k_compiler_t *compiler, K_FUNCTION_TYPE type) {
         __debugbreak(); // its expected a function has a : betwen the ) and the return type example: func test() : int
     }
 
+    k_value_t type_value = {.type = K_TOKEN_TYPE_RETURN};
     if(k_compiler_match_token_type(compiler, K_TOKEN_TYPE_VOID) == k_true || k_compiler_match_token_type(compiler, K_TOKEN_TYPE_TRUE) == k_true ||
        k_compiler_match_token_type(compiler, K_TOKEN_TYPE_FALSE) == k_true || k_compiler_match_token_type(compiler, K_TOKEN_TYPE_NUMBER) == k_true) {
-        k_value_t type_value = {.type = K_TOKEN_TYPE_RETURN};
         type_value.e_val = compiler->walking->last->type;
         u8 *len = &type_value.lexeme.len;
         *len = compiler->walking->last->lexeme.len;
         memcpy(type_value.lexeme.ptr, compiler->walking->last->lexeme.ptr, *len);
-
-        k_compiler_emit_bytes(compiler, K_OP_SET_RETURN_TYPE, k_compiler_emit_constant(compiler, &type_value));
+    } else {
+        __debugbreak(); // invalid return type
     }
 
     k_compiler_consume_token(compiler, K_TOKEN_TYPE_LEFT_BRACE);
-    k_compiler_block(compiler);
-
-    func.blob_end = k_lang_array_at(compiler->blob.instructions, k_lang_array_count(compiler->blob.instructions) - 1);
-    func.blob_walking = func.blob_start;
 
     k_token_t *lookback_func_token = compiler->walking;
     while(lookback_func_token->type != K_TOKEN_TYPE_FUNC) {
@@ -793,15 +845,33 @@ static void k_compiler_function(k_compiler_t *compiler, K_FUNCTION_TYPE type) {
     }
     ++lookback_func_token;
 
-    k_value_t val = {.type = K_VALUE_TYPE_FUNCTION };
-    val.f_val = func;
+    k_compiler_emit_byte(compiler, K_OP_DECLARE_FUNCTION);  
+    
+    k_compiler_block(compiler);           
+
+    k_value_t val = {.type = K_VALUE_TYPE_FUNCTION, .scope = compiler->current_scope };
     u8 *len = &val.lexeme.len;
     *len = lookback_func_token->lexeme.len;
     memcpy(val.lexeme.ptr, lookback_func_token->lexeme.ptr, *len);
+    val.f_val.return_type = (K_TOKEN_TYPE)type_value.e_val;
 
-    u8 idx = k_compiler_add_constant_value(&compiler->blob, val);
-    k_compiler_emit_bytes(compiler, K_OP_DEFINE_FUNCTION, idx);
+    blob_idx = k_lang_array_count(func.blob->instructions) - 1;
+    if(blob_idx >= 0) {
+        func.blob_end = k_lang_array_at(func.blob->instructions, blob_idx);
+    } else {
+        func.blob_end = k_lang_array_ptr(func.blob->instructions);
+    } 
+    func.blob_walking = func.blob_start;
+    val.f_val = func;
+        
+    val.f_val.blob_start += 1;
+    s8 saved_idx = k_compiler_add_constant_value(&compiler->blob, val);
+    k_compiler_emit_bytes(compiler, K_OP_DECLARE_FUNCTION_FINISHED, saved_idx);  
 
+    s8 idx = k_lang_array_count(compiler->blob.variables) - 1;
+    if(idx != saved_idx) {
+        __debugbreak();
+    }
 
     // TODO --------------------------------------------------------------------------------
     // at the point where all the variables are emitted and the function needs to be.
@@ -825,9 +895,7 @@ static void k_compiler_function(k_compiler_t *compiler, K_FUNCTION_TYPE type) {
 }
 
 static void k_compiler_function_declaration(k_compiler_t *compiler) {
-    u8 global = k_compiler_parse_variable(compiler);
     k_compiler_function(compiler, K_FUNCTION_TYPE_SCRIPT);
-    k_compiler_emit_bytes(compiler, K_OP_FUNCTION, global);
 }
 
 /*

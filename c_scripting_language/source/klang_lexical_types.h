@@ -38,6 +38,7 @@ utilty struct to keep lexemes as names or ids
 typedef struct k_token_string_t {
     char ptr[K_TOKEN_STRING_MAX_LENGTH];
     const u8 len;
+    const u64 hash;
 } k_token_string_t;
 
 /*
@@ -77,6 +78,7 @@ typedef enum K_TOKEN_TYPE {
     K_TOKEN_TYPE_LESS_EQ,
     K_TOKEN_TYPE_MORE,
     K_TOKEN_TYPE_MORE_EQ,
+    K_TOKEN_TYPE_CALL,
     K_TOKEN_TYPE_JMP,
     K_TOKEN_TYPE_POP,
     K_TOKEN_TYPE_CONST,
@@ -144,6 +146,7 @@ struct k_token_t {
     K_TOKEN_TYPE type;
     K_TOKEN_VALUE_TYPE value_type;
     k_token_string_t lexeme; 
+    u64 hash;
     
     union {
         char c_val;

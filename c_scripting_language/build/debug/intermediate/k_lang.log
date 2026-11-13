@@ -1,67 +1,253 @@
-﻿  klang_virtual_machine.c
-K:\code\k_lang\source\klang_lexical_types.h(155,6): warning C4201: nonstandard extension used: nameless struct/union
+﻿  klang.c
+  klang_compiler.c
+  klang_debug.c
+  klang_hash_table.c
+  klang_tokenizer.c
+  klang_virtual_machine.c
+K:\code\k_lang\source\klang_lexical_types.h(158,6): warning C4201: nonstandard extension used: nameless struct/union
+  (compiling source file 'source/klang_tokenizer.c')
+  
+K:\code\k_lang\source\klang_lexical_types.h(158,6): warning C4201: nonstandard extension used: nameless struct/union
+  (compiling source file 'source/klang_hash_table.c')
+  
+K:\code\k_lang\source\klang_compiler_types.h(57,6): warning C4201: nonstandard extension used: nameless struct/union
+  (compiling source file 'source/klang_hash_table.c')
+  
+K:\code\k_lang\source\klang_compiler_types.h(137,6): warning C4201: nonstandard extension used: nameless struct/union
+  (compiling source file 'source/klang_hash_table.c')
+  
+K:\code\k_lang\source\klang_hash_table.c(101,41): warning C4022: 'k_lang_array_at': pointer mismatch for actual parameter 1
+K:\code\k_lang\source\klang_hash_table.c(100,32): warning C4244: 'initializing': conversion from 'const u64' to 'const u16', possible loss of data
+K:\code\k_lang\source\klang_hash_table.c(101,13): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_hash_table.c(120,41): warning C4022: 'k_lang_array_at': pointer mismatch for actual parameter 1
+K:\code\k_lang\source\klang_hash_table.c(119,32): warning C4244: 'initializing': conversion from 'const u64' to 'const u16', possible loss of data
+K:\code\k_lang\source\klang_hash_table.c(120,13): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_hash_table.c(120,13): warning C4189: 'entry': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_hash_table.c(135,41): warning C4022: 'k_lang_array_at': pointer mismatch for actual parameter 1
+K:\code\k_lang\source\klang_hash_table.c(134,32): warning C4244: 'initializing': conversion from 'const u64' to 'const u16', possible loss of data
+K:\code\k_lang\source\klang_hash_table.c(135,13): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_hash_table.c(133,68): warning C4100: 'source_name': unreferenced parameter
+K:\code\k_lang\source\klang_lexical_types.h(158,6): warning C4201: nonstandard extension used: nameless struct/union
+  (compiling source file 'source/klang_compiler.c')
+  
+K:\code\k_lang\source\klang_tokenizer.c(231,22): warning C4090: '=': different 'const' qualifiers
+K:\code\k_lang\source\klang_tokenizer.c(245,33): warning C4244: '=': conversion from '__int64' to 'u32', possible loss of data
+K:\code\k_lang\source\klang_tokenizer.c(266,12): warning C4245: 'return': conversion from 'int' to 'unsigned char', signed/unsigned mismatch
+K:\code\k_lang\source\klang_tokenizer.c(282,12): warning C4245: 'return': conversion from 'int' to 'unsigned char', signed/unsigned mismatch
+K:\code\k_lang\source\klang_tokenizer.c(299,12): warning C4245: 'return': conversion from 'int' to 'const unsigned char', signed/unsigned mismatch
+K:\code\k_lang\source\klang_tokenizer.c(422,64): warning C4244: 'function': conversion from '__int64' to 'const s8', possible loss of data
+K:\code\k_lang\source\klang_tokenizer.c(456,72): warning C4244: 'function': conversion from '__int64' to 'u32', possible loss of data
+K:\code\k_lang\source\klang_tokenizer.c(483,28): warning C4244: '=': conversion from '__int64' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_compiler_types.h(57,6): warning C4201: nonstandard extension used: nameless struct/union
+  (compiling source file 'source/klang_compiler.c')
+  
+K:\code\k_lang\source\klang_lexical_types.h(158,6): warning C4201: nonstandard extension used: nameless struct/union
+  (compiling source file 'source/klang_debug.c')
+  
+K:\code\k_lang\source\klang_lexical_types.h(158,6): warning C4201: nonstandard extension used: nameless struct/union
   (compiling source file 'source/klang_virtual_machine.c')
   
+K:\code\k_lang\source\klang_lexical_types.h(158,6): warning C4201: nonstandard extension used: nameless struct/union
+  (compiling source file 'source/klang.c')
+  
+K:\code\k_lang\source\klang_tokenizer.c(465,31): warning C4244: 'initializing': conversion from 'r64' to 's64', possible loss of data
+K:\code\k_lang\source\klang_compiler_types.h(137,6): warning C4201: nonstandard extension used: nameless struct/union
+  (compiling source file 'source/klang_compiler.c')
+  
+K:\code\k_lang\source\klang_compiler_types.h(57,6): warning C4201: nonstandard extension used: nameless struct/union
+  (compiling source file 'source/klang_debug.c')
+  
+K:\code\k_lang\source\klang_compiler_types.h(137,6): warning C4201: nonstandard extension used: nameless struct/union
+  (compiling source file 'source/klang_debug.c')
+  
+K:\code\k_lang\source\klang_tokenizer.c(628,9): warning C4013: 'printf' undefined; assuming extern returning int
 K:\code\k_lang\source\klang_compiler_types.h(57,6): warning C4201: nonstandard extension used: nameless struct/union
   (compiling source file 'source/klang_virtual_machine.c')
   
-K:\code\k_lang\source\klang_compiler_types.h(132,6): warning C4201: nonstandard extension used: nameless struct/union
+K:\code\k_lang\source\klang_compiler_types.h(137,6): warning C4201: nonstandard extension used: nameless struct/union
   (compiling source file 'source/klang_virtual_machine.c')
   
-K:\code\k_lang\source\klang_virtual_machine.c(194,11): warning C4267: '=': conversion from 'size_t' to 'u8', possible loss of data
-K:\code\k_lang\source\klang_virtual_machine.c(293,20): warning C4457: declaration of 'blob' hides function parameter
-      K:\code\k_lang\source\klang_virtual_machine.c(186,65):
-      see declaration of 'blob'
+K:\code\k_lang\source\klang_tokenizer.c(681,14): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_tokenizer.c(697,11): warning C4189: 'p': local variable is initialized but not referenced
+K:\code\k_lang\source\klang.c(58,9): warning C4244: 'return': conversion from 'BOOL' to 'boolean', possible loss of data
+K:\code\k_lang\source\klang_hash_table.c(121,1): warning C4716: 'k_hash_get_value': must return a value
+K:\code\k_lang\source\klang_compiler.c(190,76): warning C4100: 'can_be_assigned': unreferenced parameter
+K:\code\k_lang\source\klang_compiler.c(211,20): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_compiler.c(195,72): warning C4100: 'can_be_assigned': unreferenced parameter
+K:\code\k_lang\source\klang_compiler.c(228,43): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_OP_CODE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_compiler.c(233,14): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_OP_CODE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_compiler.c(236,14): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_OP_CODE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_compiler.c(227,73): warning C4100: 'can_be_assigned': unreferenced parameter
+K:\code\k_lang\source\klang_compiler.c(246,46): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_VALUE_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_compiler.c(247,35): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_compiler.c(251,14): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_VALUE_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_compiler.c(254,14): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_VALUE_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_compiler.c(257,14): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_VALUE_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_compiler.c(260,14): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_VALUE_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_compiler.c(263,14): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_VALUE_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_compiler.c(266,14): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_VALUE_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_compiler.c(269,14): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_VALUE_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_compiler.c(272,14): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_VALUE_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_compiler.c(275,14): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_VALUE_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_compiler.c(278,14): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_VALUE_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_compiler.c(266,9): warning C4063: case '25' is not a valid value for switch of enum 'K_VALUE_TYPE'
+      K:\code\k_lang\source\klang_compiler_types.h(32,14):
+      see declaration of 'K_VALUE_TYPE'
   
-K:\code\k_lang\source\klang_virtual_machine.c(300,19): warning C4090: '=': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(322,19): warning C4090: '=': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(362,19): warning C4090: '=': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(190,14): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(193,8): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(208,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(209,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(213,17): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(214,17): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(227,17): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(228,17): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(234,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(235,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(239,17): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(240,17): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(246,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(247,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(251,17): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(252,17): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(258,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(259,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(263,17): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(264,17): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(270,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(271,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(275,17): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(276,17): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(283,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(284,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(289,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(294,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(315,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(316,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_compiler.c(275,9): warning C4063: case '27' is not a valid value for switch of enum 'K_VALUE_TYPE'
+      K:\code\k_lang\source\klang_compiler_types.h(32,14):
+      see declaration of 'K_VALUE_TYPE'
+  
+K:\code\k_lang\source\klang_compiler.c(278,9): warning C4063: case '28' is not a valid value for switch of enum 'K_VALUE_TYPE'
+      K:\code\k_lang\source\klang_compiler_types.h(32,14):
+      see declaration of 'K_VALUE_TYPE'
+  
+K:\code\k_lang\source\klang_compiler.c(269,9): warning C4063: case '29' is not a valid value for switch of enum 'K_VALUE_TYPE'
+      K:\code\k_lang\source\klang_compiler_types.h(32,14):
+      see declaration of 'K_VALUE_TYPE'
+  
+K:\code\k_lang\source\klang_compiler.c(272,9): warning C4063: case '30' is not a valid value for switch of enum 'K_VALUE_TYPE'
+      K:\code\k_lang\source\klang_compiler_types.h(32,14):
+      see declaration of 'K_VALUE_TYPE'
+  
+K:\code\k_lang\source\klang_compiler.c(263,9): warning C4063: case '39' is not a valid value for switch of enum 'K_VALUE_TYPE'
+      K:\code\k_lang\source\klang_compiler_types.h(32,14):
+      see declaration of 'K_VALUE_TYPE'
+  
+K:\code\k_lang\source\klang_compiler.c(245,74): warning C4100: 'can_be_assigned': unreferenced parameter
+K:\code\k_lang\source\klang_compiler.c(284,76): warning C4100: 'can_be_assigned': unreferenced parameter
+K:\code\k_lang\source\klang_compiler.c(284,58): warning C4100: 'compiler': unreferenced parameter
+K:\code\k_lang\source\klang_compiler.c(288,76): warning C4100: 'can_be_assigned': unreferenced parameter
+K:\code\k_lang\source\klang_compiler.c(288,58): warning C4100: 'compiler': unreferenced parameter
+K:\code\k_lang\source\klang_compiler.c(298,5): warning C4013: 'k_compiler_emit_constant' undefined; assuming extern returning int
+K:\code\k_lang\source\klang_compiler.c(296,74): warning C4100: 'can_be_assigned': unreferenced parameter
+K:\code\k_lang\source\klang_compiler.c(301,75): warning C4100: 'can_be_assigned': unreferenced parameter
+K:\code\k_lang\source\klang_compiler.c(315,70): warning C4100: 'can_be_assigned': unreferenced parameter
+K:\code\k_lang\source\klang_compiler.c(315,52): warning C4100: 'compiler': unreferenced parameter
+K:\code\k_lang\source\klang_compiler.c(319,71): warning C4100: 'can_be_assigned': unreferenced parameter
+K:\code\k_lang\source\klang_compiler.c(319,53): warning C4100: 'compiler': unreferenced parameter
+K:\code\k_lang\source\klang_compiler.c(323,74): warning C4100: 'can_be_assigned': unreferenced parameter
+K:\code\k_lang\source\klang_compiler.c(451,8): warning C4431: missing type specifier - int assumed. Note: C no longer supports default-int
+K:\code\k_lang\source\klang_compiler.c(451,8): warning C4211: nonstandard extension used: redefined extern to static
+K:\code\k_lang\source\klang_compiler.c(452,58): warning C4244: 'function': conversion from 'u32' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_compiler.c(508,22): warning C4013: 'k_compiler_add_variable' undefined; assuming extern returning int
+K:\code\k_lang\source\klang_compiler.c(508,22): warning C4244: 'initializing': conversion from 'int' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_compiler.c(518,13): warning C4013: 'k_compiler_debug_dissassemble_instruction' undefined; assuming extern returning int
+K:\code\k_lang\source\klang_compiler.c(635,5): warning C4098: 'k_compiler_consume_token': 'void' function returning a value
+K:\code\k_lang\source\klang_compiler.c(702,20): warning C4244: 'return': conversion from 'u16' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_compiler.c(711,16): warning C4267: '=': conversion from 'size_t' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_compiler.c(718,57): warning C4244: 'return': conversion from 'u32' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_compiler.c(700,20): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_compiler.c(710,13): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_compiler.c(864,23): warning C4090: '=': different 'const' qualifiers
+K:\code\k_lang\source\klang_compiler.c(829,37): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_VALUE_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_compiler.c(833,13): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_compiler.c(853,9): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_compiler.c(868,20): warning C4244: 'initializing': conversion from 'u32' to 's8', possible loss of data
+K:\code\k_lang\source\klang_debug.c(31,16): warning C4244: 'return': conversion from 'u32' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_debug.c(29,6): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_compiler.c(871,59): warning C4244: 'initializing': conversion from 'u32' to 's8', possible loss of data
+K:\code\k_lang\source\klang_debug.c(29,6): warning C4189: 'instruction': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_debug.c(37,16): warning C4244: 'return': conversion from 'u32' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_debug.c(35,6): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_compiler.c(930,52): warning C4090: 'function': different 'const' qualifiers
+K:\code\k_lang\source\klang_debug.c(35,6): warning C4189: 'instruction': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_debug.c(47,16): warning C4244: 'return': conversion from 'u32' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_debug.c(41,6): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_debug.c(42,6): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_debug.c(44,13): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_debug.c(42,6): warning C4189: 'value_idx': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_debug.c(53,114): warning C4474: 'printf' : too many arguments passed for format string
+      K:\code\k_lang\source\klang_debug.c(53,114):
+      placeholders and their parameters expect 3 variadic arguments, but 4 were provided
+  
+K:\code\k_lang\source\klang_debug.c(57,14): warning C4090: '=': different 'const' qualifiers
+K:\code\k_lang\source\klang_debug.c(58,16): warning C4244: 'return': conversion from 'u32' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_debug.c(51,6): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_debug.c(67,16): warning C4244: 'return': conversion from 'u32' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_debug.c(62,6): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_debug.c(77,16): warning C4244: 'return': conversion from 'u32' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_debug.c(71,6): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_debug.c(72,6): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_debug.c(82,16): warning C4244: 'return': conversion from 'u32' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_debug.c(97,6): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(206,59): warning C4100: 'idx': unreferenced parameter
+K:\code\k_lang\source\klang_virtual_machine.c(230,10): warning C4267: '=': conversion from 'size_t' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_virtual_machine.c(260,43): warning C4090: '=': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(261,41): warning C4090: '=': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(264,55): warning C4244: '+=': conversion from 'int' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_virtual_machine.c(267,34): warning C4090: '=': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(225,21): warning C4244: 'initializing': conversion from 'u32' to 'u16', possible loss of data
+K:\code\k_lang\source\klang_virtual_machine.c(227,14): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(229,7): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(259,21): warning C4244: 'initializing': conversion from 'u32' to 'u16', possible loss of data
+K:\code\k_lang\source\klang_virtual_machine.c(280,64): warning C4133: '-': incompatible types - from 'void *' to 'u8 *'
+K:\code\k_lang\source\klang_virtual_machine.c(281,53): warning C4244: '=': conversion from 'const u32' to 'u8', possible loss of data
+K:\code\k_lang\source\klang_virtual_machine.c(282,34): warning C4090: '=': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(280,64): warning C4244: 'initializing': conversion from '__int64' to 'const u32', possible loss of data
+K:\code\k_lang\source\klang_virtual_machine.c(425,19): warning C4090: '=': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(455,17): warning C4090: '=': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(497,19): warning C4090: '=': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(538,31): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_VALUE_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_virtual_machine.c(541,31): warning C5286: implicit conversion from enum type 'K_TOKEN_TYPE' to enum type 'K_VALUE_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_virtual_machine.c(310,32): warning C4244: 'initializing': conversion from 'u32' to 'const u8', possible loss of data
+K:\code\k_lang\source\klang_virtual_machine.c(326,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(333,16): warning C4090: 'initializing': different 'const' qualifiers
 K:\code\k_lang\source\klang_virtual_machine.c(334,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(335,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(339,40): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(354,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(355,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(380,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(390,16): warning C4090: 'initializing': different 'const' qualifiers
-K:\code\k_lang\source\klang_virtual_machine.c(208,16): warning C4189: 'peek_b': local variable is initialized but not referenced
-K:\code\k_lang\source\klang_virtual_machine.c(234,16): warning C4189: 'peek_b': local variable is initialized but not referenced
-K:\code\k_lang\source\klang_virtual_machine.c(246,16): warning C4189: 'peek_b': local variable is initialized but not referenced
-K:\code\k_lang\source\klang_virtual_machine.c(258,16): warning C4189: 'peek_b': local variable is initialized but not referenced
-K:\code\k_lang\source\klang_virtual_machine.c(270,16): warning C4189: 'peek_b': local variable is initialized but not referenced
-K:\code\k_lang\source\klang_virtual_machine.c(316,16): warning C4189: 'return_type': local variable is initialized but not referenced
-K:\code\k_lang\source\klang_virtual_machine.c(434,38): warning C4244: 'function': conversion from 'float' to 'DWORD', possible loss of data
-K:\code\k_lang\source\klang_virtual_machine.c(412,51): warning C4100: 'p_param': unreferenced parameter
-K:\code\k_lang\source\klang_virtual_machine.c(418,10): warning C4189: 'result': local variable is initialized but not referenced
-K:\code\k_lang\source\klang_virtual_machine.c(463,102): warning C4057: 'function': 'LPDWORD' differs in indirection to slightly different base types from 'u32 *'
-K:\code\k_lang\source\klang_virtual_machine.c(485,9): warning C4189: 'result': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_virtual_machine.c(338,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(339,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(352,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(353,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(359,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(360,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(364,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(365,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(371,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(372,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(376,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(377,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(383,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(384,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(388,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(389,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(395,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(396,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(400,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(401,17): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(408,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(409,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(414,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(419,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(449,15): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(470,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(471,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(475,40): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(490,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(491,16): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(516,39): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(526,39): warning C4090: 'initializing': different 'const' qualifiers
+K:\code\k_lang\source\klang_virtual_machine.c(537,12): warning C5286: implicit conversion from enum type 'K_VALUE_TYPE' to enum type 'K_TOKEN_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_virtual_machine.c(540,12): warning C5286: implicit conversion from enum type 'K_VALUE_TYPE' to enum type 'K_TOKEN_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_virtual_machine.c(544,12): warning C5286: implicit conversion from enum type 'K_VALUE_TYPE' to enum type 'K_TOKEN_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_virtual_machine.c(547,12): warning C5286: implicit conversion from enum type 'K_VALUE_TYPE' to enum type 'K_TOKEN_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_virtual_machine.c(550,12): warning C5286: implicit conversion from enum type 'K_VALUE_TYPE' to enum type 'K_TOKEN_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_virtual_machine.c(553,12): warning C5286: implicit conversion from enum type 'K_VALUE_TYPE' to enum type 'K_TOKEN_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_virtual_machine.c(556,12): warning C5286: implicit conversion from enum type 'K_VALUE_TYPE' to enum type 'K_TOKEN_TYPE'; use an explicit cast to silence this warning
+K:\code\k_lang\source\klang_virtual_machine.c(333,16): warning C4189: 'peek_b': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_virtual_machine.c(359,16): warning C4189: 'peek_b': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_virtual_machine.c(371,16): warning C4189: 'peek_b': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_virtual_machine.c(383,16): warning C4189: 'peek_b': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_virtual_machine.c(395,16): warning C4189: 'peek_b': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_virtual_machine.c(605,38): warning C4244: 'function': conversion from 'float' to 'DWORD', possible loss of data
+K:\code\k_lang\source\klang_virtual_machine.c(584,51): warning C4100: 'p_param': unreferenced parameter
+K:\code\k_lang\source\klang_virtual_machine.c(589,10): warning C4189: 'result': local variable is initialized but not referenced
+K:\code\k_lang\source\klang_virtual_machine.c(637,102): warning C4057: 'function': 'LPDWORD' differs in indirection to slightly different base types from 'u32 *'
+K:\code\k_lang\source\klang_virtual_machine.c(659,9): warning C4189: 'result': local variable is initialized but not referenced
+K:\code\k_lang\source\klang.c(100,37): warning C4090: 'function': different 'const' qualifiers
+K:\code\k_lang\source\klang.c(105,27): warning C4100: 'argv': unreferenced parameter
+K:\code\k_lang\source\klang.c(105,14): warning C4100: 'argc': unreferenced parameter
+K:\code\k_lang\source\klang_debug.c(147,1): warning C4702: unreachable code
+K:\code\k_lang\source\klang.c(37,1): warning C4702: unreachable code
+K:\code\k_lang\source\klang_virtual_machine.c(221,1): warning C4715: 'k_compiler_call_value': not all control paths return a value
+K:\code\k_lang\source\klang_virtual_machine.c(204,1): warning C4716: 'k_compiler_call': must return a value
   k_lang.vcxproj -> K:\code\k_lang\build\debug\k_lang.exe

@@ -23,6 +23,8 @@
     <ClCompile Include="source\klang_array.c" />
     <ClCompile Include="source\klang_compiler.c" />
     <ClCompile Include="source\klang_debug.c" />
+    <ClCompile Include="source\klang_hash_table.c" />
+    <ClCompile Include="source\klang_opcodes.c" />
     <ClCompile Include="source\klang_tokenizer.c" />
     <ClCompile Include="source\klang_virtual_machine.c" />
   </ItemGroup>
@@ -31,6 +33,7 @@
     <ClInclude Include="source\klang_compiler.h" />
     <ClInclude Include="source\klang_compiler_types.h" />
     <ClInclude Include="source\klang_debug.h" />
+    <ClInclude Include="source\klang_hash_table.h" />
     <ClInclude Include="source\klang_int_types.h" />
     <ClInclude Include="source\klang_lexical_types.h" />
     <ClInclude Include="source\klang_opcodes.h" />
