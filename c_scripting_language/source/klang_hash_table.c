@@ -83,8 +83,9 @@ k_hash_t *k_hash_create(const u16 entries) {
 	k_hash_tables_init();
 	k_hash_t *next = k_lang_array_next(hash_tables.tables);
 	next->entries = entries;
-	next->table = k_lang_array_create(entries, sizeof(k_value_t));
+	next->table = k_lang_array_create(entries, sizeof(k_ident_value_t));
 	k_lang_array_commit(hash_tables.tables, next);
+	k_lang_array_seek_end(next->table);
 	return next;
 }
 
@@ -96,11 +97,14 @@ in the table, this function returns false
 return: true when value is new and added. false if value already exists
 ==================================================================
 */
-boolean k_hash_push(const k_hash_t *hash, k_value_t *new_value) {
-	const u16 mod = hash->entries % new_value->lexeme.hash;
-	k_value_t *entry = k_lang_array_at(hash->entries, mod);
-	if(entry->type == K_VALUE_TYPE_NONE) {
-		memcpy(entry, new_value, sizeof(k_value_t));
+boolean k_hash_push(const k_hash_t *hash, k_token_string_t lexeme) {
+	const u16 mod = lexeme.hash % hash->entries;
+	k_ident_value_t *entry = k_lang_array_at(hash->table, mod);
+	if(entry->value.type == K_TOKEN_VALUE_TYPE_NONE) {
+		memcpy(&entry->ident.ptr, lexeme.ptr, lexeme.len);
+		u8 *len = &entry->ident.len;
+		*len = lexeme.len;
+		u64 *hash = &entry->ident.hash;
 		return k_true;
 	}
 
@@ -116,8 +120,9 @@ return: value if found. NULL if not found
 ==================================================================
 */
 const k_value_t *k_hash_get_value(const k_hash_t *hash, k_token_string_t name) {
-	const u16 mod = hash->entries % name.hash;
-	k_value_t *entry = k_lang_array_at(hash->entries, mod);
+	const u16 mod = name.hash % hash->entries;
+	k_ident_value_t *entry = k_lang_array_at(hash->table, mod);
+	return &entry->value;
 }
 
 /*
@@ -131,15 +136,11 @@ return: true if the value was able to be updated (and is of the same type of new
 ==================================================================
 */
 boolean k_hash_update_value(const k_hash_t *hash, k_token_string_t source_name, k_value_t *new_value) {
-	const u16 mod = hash->entries % new_value->lexeme.hash;
-	k_value_t *entry = k_lang_array_at(hash->entries, mod);
-	if(entry->type != K_VALUE_TYPE_NONE) {
-		if(entry->type == new_value->type) {
-			memcpy(entry, new_value, sizeof(k_value_t));
-			return k_true;
-		} else {
-			return k_false;
-		}
+	const u16 mod = source_name.hash % hash->entries;
+	k_ident_value_t *entry = k_lang_array_at(hash->table, mod);
+	if(entry->value.type == K_TOKEN_VALUE_TYPE_NONE) {
+		memcpy(&entry->value, new_value, sizeof(k_value_t));
+		return k_true;
 	}
 	return k_false;
 }

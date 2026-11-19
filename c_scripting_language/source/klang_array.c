@@ -262,7 +262,7 @@ void *k_lang_array_ptr(const k_lang_array_t *arr_handle) {
 }
 
 static boolean k_lang_array_internal_has_room(const k_lang_array_t *arr) {
-	if(arr->end == NULL) {
+	if(arr && arr->end == NULL) {
 		return k_true;
 	}
     
@@ -282,7 +282,7 @@ void *k_lang_array_next(const k_lang_array_t *arr_handle) {
 		((k_lang_array_t *)arr_handle)->requested_next_waiting_for_commit = k_true;
 		return result;
 	}
-	__debugbreak();
+	//__debugbreak();
 	return NULL;
 }
 
@@ -296,6 +296,7 @@ boolean k_lang_array_commit(const k_lang_array_t *arr_handle, void *ptr) {
 		((k_lang_array_t *)arr_handle)->requested_next_waiting_for_commit = k_false;
 		return k_true;
 	}
+	__debugbreak();
 	return k_false;
 }
 
@@ -303,25 +304,22 @@ const void *k_lang_array_pop(const k_lang_array_t *arr_handle) {
 	if(k_lang_array_internal_is_arr_valid(arr_handle) == k_true) {
 		// if popping moves the walking ptr before the start of the array, 
 		if(arr_handle->walking - arr_handle->type_size < arr_handle->ptr) {
-			return arr_handle->ptr;
+			return NULL;
 		}
-		u8 *t = ((k_lang_array_t *)arr_handle)->walking;
 		((k_lang_array_t *)arr_handle)->walking -= arr_handle->type_size;
-		return t;
+		return ((k_lang_array_t *)arr_handle)->walking;
 	}
 	return NULL;
 }
 
-const void *k_lang_array_push(const k_lang_array_t *arr_handle, void *ptr) {
+void k_lang_array_push(const k_lang_array_t *arr_handle, void *ptr) {
 	if(k_lang_array_internal_is_arr_valid(arr_handle) == k_true) {
-		void *arr_handle_walking = arr_handle->walking;
 		memcpy(((k_lang_array_t *)arr_handle)->walking, ptr, ((k_lang_array_t *)arr_handle)->type_size);
 		((k_lang_array_t *)arr_handle)->walking += arr_handle->type_size;
-		return arr_handle_walking;
+		return;
 	}
-	return NULL;
+	__debugbreak();
 }
-
 
 const void *k_lang_array_pop_count(const k_lang_array_t *arr_handle, u32 count) {
 	if(k_lang_array_internal_is_arr_valid(arr_handle) == k_true) {
@@ -347,4 +345,14 @@ void k_lang_array_seek_start(const k_lang_array_t *arr_handle) {
 	if(k_lang_array_internal_is_arr_valid(arr_handle) == k_true) {
 		((k_lang_array_t *)arr_handle)->walking = arr_handle->ptr;
 	}
+}
+
+const void *k_lang_array_walking(const k_lang_array_t *arr_handle) {
+	if(k_lang_array_internal_is_arr_valid(arr_handle) == k_true) {
+		if(arr_handle->walking - arr_handle->type_size < arr_handle->ptr) {
+			return arr_handle->ptr;
+		}
+		return arr_handle->walking - arr_handle->type_size;
+	}
+	return NULL;
 }

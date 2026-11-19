@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": ".\\build\\debug\\intermediate\\corecrt_wstdio.obj",
+            "outputs": [
+                ".\\build\\debug\\intermediate\\corecrt_wstdio.h.obj.dt.module.json",
+                ".\\build\\debug\\intermediate\\corecrt_wstdio.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

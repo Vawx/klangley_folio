@@ -26,19 +26,10 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 /*
 ==================================================================
-types of values converted from token or series of tokens
+fwd declare
 ==================================================================
 */
-typedef enum K_VALUE_TYPE {
-    K_VALUE_TYPE_NONE,
-    K_VALUE_TYPE_NUMBER,
-    K_VALUE_TYPE_STRING,
-    K_VALUE_TYPE_ARRAY,
-    K_VALUE_TYPE_FUNCTION,
-    K_VALUE_TYPE_BOOLEAN,
-    K_VALUE_TYPE_IDENTIFIER,
-    K_VALUE_TYPE_NULL
-} K_VALUE_TYPE;
+typedef struct k_code_blob_t k_code_blob_t;
 
 /*
 ==================================================================
@@ -60,54 +51,6 @@ typedef struct k_value_string_t {
 
 /*
 ==================================================================
-struct representing a blob of byte instruction and program constants
-this is the compiled result of a script
-@instructions: byte code instructions for the code blob
-@constants: constant value(s) in the program(s)
-@instruction_idx: this keeps the instruction state so when blobs are pushed and popped, they know where to start
-==================================================================
-*/
-typedef struct k_code_blob_t {
-    const k_lang_array_handle_t *instructions;	// u8 byte code instructions
-    const k_lang_array_handle_t *variables;		// k_value_t
-    u8 instruction_idx;
-} k_code_blob_t;
-
-/*
-==================================================================
-enum of function types that can be bound/used in script
-these are defined in k_lang_compiler_t because compilers run
-function at a time. so this is more of a classification of what type
-of compiler than what type of function
-==================================================================
-*/
-typedef enum K_FUNCTION_TYPE {
-    K_FUNCTION_TYPE_FUNCTION,
-    K_FUNCTION_TYPE_SCRIPT,
-    K_FUNCTION_TYPE_INITIALIZER,
-    K_FUNCTION_TYPE_TOP_LEVEL,
-} K_FUNCTION_TYPE;
-
-/*
-==================================================================
-struct representing a script object for a function
-@argument_count: number of arguments/parameters in function
-@blob: code blob for this function
-@lexeme: the function lexeme, as written in script
-==================================================================
-*/
-typedef struct k_compiler_function_t {
-    const u8 *blob_start;
-    u8 *blob_walking;
-    const u8 *blob_end;
-
-    k_code_blob_t *blob;
-    K_FUNCTION_TYPE type;
-    K_TOKEN_TYPE return_type;
-} k_compiler_function_t ;
-
-/*
-==================================================================
 value type used for compilation and emitting byte code
 @type: type of value
 @lexeme: the original identifier (if any) for this value. 
@@ -125,7 +68,7 @@ union --------------------
 ==================================================================
 */
 typedef struct k_value_t {
-    K_VALUE_TYPE type;
+    K_TOKEN_VALUE_TYPE type;
     k_token_string_t lexeme;
     u8 scope;
     union {
@@ -133,9 +76,105 @@ typedef struct k_value_t {
         boolean b_val;
         u8 e_val;
         k_value_string_t s_val;
-        k_compiler_function_t f_val;
+        const void *p_val;
     };
 } k_value_t;
 
+/*
+==================================================================
+describes a usable range of pointers for instructions (u8) byte ops
+these pointers dont really matter to any sort of operation and
+they _can_ get updated recursively. 
+
+as an example, for instructions
+
+a blob is pushed, has a start and end. at first blob doesnt care about end
+blob is active in compiler until next push or pop is called. when that happens,
+depending on the link between the blobs, end could be updated. i cant
+think of a reason (as of writing thing) that start would need to change
+
+in the case of something like, the blobs push/pop would look like:
+
+script:
+push ->
+x = 0
+y = 0
+z = 0;
+push--------->
+func a() {
+print "hi";
+}
+<--------- pop
+func()
+<---- pop
+
+so as the func a() compilation ends, the global scope of this script
+continues from that point. the call ends up being its own blob, that 
+can execute in its own.
+
+@start: start of usable memory
+@end: end of usable memory
+==================================================================
+*/
+typedef struct k_compiler_instruction_range_t {
+    const u8 *start;
+    const u8 *end;
+} k_compiler_instruction_range_t;
+
+/*
+==================================================================
+[EXAMPLE ABOVE]
+describes a usable range of pointers for values (like variables)
+@start: start of usable memory
+@end: end of usable memory
+==================================================================
+*/
+typedef struct k_compiler_value_range_t {
+    const k_value_t *start;
+    const k_value_t *end;
+} k_compiler_value_range_t;
+
+/*
+==================================================================
+[EXAMPLE ABOVE]
+describes a usable range of pointers for tokens, from parsing
+@start: start of usable memory
+@end: end of usable memory
+==================================================================
+*/
+typedef struct k_compiler_token_range_t {
+    const k_token_t *start;
+    const k_token_t *end;
+} k_compiler_token_range_t;
+
+/*
+==================================================================
+a range of instructions and values that can be executed on
+this object is the bridge between data compiled and data executed on
+(compiler -> interpreter)
+@instructions: arr of instructions this blob has access to
+@values: arr of values this blob has access to
+@implements: string of the script name of this blobs origin
+@last: last code blob, used for keeping track of scope
+==================================================================
+*/
+struct k_code_blob_t {
+    k_lang_array_handle_t *instructions; // u8*
+    k_lang_array_handle_t *values;       // k_value_t
+
+    k_token_string_t ident;
+};
+
+/*
+==================================================================
+used to pair and store / alter variables being interpreted
+@ident: name of variable
+@value: value/type of varaible
+==================================================================
+*/
+typedef struct k_ident_value_t {
+    k_token_string_t ident;
+    k_value_t value;
+} k_ident_value_t;
 
 #endif // KLANG_COMPILER_TYPES_H

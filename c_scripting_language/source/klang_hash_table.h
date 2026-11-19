@@ -47,7 +47,7 @@ in the table, this function returns false
 return: true when value is new and added. false if value already exists
 ==================================================================
 */
-extern boolean k_hash_push(const k_hash_handle_t *hash, k_value_t *value);
+extern boolean k_hash_push(const k_hash_handle_t *hash, k_token_string_t value);
 
 /*
 ==================================================================
@@ -69,7 +69,7 @@ the same type. trying to set a variable of a different type will fail
 return: true if the value was able to be updated (and is of the same type of new_value)
 ==================================================================
 */
-extern boolean k_hash_update_value(const k_hash_handle_t *hash, k_token_string_t source_name, k_value_t *new_value)
+extern boolean k_hash_update_value(const k_hash_handle_t *hash, k_token_string_t source_name, k_value_t *new_value);
 
 #endif // KLANG_HASH_TABLE_H
 

@@ -203,10 +203,10 @@ extern const void *k_lang_array_pop_count(const k_lang_array_handle_t *arr_handl
 pushes ptr to the end of the array and increments the array by 1
 @arr_handle: array to push to
 @ptr: value to push
-return: const * to the now last element
+return: void
 ==================================================================
 */
-extern const void *k_lang_array_push(const k_lang_array_handle_t *arr_handle, void *ptr);
+extern void k_lang_array_push(const k_lang_array_handle_t *arr_handle, void *ptr);
 
 /*
 ==================================================================
@@ -225,5 +225,14 @@ return: void
 ==================================================================
 */
 extern void k_lang_array_seek_start(const k_lang_array_handle_t *arr_handle);
+
+/*
+==================================================================
+gets the walking pointer of the array
+@arr_handle: array handle
+return: ptr to walking of arr_handle
+==================================================================
+*/
+extern const void *k_lang_array_walking(const k_lang_array_handle_t *arr_handle);
 
 #endif //KLANG_ARRAY_H

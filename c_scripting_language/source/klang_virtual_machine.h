@@ -28,10 +28,22 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 push a blob to the virtual machine
 ==================================================================
 */
-extern void k_virtual_machine_push_blob(void *blob);
+extern void k_virtual_machine_init_blob(void *blob);
 
+/*
+==================================================================
+inits the virtual machine. must be called before it can work
+==================================================================
+*/
 extern void k_virtual_machine_init();
 
-
+/*
+==================================================================
+after init and blobs pushed, called to start the main vm loop
+return: void
+==================================================================
+*/
+extern void k_virtual_machine_start();
 
 #endif // KLANG_VIRTUAL_MACHINE_H
+

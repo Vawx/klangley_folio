@@ -1,9 +1,10 @@
 #implement test_script
 
-func testing_function() : void {
-	num x = 400;
-	print x;
+func add(num a, num b) : num {
+	return a * b;
 }
 
-testing_function();
+num x = add(100, 200);
+
+print x * x - 128;
 

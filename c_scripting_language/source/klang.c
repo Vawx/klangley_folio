@@ -21,6 +21,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "klang_platform_flags.h"
 #include "klang_tokenizer.h"
 #include "klang_compiler.h"
+#include "klang_compiler_types.h"
 #include "klang_virtual_machine.h"
 
 /*
@@ -94,12 +95,61 @@ static void run(const char *p) {
     const char *src = load_file(p);
     if(src != NULL) {
         const k_tokenizer_handle_t *handle = k_tokenizer_init(src);
-        const k_compiler_handle_t *compiler = k_compiler_init(handle);
-        const k_code_blob_handle_t *blob = k_compiler_start_compile(compiler);
+        const k_lang_array_handle_t *blobs = k_compiler_compile(handle);
 
-        k_virtual_machine_push_blob(blob);
+        u8 count = k_lang_array_count(blobs);
+        for(u32 i = 0; i < count; ++i) {
+            k_code_blob_t *blob = k_lang_array_at(blobs, i);
+            if(blob->instructions == NULL) {
+                __debugbreak(); // bad blob, no instructions
+            }
+            k_virtual_machine_init_blob(blob);
+        }
+
+        k_virtual_machine_start();
     }
 }
+
+// static buffer thought
+// first 2 bytes hold the size of the rest of the array
+// allocator_ptr is the "moving" ptr of where memory can be found
+// of the requested size
+
+static unsigned char allocator[65535] = {0};
+static unsigned char *allocator_ptr = &allocator[2];
+static u16 *header = &allocator[0];
+
+static void *kalloc(u16 size) {
+    // if the result of the header size and the request
+    // size is greater than the max of u16, oom
+    u32 test = *header + size;
+    if(test > 65535) {
+        __debugbreak(); // oom
+    }
+
+    // add to de-reference (value not ptr)
+    *header += size;
+
+    // get result
+    u8 *ptr = allocator_ptr;
+
+    // add to reference (ptr not value)
+    allocator_ptr += size;
+    return ptr;
+}
+
+static void test() {
+    for(int i = 0; i < 30; ++i) {
+        unsigned char *test = kalloc(2180);
+        for(int j = 0; j < 2180; ++j) {
+            test[j] = i;
+        }
+    }
+
+    printf("");
+}
+
+static unsigned char buffer[1024] = {0};
 
 // entry
 int main(int argc, char **argv) {

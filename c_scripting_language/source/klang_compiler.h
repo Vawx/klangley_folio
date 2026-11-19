@@ -23,14 +23,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define KLANG_COMPILER_H
 
 #include "klang_tokenizer.h"
-
-/*
-==================================================================
-compiler handles to pass around
-==================================================================
-*/
-typedef void k_compiler_handle_t;
-typedef void k_code_blob_handle_t;
+#include "klang_array.h"
 
 /*
 ==================================================================
@@ -39,16 +32,6 @@ initializes a compiler with a populated tokenizer
 return: new compiler handle
 ==================================================================
 */
-extern const k_compiler_handle_t *k_compiler_init(const k_tokenizer_handle_t *tokenizer);
-
-
-/*
-==================================================================
-api call to start compilation of a tokenizer/token list
-@tokenizer: to compile
-return: void
-==================================================================
-*/
-extern const k_code_blob_handle_t *k_compiler_start_compile(const k_compiler_handle_t *compiler);
+extern const k_lang_array_handle_t *k_compiler_compile(k_lang_array_handle_t *implements_token);
 
 #endif //KLANG_COMPILER_H

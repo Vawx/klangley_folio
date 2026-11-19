@@ -22,6 +22,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "klang_lexical_types.h"
 #include "klang_array.h"
 
+#include <stdio.h>
 #include <string.h>
 #include <math.h>
 
@@ -52,8 +53,8 @@ used for filtering chunks of a-z text.
 =======================================================================================
 */
 static k_token_keyword_pair_t k_keywords[] = {
-    {K_LANG_KEYWORD_NUMBER, K_TOKEN_TYPE_NUMBER, K_TOKEN_VALUE_TYPE_STRING},
-    {K_LANG_KEYWORD_VOID, K_TOKEN_TYPE_VOID, K_TOKEN_VALUE_TYPE_STRING},
+    {K_LANG_KEYWORD_NUMBER, K_TOKEN_TYPE_IDENT, K_TOKEN_VALUE_TYPE_NUMBER},
+    {K_LANG_KEYWORD_VOID, K_TOKEN_TYPE_VOID, K_TOKEN_VALUE_TYPE_VOID},
     {K_LANG_KEYWORD_FOR, K_TOKEN_TYPE_FOR, K_TOKEN_VALUE_TYPE_STRING},
     {K_LANG_KEYWORD_IF, K_TOKEN_TYPE_IF, K_TOKEN_VALUE_TYPE_STRING},
     {K_LANG_KEYWORD_ELSE, K_TOKEN_TYPE_ELSE, K_TOKEN_VALUE_TYPE_STRING},
@@ -415,9 +416,9 @@ static k_token_t *k_lexical_internal_token_gen_implements(k_token_t *token_next,
     char *lexeme = (char*)&token_next->lexeme.ptr[0];
     while(k_lexical_internal_is_character_terminator(*current) == k_false) {
         *lexeme++ = (char)*current++;
-    }
-    
-    token_next->s_val = lexeme;
+        u8 *len = &token_next->lexeme.len;
+        *len = *len + 1;
+    }    
     
     k_lexical_internal_advance_tokenizer_by(tokenizer, current - tokenizer->dynamic_source.walking);
     
@@ -602,6 +603,35 @@ unsigned int stb_hash_fast(void *p, int len) {
     hash += hash >> 6;
 
     return hash;
+}
+
+/*
+=======================================================================================
+generates a constant string token from whats in quotes: ""
+@token_next: to populate the string in
+@tokenzier: tokenizer object
+return: new token with populated string
+=======================================================================================
+*/
+struct k_token_t *k_lexical_internal_token_gen_const_string(k_token_t *token_next, k_tokenizer_t *tokenizer) {
+    char *current = tokenizer->dynamic_source.walking + 1;
+    char *walking = current;
+    do {
+        *walking++;
+    } while(*walking != '"');
+
+    if(walking == current) {
+        __debugbreak(); // empty string are not allowed
+    }
+
+    *walking = '\0';
+    token_next->s_val = current;
+    token_next->type = K_TOKEN_TYPE_STRING;
+    token_next->value_type = K_TOKEN_VALUE_TYPE_STRING;
+
+    k_lang_array_commit(tokenizer->tokens, token_next);
+    k_lexical_internal_advance_tokenizer_by(tokenizer, (u8)((walking - current) + 1));   
+    return token_next;
 }
 
 /*
@@ -795,6 +825,9 @@ static k_tokenizer_t *k_tokenizer_generate(k_tokenizer_t *tokenizer) {
             case K_LANG_CHARACTER_UNDER_SCORE: {
                 token_next = k_lexical_internal_token_gen_keyword_or_ident(token_next, tokenizer);
             } break;
+            case K_LANG_SYMBOL_DOUBLE_QUOTE: {
+                token_next = k_lexical_internal_token_gen_const_string(token_next, tokenizer);
+            } break;
             default: {
                 __debugbreak(); // bad token
             }
@@ -841,7 +874,7 @@ void k_tokenizer_print_token_value(const k_token_t *token) {
     }
 }
 
-const k_token_t *k_tokenizer_init(const char *source) {
+const k_lang_array_handle_t *k_tokenizer_init(const char *source) {
     if(tokenizer_list.handles == NULL) {
         tokenizer_list.handles = k_lang_array_create(K_LANG_TOKENIZER_LIST_LENGTH, sizeof(k_tokenizer_t));
     }
@@ -862,5 +895,5 @@ const k_token_t *k_tokenizer_init(const char *source) {
     
     k_lang_array_commit(tokenizer_list.handles, tokenizer);
     
-    return k_lang_array_ptr(tokenizer->tokens);
+    return tokenizer->tokens;
 }

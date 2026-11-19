@@ -48,63 +48,57 @@ enum for each kind of token that can be generated
 */
 typedef enum K_TOKEN_TYPE {
     K_TOKEN_TYPE_NONE,
-    K_TOKEN_TYPE_ADD,
-    K_TOKEN_TYPE_ADD_ADD,
-    K_TOKEN_TYPE_SUB,
-    K_TOKEN_TYPE_SUB_SUB,
-    K_TOKEN_TYPE_MUL,
-    K_TOKEN_TYPE_DIV,
-    K_TOKEN_TYPE_MOD,
-    K_TOKEN_TYPE_INC,
-    K_TOKEN_TYPE_DEC,
-    K_TOKEN_TYPE_IDENT,
-    K_TOKEN_TYPE_NUMBER,
-    K_TOKEN_TYPE_OR,
-    K_TOKEN_TYPE_AND,
-    K_TOKEN_TYPE_FOR,
-    K_TOKEN_TYPE_VOID,
-    K_TOKEN_TYPE_IF,
-    K_TOKEN_TYPE_ELSE,
-    K_TOKEN_TYPE_ELSE_IF,
-    K_TOKEN_TYPE_RETURN,
-    K_TOKEN_TYPE_IMPLEMENT,
-    K_TOKEN_TYPE_TRUE,
-    K_TOKEN_TYPE_FALSE,
-    K_TOKEN_TYPE_PRINT,
-    K_TOKEN_TYPE_EQ, 
-    K_TOKEN_TYPE_EQ_EQ,
-    K_TOKEN_TYPE_NEQ,
-    K_TOKEN_TYPE_LESS,
-    K_TOKEN_TYPE_LESS_EQ,
-    K_TOKEN_TYPE_MORE,
-    K_TOKEN_TYPE_MORE_EQ,
-    K_TOKEN_TYPE_CALL,
-    K_TOKEN_TYPE_JMP,
-    K_TOKEN_TYPE_POP,
-    K_TOKEN_TYPE_CONST,
-    K_TOKEN_TYPE_BRK,
-    K_TOKEN_TYPE_CNT,
-    K_TOKEN_TYPE_CNST,
-    K_TOKEN_TYPE_NOT,
-    K_TOKEN_TYPE_NOT_EQ,
-    K_TOKEN_TYPE_EOF,
-    K_TOKEN_TYPE_LEFT_PARENTHESES,
-    K_TOKEN_TYPE_RIGHT_PARENTHESES,
-    K_TOKEN_TYPE_LEFT_BRACKET,
-    K_TOKEN_TYPE_RIGHT_BRACKET,
-    K_TOKEN_TYPE_LEFT_BRACE,
-    K_TOKEN_TYPE_RIGHT_BRACE,
-    K_TOKEN_TYPE_COMMA,
-    K_TOKEN_TYPE_SEMI,
-    K_TOKEN_TYPE_COLON,
-    K_TOKEN_TYPE_PERIOD,
-    K_TOKEN_TYPE_DOUBLE_QUOTE,
-    K_TOKEN_TYPE_QUOTE,
-    K_TOKEN_TYPE_POUND,
-    K_TOKEN_TYPE_FUNC,
-    K_TOKEN_TYPE_STRING,
-    K_TOKEN_TYPE_ARRAY,
-    K_TOKEN_TYPE_NULL
+    K_TOKEN_TYPE_ADD,                   // '+'
+    K_TOKEN_TYPE_SUB,                   // '-'
+    K_TOKEN_TYPE_MUL,                   // '*'
+    K_TOKEN_TYPE_DIV,                   // '/'
+    K_TOKEN_TYPE_MOD,                   // '%'
+    K_TOKEN_TYPE_INC,                   // "++"
+    K_TOKEN_TYPE_DEC,                   // "--"
+    K_TOKEN_TYPE_IDENT,                 // name of variable, function, etc
+    K_TOKEN_TYPE_NUMBER,                // number value
+    K_TOKEN_TYPE_OR,                    // or
+    K_TOKEN_TYPE_AND,                   // and
+    K_TOKEN_TYPE_FOR,                   // for
+    K_TOKEN_TYPE_VOID,                  // void
+    K_TOKEN_TYPE_IF,                    // if
+    K_TOKEN_TYPE_ELSE,                  // else
+    K_TOKEN_TYPE_ELSE_IF,               // else if
+    K_TOKEN_TYPE_RETURN,                // return
+    K_TOKEN_TYPE_IMPLEMENT,             // #implement. used for script names and tracking
+    K_TOKEN_TYPE_TRUE,                  // true (1) value
+    K_TOKEN_TYPE_FALSE,                 // false (0) value
+    K_TOKEN_TYPE_PRINT,                 // print()
+    K_TOKEN_TYPE_EQ,                    // '='
+    K_TOKEN_TYPE_EQ_EQ,                 // "=="
+    K_TOKEN_TYPE_NEQ,                   // "!="
+    K_TOKEN_TYPE_LESS,                  // '<'
+    K_TOKEN_TYPE_LESS_EQ,               // "<="
+    K_TOKEN_TYPE_MORE,                  // '>'
+    K_TOKEN_TYPE_MORE_EQ,               // ">="
+    K_TOKEN_TYPE_CALL,                  // function_call()
+    K_TOKEN_TYPE_BRK,                   // break
+    K_TOKEN_TYPE_CNT,                   // continue
+    K_TOKEN_TYPE_CNST,                  // const  
+    K_TOKEN_TYPE_NOT,                   // '!'
+    K_TOKEN_TYPE_EOF,                   // EOF
+    K_TOKEN_TYPE_LEFT_PARENTHESES,      // '('
+    K_TOKEN_TYPE_RIGHT_PARENTHESES,     // ')'
+    K_TOKEN_TYPE_LEFT_BRACKET,          // '{'
+    K_TOKEN_TYPE_RIGHT_BRACKET,         // '}'
+    K_TOKEN_TYPE_LEFT_BRACE,            // '['
+    K_TOKEN_TYPE_RIGHT_BRACE,           // ']'
+    K_TOKEN_TYPE_COMMA,                 // ','
+    K_TOKEN_TYPE_SEMI,                  // ';'
+    K_TOKEN_TYPE_COLON,                 // ':'
+    K_TOKEN_TYPE_PERIOD,                // '.'
+    K_TOKEN_TYPE_DOUBLE_QUOTE,          // '"'
+    K_TOKEN_TYPE_QUOTE,                 // '\''
+    K_TOKEN_TYPE_POUND,                 // '#'
+    K_TOKEN_TYPE_FUNC,                  // func
+    K_TOKEN_TYPE_STRING,                // string
+    K_TOKEN_TYPE_ARRAY,                 // array
+    K_TOKEN_TYPE_NULL                   // null
 } K_TOKEN_TYPE;
 
 /*
@@ -119,7 +113,11 @@ typedef enum K_TOKEN_VALUE_TYPE {
     K_TOKEN_VALUE_TYPE_BOOLEAN,
     K_TOKEN_VALUE_TYPE_ENUM,
     K_TOKEN_VALUE_TYPE_POINTER,
+    K_TOKEN_VALUE_TYPE_ARRAY,
+    K_TOKEN_VALUE_TYPE_FUNCTION,
+    K_TOKEN_VALUE_TYPE_IDENTIFIER,
     K_TOKEN_VALUE_TYPE_STRING,
+    K_TOKEN_VALUE_TYPE_VOID,
     K_TOKEN_VALUE_TYPE_NULL,
 } K_TOKEN_VALUE_TYPE;
 
